@@ -61,7 +61,7 @@ New FE runs, model changes or analytical recalibration require an authorized ana
 - State fold/seed/run counts, aggregation level, held-out conditions and variability when supplied. Do not invent runs, confidence intervals, software versions or benchmark results. Label best-run versus mean performance correctly.
 - Compare methods on matched data, target definitions, splits, tuning/evaluation conditions and relevant budgets. A literature number under a different protocol is contextual, not a controlled head-to-head comparison.
 - Define MAE/RMSE/MBE/MAPE and normalization. Signed bias is not absolute error; MAPE is undefined at zero true response unless a documented alternative is used; R-squared is not generally bounded below by zero. Do not confuse a fraction with a percentage point.
-- SHAP/feature importance is model attribution, not proof of physical causation. Dependence plots do not isolate a controlled physical intervention, especially with correlated inputs.
+- For [model comparisons and SHAP interpretation](../style/local-thesis-corpus/ml-style.md), distinguish the sign of a contribution relative to the baseline from its trend across input levels. Feature importance measures model attribution. Inferring a physical mechanism requires separate evidence, especially when inputs are correlated.
 - Surrogate accuracy within sampled conditions does not establish out-of-domain accuracy, normative resistance, interface safety or deployment readiness. State specific material boundaries where they affect interpretation, without adding stock warnings to every paragraph.
 
 ## Statistics, units and uncertainty

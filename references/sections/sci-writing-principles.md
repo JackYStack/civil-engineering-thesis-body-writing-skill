@@ -58,17 +58,9 @@ Avoid:
 
 ### Introduction
 
-The introduction should introduce this manuscript, not the whole discipline.
+Identify the engineering decision or observation that prior work leaves unresolved. Select studies for what they establish about that question. When the scope matters, name the condition under which their result holds.
 
-Prefer starting from a puzzle or technical contradiction before naming the gap. Use five moves:
-
-1. engineering demand or field context;
-2. technical contradiction, counter-intuitive trend, or unsolved design problem;
-3. grouped prior work as a dialogue among explanations, with references serving specific claims;
-4. unresolved mechanism or condition;
-5. precise gap and present study.
-
-Keep background only if it helps the reader understand the manuscript's problem. Do not write a chronological literature list.
+Read the turn in the argument alongside the title and the main finding. For example, a model may reproduce final settlement yet miss the largest increment during excavation. That contrast motivates a study of stage-by-stage forecasts. If a sensitivity analysis helps interpret the forecast, introduce it with the question it answers. Giving interpretability the only “however” in the introduction would lead readers to expect a different contribution.
 
 ### Methods
 
@@ -92,7 +84,7 @@ Prefer indicators such as failure mode, load-deflection response, slip, strain, 
 
 State the relevant baseline and exceptions. Interpret a mechanism, threshold or change of regime only when the observations support that inference.
 
-For major findings, state the central answer before giving secondary numbers. Use figures and tables to substantiate the answer, not as the paragraph's only organizing logic.
+Use the comparison that changes the answer. If two tables rank the same models, check what each evaluation can establish. For example, cross-validation may guide selection while a held-out set reveals where the selected model misses a tolerance. Give that discrepancy the space a second recital of the rankings would occupy. If both tables answer the same question with the same evidence, combine them.
 
 ### Discussion
 
