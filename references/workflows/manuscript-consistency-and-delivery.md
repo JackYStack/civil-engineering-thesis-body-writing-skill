@@ -6,6 +6,8 @@ Load for substantial multi-section work, changes to shared results/objects, fina
 
 Identify the current author-designated manuscript, controlled template, target institution/journal, article type, submission stage and specification version. Distinguish official requirements, author-confirmed project conventions, published samples and provisional defaults. A sample's appearance is not an official requirement. Material conflicts with an applicable official rule require disclosure/confirmation, not a silent change to a frozen template.
 
+When organizing a project, choosing between conflicting drafts, or reconstructing a submitted version, use [project folders and draft management](project-and-draft-management.md). Preserve the author’s active editing copy and distinguish pending chapter changes from content actually merged.
+
 For major work scan relevant lifecycle areas: research question/outline; source acquisition and reading; translation/citation; evidence/data; experiment/FE/ML/statistics; formulas/figures/tables; body/abstract/conclusion; cross-references/appendices; reviewer response; document rendering; declarations/privacy and delivery. Mark non-applicable or unavailable areas. A short paragraph task should not generate a full intake or audit package.
 
 ## Argument and claim closure
@@ -62,7 +64,3 @@ Record separately:
 Use existing readiness labels consistently: `PASS`, `WARN`, `BLOCK`, `UNAVAILABLE`, `NOT_APPLICABLE`. A missing renderer is `UNAVAILABLE` for visual review, not compliance. A successful installer proves packaging/install mechanics, not native client discovery or tool permissions. A structural pass does not certify the science.
 
 Deliver the requested files with concise scope, authoritative input/version, checks actually run and material unresolved items. Do not claim submission-ready when a required dimension is blocked or unavailable. Do not expose private manuscripts, datasets, local credentials or library keys in public reports or repositories.
-
-## Maintenance closure
-
-When changing this skill, use [systematic-integration-map.md](../meta/systematic-integration-map.md). Check the full lifecycle for impact instead of only the newly requested feature. Record adopted source rules and deliberate exclusions; update their callers and remove contradictions. Keep the router small, use conditional references, and distinguish structural tests, behavioral cases, numeric tests, rendered artifacts and native-client tests. No external skill is a required dependency solely because its principles informed a rule.

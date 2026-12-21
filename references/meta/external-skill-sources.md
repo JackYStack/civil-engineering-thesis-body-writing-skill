@@ -2,6 +2,15 @@
 
 This ledger records public repositories consulted while developing `civil-thesis-body-writing`. It exists for provenance, maintenance, and scope control. The skill retains generalized workflows and constraints, not third-party manuscript facts, example data, credentials, binaries, or copied implementations.
 
+## 2026-12-18 · Civil research and visuals
+
+The [visual source guide](../workflows/visual-sources.md) links the research articles, software documentation and MCP repositories behind the media choices. The [source verification guide](../workflows/source-verification.md) records discovery and full-text boundaries. The [HFUT guide](../style/hfut-thesis-word-objects.md) links applicable institutional notices. The local plotting helper and fixtures are independent implementations. No external service or package is installed with these guides.
+
+Reviewed local entry file SHA-256 values identify the consulted snapshots. They do not describe a full upstream repository audit.
+
+- [nature-skills](https://github.com/Yuan1z0825/nature-skills) · `nature-figure/SKILL.md` · `5aefe708a2531c5ddaa8ee74d5155d747e96c0f21a33143d38316b7c5c88ffc4` · retained the explicit publication handoff.
+- Codex system `skill-creator/SKILL.md` · `cccd291077ec57c6f50ca6529f0f3fb93212da09473effb2fece808e81b21288` · progressive loading and validation guidance.
+
 ## How to read this ledger
 
 - `Migrated`: a generalized rule is materially present in this skill.
@@ -35,14 +44,14 @@ The earlier rows retain their historical revisions. A new pinned review uses Nat
 
 | Source | Main internal destinations |
 |---|---|
-| `docx-skill-4-cn-paper` | [docx-creation-and-formatting.md](../workflows/docx-creation-and-formatting.md), [docx-ooxml-editing.md](../workflows/docx-ooxml-editing.md), `static/fragments/mode/docx-revision.md` |
-| `nature-skills` | [task-mode-manifest.md](task-mode-manifest.md), [output-contracts.md](output-contracts.md), [reader-question-sequence.md](../architecture/reader-question-sequence.md), [terminology-ledger.md](../architecture/terminology-ledger.md), [nature-figure-cooperation.md](../workflows/nature-figure-cooperation.md) |
+| `docx-skill-4-cn-paper` | [docx-creation-and-formatting.md](../workflows/docx-creation-and-formatting.md), [docx-ooxml-editing.md](../workflows/docx-ooxml-editing.md) |
+| `nature-skills` | [task and delivery table](../../SKILL.md), [reader-question-sequence.md](../architecture/reader-question-sequence.md), [terminology-ledger.md](../architecture/terminology-ledger.md), [nature-figure-cooperation.md](../workflows/nature-figure-cooperation.md) |
 | `PaperSpine` | [motivation-thread-writing.md](../architecture/motivation-thread-writing.md), [evidence-bank-and-claim-register.md](../architecture/evidence-bank-and-claim-register.md), [writing-rationale-matrix.md](../architecture/writing-rationale-matrix.md) |
 | `science-skills` | [external-source-and-tool-use.md](../workflows/external-source-and-tool-use.md), [citation-workflow.md](../workflows/citation-workflow.md) |
 | `InstSci` | [instsci-paper-retrieval-workflow.md](../workflows/instsci-paper-retrieval-workflow.md), [instsci-to-zotero-import-workflow.md](../workflows/instsci-to-zotero-import-workflow.md) |
 | `thesis-skills` | [thesis-skills-audit-workflow.md](../workflows/thesis-skills-audit-workflow.md), [thesis-format-audit.md](../workflows/thesis-format-audit.md) |
-| `anti-defensive-writing-Skill` | [evidence-led-narrative-and-defensive-writing.md](../architecture/evidence-led-narrative-and-defensive-writing.md), `static/core/workflow.md`, `static/fragments/mode/paper-sci.md`, `SKILL.md` |
-| Four academic humanizer repositories above | [academic-prose-cleanup.md](../style/academic-prose-cleanup.md), `SKILL.md`, `static/core/stance.md`, `static/core/workflow.md`, `static/fragments/operation/revise.md`, and cleanup/disclosure pressure scenarios |
+| `anti-defensive-writing-Skill` | [evidence-led-narrative-and-defensive-writing.md](../architecture/evidence-led-narrative-and-defensive-writing.md), `SKILL.md` |
+| Four academic humanizer repositories above | [academic-prose-cleanup.md](../style/academic-prose-cleanup.md), `SKILL.md`, and cleanup/disclosure pressure scenarios |
 
 ### Academic prose integration scope — 2026-11-18
 
@@ -72,7 +81,7 @@ When another external skill materially changes this skill:
 2. state the exact generalized ideas retained;
 3. state code, defaults, examples, data, or claims deliberately not retained;
 4. link the internal destination files;
-5. update [update-log.md](update-log.md) and run the full validation suite.
+5. update `docs/update-log.md` in the source repository and run the full validation suite.
 
 If a source is merely installed, mentioned, or experimentally tested, label it `Consulted only` instead of implying migration.
 

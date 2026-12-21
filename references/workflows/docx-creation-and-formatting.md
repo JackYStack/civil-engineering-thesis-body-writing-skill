@@ -4,7 +4,7 @@ Use this workflow when the user asks to create a new Word manuscript, convert Ma
 
 This guide distills reusable workflow ideas from the external sources recorded in [external-skill-sources.md](../meta/external-skill-sources.md). It does not copy external scripts or establish a universal university format.
 
-For the author-confirmed HFUT thesis Word project, load [hfut-thesis-word-objects.md](../style/hfut-thesis-word-objects.md) and use its observed figure, table, bilingual-caption, and numbered-equation structures. Do not replace those calibrated objects with generic academic defaults.
+For school submissions, use the current degree-specific instructions, official template and applicable local project rules. Check which requirement governs each object before changing it. A previous thesis can illustrate prose but cannot establish layout. If a rule is silent, preserve compatible styles, fields and captions or consult the official example. Record unresolved scope conflicts.
 
 ## Branch First: create / convert / revise
 

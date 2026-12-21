@@ -21,7 +21,7 @@ Before drafting a paper-style or SCI-style section, identify:
 
 For introductions, literature reviews, methods, and Results and Discussion, also apply the phenomenon-mechanism-condition check in [phenomenon-mechanism-condition-framework.md](../architecture/phenomenon-mechanism-condition-framework.md). A strong SCI argument should not only say "few studies considered X"; it should show what observed puzzle exists, what mechanism may explain it, and under what condition the mechanism changes.
 
-For full paper drafting, keep a restrained storyline contract: the introduction raises one core contradiction, methods provide the route map, results answer the contradiction with evidence, and discussion states what remains bounded or unresolved. This should guide structure, not produce dramatic or promotional wording.
+For a full paper, introduce the central question, explain how it was tested, report the evidence and discuss what the findings mean. Include open questions when they affect interpretation or application.
 
 If the user only gives a topic without data, figures, model metrics, or intended conclusions, first output `待补证据清单` instead of drafting fluent but unsupported SCI prose.
 
@@ -86,13 +86,11 @@ At the section level, methods should function as a route map: the reader should 
 
 ### Results
 
-Results paragraphs should be organized by response indicator:
-
-`figure/table evidence -> trend -> quantified comparison -> mechanism -> implication`
+Choose the response or comparison that answers the research question. A result can be complete once the reader knows what changed, under which conditions and by how much.
 
 Prefer indicators such as failure mode, load-deflection response, slip, strain, stiffness, DCA, capacity, prediction error, or sensitivity ranking.
 
-Do not only report statistics or model metrics. Translate the data into the claim it supports: which indicator changed, relative to what baseline, what mechanism this implies, and whether the relation is linear, nonlinear, threshold-like, staged, or condition-dependent.
+State the relevant baseline and exceptions. Interpret a mechanism, threshold or change of regime only when the observations support that inference.
 
 For major findings, state the central answer before giving secondary numbers. Use figures and tables to substantiate the answer, not as the paragraph's only organizing logic.
 
@@ -110,9 +108,7 @@ Keep unrelated self-critique and generic warnings in working notes. Retain adver
 
 ### Conclusion
 
-Use concise numbered conclusions. Each item should be:
-
-`one claim + evidence basis + boundary/implication`
+Use concise conclusions, numbered when appropriate. Tie each finding to its evidence. Scope can be clear from the subject or shared conditions. Follow the [qualification check](../style/academic-prose-cleanup.md) when deciding whether a separate limitation is needed.
 
 Do not add new results, new references, or unverified design recommendations in conclusions.
 

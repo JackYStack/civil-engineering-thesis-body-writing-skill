@@ -1,6 +1,6 @@
 # Nature-Figure Cooperation Workflow
 
-Use this workflow when a civil-engineering thesis or paper needs a figure plan, a revision of an existing figure, or an actual publication figure. The two skills cooperate through a bounded handoff: `civil-thesis-body-writing` defines what the figure must prove; `nature-figure` decides how to plot, render, export, and visually validate it.
+Use this workflow for an explicit `nature-figure` request or a publication data plot selected for that handoff through [civil visuals](civil-visuals.md). The civil skill defines the supported comparison. The companion owns its backend, rendering, export and visual checks. Diagrams, native models, photographs and other media retain their own workflows.
 
 ## Responsibility boundary
 
@@ -13,7 +13,7 @@ Use this workflow when a civil-engineering thesis or paper needs a figure plan, 
 
 Do not copy `nature-figure` plotting APIs or backend rules into this skill. Load and follow that skill at execution time so its current contract remains authoritative.
 
-Apply [equation-figure-table-integrity.md](equation-figure-table-integrity.md) to source identity, transforms, uncertainty and data/prose agreement. This scientific/numeric check remains usable without the plotting companion; execution does not.
+Apply [equation-figure-table-integrity.md](equation-figure-table-integrity.md) to source identity, transforms, uncertainty and data/prose agreement. This handoff requires the companion. Independent local workflows remain available for their supported requests. Respect a specifically requested renderer.
 
 ## Figure brief
 

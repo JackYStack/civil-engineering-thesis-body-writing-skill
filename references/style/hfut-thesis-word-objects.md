@@ -1,59 +1,15 @@
-# HFUT Thesis Word Figure, Table, and Equation Objects
+# 合肥工业大学学位论文适用文件
 
-Use this guide when the controlling project is a Hefei University of Technology master's thesis Word document and the user has selected the author-confirmed local reference structure. It records the observed Word object structure for figures, tables, and equations; it is not a universal claim about every historical or future university template.
+仅在已明确学校且需要核对制度来源时查阅。优先读取项目中的当届通知、适用学位的正式模板与使用说明。学校明文要求优先，学院补充要求和校方示例按适用范围采用。不得从往届论文推断图片容器、线宽、题注编号、公式结构或个人信息。
 
-## Formatting-authority boundary
+### 已确认的合工大研究生项目
 
-Apply this guide only after the formatting authority has been resolved. A current official template or explicit university requirement overrides this project-calibrated guide. If neither is available, describe these rules as the author-confirmed project convention rather than an institution-wide requirement. Use the local reference only for structure and style; do not copy its author, title, data, captions, or conclusions.
+- [2026 年 3 月 9 日通知](https://xwgl.hfut.edu.cn/info/1003/1544.htm)要求导师同意，核心内容由研究生独立完成。辅助核对作者提供的内容、复绘已有数据、检查来源或整理格式时，保留真实用途。不能代造原始数据、研究方法、创新点与结论。
+- [2026 年 9 月 21 日评阅审查通知](https://xwgl.hfut.edu.cn/info/1003/1583.htm)要求按实际情况选用未使用或使用声明，评阅时提交，装订在学位论文版权使用授权书下一页。核查当期表单和学院要求，不能沿用早期单一表单，不能替作者选择、签署或宣称已获同意。
+- [2026 届全日制硕士工作安排](https://xwgl.hfut.edu.cn/info/1003/1543.htm)要求其中的专业学位硕士生按双导师填写。按学位与届别确认适用性。这些通知不直接决定本科、其他院校或期刊稿件的格式。
 
-## Bilingual caption contract
+## 研究生论文插图
 
-- Use point-separated chapter numbering: `图 3.1`, `Fig 3.1`, `表 3.1`, `Tab 3.1`, and `(3.1)`. Do not silently convert these labels to hyphenated numbering, `Fig.`, `Figure`, `Table`, or another convention.
-- Give the Chinese and English titles two separate Word paragraphs. A soft return inside one paragraph is not equivalent.
-- Keep the same number in both language versions and keep in-text callouts synchronized with the visible number.
-- When Chinese and English image versions are temporarily retained for later selection, keep them as two figure objects rather than a merged two-panel figure. Give each retained object a complete bilingual caption pair; a temporary version note does not replace either caption.
+依据《合肥工业大学研究生学位论文写作规范》第 3.2.2.2 节及标题行距规定，使用时核对当届文件。图在上，图题在下，图注和分图说明置于总图题上方。分图可用（a）、（b）等代号。总图题一般按章编号并配英文译文。图题单倍行距，段前、段后各半行，整图和图题不得分列两页。
 
-## Figure container contract
-
-The observed figure object is one centered **2-row × 1-column** Word table:
-
-1. The first row is the figure content row and contains the drawing or image.
-2. The second row is the caption row and contains two separate centered paragraphs in the same cell: Chinese first, English second.
-
-The wrapper may retain the Word table style `Table Grid`, but all borders explicitly set to `none`. Do not create a third row for the English caption. The observed captions follow forms such as `图 1.3  中文图题` and `Fig 1.3  English caption`, without a period after `Fig`.
-
-For the calibrated reference, the Chinese caption paragraph uses style `图目录`, the English caption paragraph uses style `图表`, and both are centered, 10.5 pt, and single-spaced. The effective Chinese/Latin font pairing is 宋体/Times New Roman. Preserve the controlling template's existing style definitions instead of recreating styles from names alone.
-
-Keep the two table rows together as one figure block. Preserve image aspect ratio and the existing anchoring behavior unless the task explicitly changes it.
-
-## Table container contract
-
-The observed table object is **not** enclosed with its captions in an outer wrapper table. Its document order is:
-
-1. Chinese caption paragraph, for example `表 3.1  中文表题`, style `表目录`;
-2. English caption paragraph, for example `Tab 3.1  English table title`, style `图表`;
-3. the native Word data table, style `三线表`.
-
-The data table is centered and occupies the available width (`w:tblW` percentage value `5000` in the calibrated reference). Cells are vertically centered. Caption and table text are effectively 10.5 pt with 宋体 for Chinese and Times New Roman for Latin text.
-
-For the three-line border model, top and bottom borders use `w:sz="12"` (1.5 pt), and the header bottom border uses `w:sz="4"` (0.5 pt). Suppress vertical borders and other internal horizontal borders. Apply the header rule to the last header row when a multi-row header is used. Do not place captions in a merged first row, and do not add an outer container merely to bind captions to the table.
-
-## Equation contract
-
-Use a native OMML equation in one paragraph with Word style `公式`. The calibrated paragraph is centered with 1.15 line spacing; mathematical runs use Cambria Math.
-
-Use one OMML **Equation Array** so the equation is centered and its number appears at the far right on the same line. The calibrated XML uses an equation-array alignment marker `#` followed by the parenthesized number object, producing a visible number such as `(2.1)`. Do not put a numbered equation in a one-row, three-column wrapper table, and do not position the number with repeated spaces or manual tab characters. Do not leave raw LaTeX in ordinary `w:t` runs.
-
-In Chinese body text, cite the equation as `式（2.1）`. The prose callout uses Chinese full-width parentheses even though the displayed equation number is `(2.1)`.
-
-## Structure validation
-
-For every created or revised object, validate OOXML structure before relying on rendered appearance:
-
-- **Figure:** confirm one 2-row × 1-column wrapper table, no visible borders, one figure-content row, and two caption paragraphs in the single caption cell.
-- **Table:** confirm two preceding caption paragraphs, no outer wrapper, native style `三线表`, top/bottom `w:sz="12"`, header bottom `w:sz="4"`, and no vertical/internal body rules.
-- **Equation:** confirm native OMML, paragraph style `公式`, an Equation Array with a right-side number, and no layout table or plain-text LaTeX substitute.
-- **Captions/callouts:** confirm `图/Fig`, `表/Tab`, point-separated numbers, bilingual paragraph order, and body references such as `式（2.1）`.
-- **Rendered result:** verify that images, titles, borders, equation alignment, and pagination match the controlling reference. For a single-section edit, inspect only the pages occupied by that section; use the broader DOCX audit workflow for global changes.
-
-If the generator cannot reproduce a native object reliably, clone the corresponding object from the controlling template/reference and replace only the image, text, or OMML payload while preserving styles and container structure.
+按实际插入尺寸核查图内中文为小五号宋体，英文和数字为小五号 Times New Roman（9 磅），有量纲的坐标写明单位。正文版心、图题样式和页眉页脚按适用模板核对。分图数量、宽高和间距根据论证与页面安排决定，校样尺寸只适用于该次排版。

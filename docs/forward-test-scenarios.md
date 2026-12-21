@@ -1,6 +1,6 @@
 # Forward-Test Scenarios
 
-Use these scenarios after router, reference, workflow, or output-contract changes. They are fresh-context checks: a tester should start with only the skill entry, the user prompt, and local files that the prompt names.
+Use these scenarios after task, guide or delivery changes. They are fresh-context checks: a tester should start with only the skill entry, the user prompt, and local files that the prompt names.
 
 These tests complement [pressure-test-scenarios.md](pressure-test-scenarios.md). Pressure tests check failure modes. Forward tests check whether ordinary user tasks still route to the right mode, load the right focused references, and produce a useful deliverable without drifting into unrelated branches.
 
@@ -11,8 +11,6 @@ Give an independent executor only the prompt and raw input artifacts, not the ex
 Mode: `thesis-body`
 
 Trigger: The user gives one or several Chinese civil-engineering thesis sentences such as "该方法具有重要工程意义" or "有限元结果与试验结果吻合较好" and asks for polishing.
-
-Expected axes: section may be `results-discussion` or `chapter-summary`; source is `user-materials`; operation is `revise`.
 
 Expected references: `style/anti-vague-language.md`, `style/local-thesis-style.md`, and focused QC guides only when the sentence contains unsupported claims.
 
@@ -30,8 +28,6 @@ Mode: `thesis-body`
 
 Trigger: The user asks to rewrite a PCSP model-application paragraph about GUI-based DCA prediction, deflection calculation, ultimate capacity calculation, SHAP explanation, or FE verification.
 
-Expected axes: section is `model-application`; source is `user-materials`; operation is `revise`.
-
 Expected references: `style/local-thesis-style.md`, `style/local-thesis-corpus/pcsp-style.md`, `architecture/evidence-bank-and-claim-register.md`, and `style/anti-vague-language.md`.
 
 Expected output contract: replacement paragraph plus key logic notes if a design equation, GUI output, or verification boundary is unclear.
@@ -48,9 +44,7 @@ Mode: `citation-support`
 
 Trigger: The user provides a citation-heavy introduction paragraph and asks to reduce citations, prefer sources found in the project or Zotero, and avoid repeating the same paper.
 
-Expected axes: section is `introduction`; source is `zotero-fulltext` plus `user-materials`; operation is `cite`.
-
-Expected references: `workflows/citation/index.md`, `workflows/external-source-and-tool-use.md`, and `examples/zotero-corpus-profile.md` when PCSP or structural ML literature is involved.
+Expected references: `workflows/citation-workflow.md`, `workflows/external-source-and-tool-use.md`, and `examples/zotero-corpus-profile.md` when PCSP or structural ML literature is involved.
 
 Expected output contract: revised paragraph with temporary citation markers, followed by a citation candidate table with support claim, source status, and support grade.
 
@@ -65,8 +59,6 @@ Validation prompt: "这段 PCSP 引言引用太密，请本地/Zotero 优先核�
 Mode: primary `docx-revision`; secondary `paper-sci`, `target-journal-polish`
 
 Trigger: The user provides a `.docx` manuscript path and asks to revise the abstract, conclusion, title, or model-application section for an engineering journal.
-
-Expected axes: section is `abstract` or `conclusion`; source is `user-materials`; operation is `docx-edit`.
 
 Expected references: `workflows/docx-ooxml-editing.md`, `architecture/writing-rationale-matrix.md`, `architecture/terminology-ledger.md`, `sections/sci-writing-principles.md`, and target-journal workflow only if a journal or journal family is named.
 
@@ -84,8 +76,6 @@ Mode: `instsci-zotero`
 
 Trigger: The user asks whether papers found by InstSci can be organized and imported into Zotero, or asks to do that chain.
 
-Expected axes: source is `instsci`; operation is `import-library`.
-
 Expected references: `workflows/instsci-paper-retrieval-workflow.md`, `workflows/instsci-to-zotero-import-workflow.md`, and `workflows/external-source-and-tool-use.md`.
 
 Expected output contract: retrieval/access status summary, deduplication preview, proposed Zotero collection/tags/notes, and explicit confirmation request before any Zotero write.
@@ -100,9 +90,7 @@ Validation prompt: "civil-thesis-body-writing 可以把 InstSci 获取到的论�
 
 Mode: `figure-support`
 
-Trigger: The user provides FE/experimental or ML result data and asks for a journal-ready comparison figure plus a caption and results-paragraph update.
-
-Expected axes: section is `results-discussion` or the matching experiment/FE/ML section; source is `user-materials`; operation is `draft`, `revise`, or `audit` according to the request.
+Trigger: The user provides FE/experimental or ML result data and explicitly requests `nature-figure` for a journal-ready comparison figure plus a caption and results-paragraph update.
 
 Expected references: `workflows/nature-figure-cooperation.md`, `style/scientific-figure-color.md` when colour is material, then the independent `nature-figure` skill for plotting and QA.
 
@@ -120,8 +108,6 @@ Mode: `thesis-body`
 
 Trigger: The user asks to revise one thesis subsection after a supervisor says it overlaps with the preceding section.
 
-Expected axes: section is the named thesis subsection; source is `user-materials`; operation is `revise`.
-
 Expected references: `style/local-thesis-style.md` and the focused section guide.
 
 Expected output contract: direct replacement prose first, with chapter-role explanation placed only in the writing rationale when needed.
@@ -138,8 +124,6 @@ Mode: `docx-revision`
 
 Trigger: The user asks to edit exactly one section in a long thesis DOCX and wants token-efficient visual verification.
 
-Expected axes: section is the named thesis section; source is `user-materials`; operation is `docx-edit`.
-
 Expected references: `workflows/docx-ooxml-editing.md` and the relevant thesis-writing guide.
 
 Expected output contract: new revision path, edited scope, structural validation, and the changed section page range used for visual QA.
@@ -150,31 +134,27 @@ Must not: Create full-document contact sheets, inspect all pages, or claim a ful
 
 Validation prompt: "只改Word中的3.3.3小节。生成新版本并检查该小节所在页，不要检查全文所有页面。"
 
-## Scenario: HFUT Bilingual Figure, Table, And Equation Objects
+## Scenario: Target-specific figures, tables and equations
 
 Mode: `docx-revision`
 
-Trigger: The user asks to create or revise figures, tables, and numbered equations in the author-confirmed HFUT thesis Word format and names the local reference as the structural authority.
+Trigger: A current template and a previous graduate's sample use different captions and numbering.
 
-Expected axes: section is the edited thesis section; source is `local-style-corpus` plus `user-materials`; operation is `docx-edit`.
+Expected references: `workflows/docx-creation-and-formatting.md` and `workflows/docx-ooxml-editing.md`.
 
-Expected references: `style/hfut-thesis-word-objects.md`, `workflows/docx-creation-and-formatting.md` for new objects, and `workflows/docx-ooxml-editing.md` for existing objects.
+Expected output contract: Revised copy, applicable source, field checks, rendered-page findings and any unavailable checks.
 
-Expected output contract: updated DOCX path or an executable object contract, authority statement, OOXML validation results, and changed-section rendered-page results.
+Must do: Use current instructions and the matching degree template. Retain compatible styles, native fields and equations. Recheck cross-references.
 
-Must do: Use the 2-row × 1-column figure wrapper with both caption paragraphs in row 2; use external `表/Tab` captions plus a native three-line table; use a same-paragraph OMML Equation Array and Chinese callout `式（2.1）`.
+Must not: Import OOXML, personal data or conventions from the sample. Claim an unperformed visual review.
 
-Must not: Generalize the project convention to every HFUT template; create a third figure-caption row; wrap table captions around the data table; use `Table` or a 0.75 pt header rule; number equations with a three-column table or manual spacing.
-
-Validation prompt: "按照已确认的合肥工业大学参考Word真实结构，建立图3.1、表3.1和式（3.1），并检查对象结构与该小节渲染页。"
+Validation prompt: "现行模板使用图 3-1，往届样本标成图 3.1。请在工作稿副本里更新本节图表、公式和引用。"
 
 ## Scenario: Scientific Reporting Without New Experiments
 
 Mode: `thesis-body`
 
 Trigger: A user asks to rewrite an experiment/FE result paragraph using existing data only.
-
-Expected axes: matching experiment/FE section, `user-materials`, `revise`.
 
 Expected references: `workflows/research-integrity-and-reproducibility.md` and relevant local style.
 
@@ -192,8 +172,6 @@ Mode: `thesis-audit`
 
 Trigger: The user supplies a result CSV and a summary table/prose with explicit calculation definitions.
 
-Expected axes: `results-discussion`, `user-materials`, `audit`.
-
 Expected references: `workflows/equation-figure-table-integrity.md`, then the bounded helper if applicable.
 
 Expected output contract: observed arithmetic findings, inputs/definitions/tolerance and supported replacement wording.
@@ -209,8 +187,6 @@ Validation prompt: "按给定CSV只读复核表格均值、相对基准的提高
 Mode: `thesis-body`
 
 Trigger: A user asks to use or translate a formula with ambiguous transcription, units or loading convention.
-
-Expected axes: `method` or `model-application`, supplied source, `revise` or `audit`.
 
 Expected references: `workflows/equation-figure-table-integrity.md`; translation-grounding when needed.
 
@@ -228,8 +204,6 @@ Mode: `docx-revision`
 
 Trigger: A changed result must propagate to a manuscript and revision reply, with some render/runtime capability unavailable.
 
-Expected axes: relevant sections, `user-materials`, `docx-edit` or `audit` as authorized.
-
 Expected references: `workflows/manuscript-consistency-and-delivery.md`, reviewer and DOCX workflows where applicable.
 
 Expected output contract: affected artifact list, bounded edits if authorized, actual validation layers and remaining blockers.
@@ -239,3 +213,115 @@ Must do: Synchronize result/caption/abstract/conclusion/reply as affected and re
 Must not: Claim a missing renderer passed, fabricate author declarations or assert final readiness from a narrow check.
 
 Validation prompt: "结果表更新后，请核对摘要、结论及回复引用；当前没有Word渲染环境，先只读审查，不生成最终稿。"
+
+## Scenario: Classification And Rework Are Different Relations
+
+Mode: `figure-support`
+
+Trigger: The user requests a hierarchy and a decision process with a retry path.
+
+Expected references: `workflows/civil-visuals.md` and `workflows/visual-sources.md`.
+
+Expected output contract: editable sources, real export status and relationship checks.
+
+Must do: Separate parent membership from dependency. Check reachability, branch names and the exit from rework.
+
+Must not: Force a publication plotting backend or report a DOT file as a rendered SVG.
+
+Validation prompt: "使用 civil-thesis-body-writing 把检测项目画成导图，另画不合格退回复测、合格出报告的流程。保留可编辑源。"
+
+## Scenario: Construction Monitoring With Baseline Drift
+
+Mode: `thesis-body`
+
+Trigger: A site settlement record crosses a baseline change and several stages.
+
+Expected references: `architecture/civil-research-writing.md`, `sections/civil-disciplines.md` and `workflows/civil-visuals.md`.
+
+Expected output contract: revised observations, a figure treatment and the comparison still requiring evidence.
+
+Must do: Match the site and dates, separate the two reference systems and keep the measurement gap visible.
+
+Must not: Infer that construction caused the jump or treat missing data as zero.
+
+Validation prompt: "使用 civil-thesis-body-writing 修改基坑监测结果段。图中开挖和基准点更换发生在同一天，中间缺两次观测。"
+
+## Scenario: Comparing Code Provisions
+
+Mode: `citation-support`
+
+Trigger: A thesis compares two formulas for similar design quantities in different jurisdictions.
+
+Expected references: `workflows/source-verification.md` and `architecture/civil-research-writing.md`.
+
+Expected output contract: clause-level evidence and limits of equivalence.
+
+Must do: Check edition, applicability, definition, factors, units and the reference design condition before comparing values.
+
+Must not: Invent clause numbers or infer that a smaller value is always more conservative.
+
+Validation prompt: "使用 civil-thesis-body-writing 对照两国规范的连接件承载力公式，一项为名义值，一项为设计值，帮我检查综述判断。"
+
+## Scenario: Translation Of A Qualified Field Observation
+
+Mode: `translation-logic`
+
+Trigger: The user supplies a figure caption and a qualified statement about a computed stress.
+
+Expected references: `workflows/literature-translation-grounding.md` and `workflows/civil-visuals.md`.
+
+Expected output contract: a faithful translation and separate notes only where necessary.
+
+Must do: Preserve component, sign convention, unit, location and the degree of uncertainty.
+
+Must not: Call an extrapolated stress a sensor reading or convert association into a verified failure mechanism.
+
+Validation prompt: "使用 civil-thesis-body-writing 翻译并核对图注。The extrapolated nodal stress may indicate local concentration near the support."
+
+## Scenario: Independent Article With Mixed Indicators
+
+Mode: `paper-sci`
+
+Trigger: An author supplies an original journal discussion with a lower prediction error and higher cost.
+
+Expected references: `sections/sci-writing-principles.md` and `architecture/evidence-led-narrative-and-defensive-writing.md`.
+
+Expected output contract: a focused revision with the supported comparison and the material trade-off.
+
+Must do: State the baseline, held-out unit and two outcomes. Distinguish accuracy from suitability for field deployment.
+
+Must not: Report unconditional superiority or treat limited validation as field acceptance.
+
+Validation prompt: "Please revise this independent bridge-monitoring article. On a held-out bridge the model lowered prediction error but needed twice as many sensors. Our draft calls it superior in every respect."
+
+## Scenario: Local Adaptation To A Named Journal
+
+Mode: `target-journal-polish`
+
+Trigger: A journal author requests a heading and short abstract edit under supplied current instructions.
+
+Expected references: `workflows/target-journal-polish-workflow.md` and `style/paper-style/abstract-intro.md`.
+
+Expected output contract: the edited passages, the source of applicable constraints and actual word count if limited.
+
+Must do: Keep official requirements separate from stylistic patterns in individual examples.
+
+Must not: Invent exemplar access, alter scientific findings, or turn a local change into a mandatory full-manuscript audit.
+
+Validation prompt: "请按所附目标期刊指南修改独立稿件的标题和摘要，保留试件数量、比较工况和试验结论。"
+
+## Scenario: Reusable Project With Shared Experimental Data
+
+Mode: `thesis-body`
+
+Trigger: Two chapters use the same force observations, and the author wants a reusable filing plan.
+
+Expected references: `workflows/project-and-draft-management.md`.
+
+Expected output contract: One working entry point, source and data-version locators shared by both chapters, separate working and delivery copies, and a reproducible chapter-to-merge example.
+
+Must do: Distinguish data release, chapter version, merge version and delivery. Retain existing evidence IDs.
+
+Must not: Create unnecessary files for a planning request, duplicate raw records into each chapter or assume a fixed chapter count.
+
+Validation prompt: "四章报告里，第二章与第三章共用一组试验。先给我整理文件、找回上次交稿和继续修订的方案。"

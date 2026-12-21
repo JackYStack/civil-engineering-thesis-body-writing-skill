@@ -1,85 +1,31 @@
-# Local Thesis Chapter Flow
+# 从段落到整章的论证衔接
 
-Use this file for chapter-level organization, section transitions, and chapter summaries in civil-engineering master's thesis body writing.
+写学位论文或修改连续正文时，先确认当前采用的大纲和文稿。短句润色只看足以判断含义的上下文。以下问题用于选材和复核，按需要使用，推敲过程留在稿外。
 
-## Overall Chapter Temperament
+## 读者已经知道什么
 
-- The chapter should read as an engineering investigation, not a collection of isolated paragraphs.
-- Start from the task of the chapter, then explain the object, method, parameters, indicators, evidence, mechanism, and boundary.
-- Prefer complete but not ornamental prose. The reader should know what was studied, how it was studied, what changed, why it changed, and where the result applies.
+进入一节时，找出读者可以直接沿用的条件。前文建立了量值定义，后文就从它所对应的试件、测点或加载段写起。若只需一个条件，提取这个条件即可。隔了多节或有两种容易混淆的定义时，用一次准确的回指帮读者找到依据。
 
-## Common Chapter Patterns
+把相邻两段各自的新发现说成一句话，连起来读。后一段若只是换一种说法，保留更有力的证据，删掉重复解释。若从现象直接跳到工程选择，就把判据、比较或验证结果放到判断之前。两个并列实例可以用相同的比较顺序，方便读者辨认异同。后一个实例应能检验前一判断、补足遗漏条件或展示另一种结果。只支持先后或共变时，保留相应的语气。
 
-### Introduction
+## 章节关系决定信息取舍
 
-Use when opening a chapter or major section:
+试把每一节最关键的判断连读。某条事实在本节看似次要，却可能是检验前文判断的唯一对照。例如，前文讨论模型整体误差，后文讨论相近方案能否区分。此时两案的实测差值与各自预测偏差的方向比再列一次总体误差更有用。读者要看出前一个结论为什么只回答了新问题的一部分。若更换了研究对象，先把两者都具备的比较条件交代清楚。
 
-1. State the problem carried over from the previous chapter.
-2. Identify the object or method used in the present chapter.
-3. Define the main parameters or response indicators.
-4. Explain the role of this chapter in the thesis chain.
+- **方法与验证。** 指明哪个观测量能检验模型中的关键假设。方法处给出定义和提取条件，验证处比较同一位置、阶段和尺度上的试验与计算结果。曲线在哪一段分开，会影响后续采用哪个输出量。
+- **平行研究。** 若两章共用公式却研究不同构件，在第二次使用时点出哪一项输入的物理含义或取法发生变化。共同问题可串起两章，量值能否横向比较则取决于条件。两项独立研究之间保持并列关系。
+- **参数分析与机理。** 从最能区分解释的工况出发。图表承载完整序列，正文挑出差距、转折、反常点或关键对照。只有相应的变形、受力或破坏证据支持时才展开机理。
+- **预测与应用。** 明确预测对象和使用者要作的决定。模型精度、反算所需输入与判据针对不同问题。应用处说明现有输出怎样进入计算，哪些参数需要另取，以及对照结果是否改变了选择。
+- **小结与后文。** 小结提炼已经回答的问题。后文从实际需要的证据接手。若已完成独立论证，可以收在结果上。按学校要求设置章节标题或小结。
 
-Avoid broad openings that only repeat the field background. The chapter opening should answer why this chapter exists.
+## 试读一处衔接
 
-### Method Foundation
+以下为示例。前文给出三点弯曲梁跨中位移的测量方法。后文要讨论模型在开裂后的误差。
 
-Use for theory, formula, FE model, ML model, or design workflow sections:
+> 开裂前，试验与计算的跨中竖向位移均随荷载近似线性增长。开裂后，在相同荷载下，跨中竖向位移的计算值逐渐低于实测值。
+>
+> 这部分差值在跨中裂缝扩展期间增大。为区分支座沉降和梁体变形的影响，按前述测量方法，从跨中位移中扣除两端支座竖向位移的平均值，再与模型结果比较。
 
-1. Explain the modelling or calculation object.
-2. State assumptions and input variables.
-3. Define output indicators and evaluation criteria.
-4. Explain how this method supports later validation or application.
+这一过渡依赖试验确有支座记录，且两端修正适用于跨中测点。若前文已用修正后的挠度，重复扣除会造成错误。证据不充分时可以止于开裂前后的比较。
 
-Do not present formulas or algorithms as a detached list. Each formula, variable, or model step should have a calculation role.
-
-### Experimental Or Numerical Results
-
-Use this order:
-
-1. Describe the investigated group, condition, or parameter.
-2. Point to figure/table evidence.
-3. State the trend or difference.
-4. Explain the mechanism.
-5. Add boundary or comparison if needed.
-
-Do not simply narrate every curve in order. Group curves by the analytical question.
-
-### Model Prediction Or Machine Learning
-
-Use this order:
-
-1. State data source and target variable.
-2. Define input features and output indicators.
-3. Explain preprocessing and model setting briefly.
-4. Compare models with explicit metrics.
-5. Explain key factors with SHAP or feature importance.
-6. State use boundary and avoid replacing engineering verification.
-
-### Design Method Or System
-
-Use this order:
-
-1. Put the tool or workflow first.
-2. Define required inputs.
-3. Define model outputs.
-4. Explain engineering post-processing.
-5. Explain parameter adjustment or verification.
-6. State applicability and non-substitution boundary.
-
-## Chapter Summary
-
-A chapter summary should not repeat the section list. It should extract bounded conclusions:
-
-1. Summarize the chapter task.
-2. Give numbered findings tied to indicators and evidence.
-3. State mechanism or design implication only when supported.
-4. State boundary if the conclusion depends on specimen type, model assumption, data range, or loading condition.
-
-Use `在本文参数范围内` when the conclusion is conditional.
-
-## Transition Rules
-
-- End a method chapter by preparing validation.
-- End a validation chapter by preparing parameter analysis.
-- End a parameter analysis chapter by preparing design method, model application, or conclusion.
-- If the next chapter changes method, explicitly name why the current chapter is insufficient and what the next method adds.
+交稿时回看开头提出的问题，确认结论中的对象、方法、比较和条件能在正文找到。另见[段落选材](paragraph-phrases.md)与[跨章一致性核对](../../workflows/manuscript-consistency-and-delivery.md)。

@@ -1,30 +1,17 @@
 # Local Civil-Engineering Thesis Style
 
-Use this file as the fast execution guide for Chinese civil-engineering master's thesis body writing. It distills the local big-thesis corpus into rules that can be applied during drafting, revising, and auditing.
-
-For close chapter-level calibration, source tracing, or full corpus examples, use [local-thesis-body-style-corpus.md](local-thesis-body-style-corpus.md). That file is the heavy provenance layer; this file is the lightweight writing layer.
-
-## Source Hierarchy
-
-- `local-thesis-style.md`: quick operational rules; load by default for local thesis body writing.
-- `local-thesis-body-style-corpus.md`: merged Word/PDF corpus summary; load only when the user asks to closely follow the local corpus, revise a full chapter, or calibrate PCSP/FE/ML thesis prose against local examples.
-- `anti-vague-language.md`: load for wording cleanup when claims contain `显著`, `较好`, `有效`, `重要`, `影响较大`, `价值`, or similar judgement words.
-- If this file and the corpus differ, prefer this file for ordinary output structure, and use the corpus for examples, wording tendencies, or source-level justification.
+Use these conventions for Chinese thesis prose where they fit the degree and the author's requested voice. For detailed specimen, FE, machine-learning or sandwich-panel examples, consult the [topic guides](local-thesis-body-style-corpus.md). For unsupported judgements consult [anti-vague language](anti-vague-language.md). Official requirements and actual project evidence control formatting and findings.
 
 ## Core Writing Contract
 
-Every substantive paragraph should answer as many of these slots as the evidence allows:
-
-`研究对象 -> 方法/模型 -> 参数/工况 -> 指标 -> 证据 -> 机理 -> 边界/用途`
-
-Minimum acceptable paragraph density:
+Choose the information that answers the paragraph's question. Across a section, check for the following as relevant. Conditions already clear from a preceding sentence, figure or table need repeating only if the comparison changes.
 
 - method paragraph: object, method, controlled variables, output indices, assumptions;
-- result paragraph: figure/table/data anchor, trend, quantified change or qualitative comparison, mechanism, implication;
+- result paragraph: evidence for the comparison, including exceptions. Discuss a mechanism or implication when supported and relevant.
 - literature paragraph: theme, prior consensus, remaining gap, thesis response;
 - design paragraph: input, output, calculation/check route, usable scenario, review boundary.
 
-Do not hide missing evidence behind smooth wording. If a number, figure, table, formula, code condition, or citation is needed but absent, downgrade the claim and list it under `需补充或确认`.
+Narrow a claim to what the available evidence supports. Keep unresolved checks outside the manuscript. See [handling qualifications](academic-prose-cleanup.md).
 
 ## Body-Prose Meta-Discourse Gate
 

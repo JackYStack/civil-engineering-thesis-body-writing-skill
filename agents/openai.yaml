@@ -1,7 +1,7 @@
 interface:
-  display_name: "土木论文写作"
-  short_description: "Draft, revise, cite, format, and coordinate publication figures for evidence-bounded civil-engineering manuscripts."
-  default_prompt: "Use $civil-thesis-body-writing to revise my civil-engineering manuscript or coordinate a publication figure with evidence-bounded claims and local-first support."
+  display_name: "土木工程科研写作与绘图"
+  short_description: "组织土木研究证据，撰写与核查论文，制作数据图、技术路线和模型图"
+  default_prompt: "请用 $civil-thesis-body-writing 结合我的研究对象、数据和目标读者，核对论证、选择合适的图件表达，完成本次指定的论文或图件任务。"
 
 policy:
   allow_implicit_invocation: true

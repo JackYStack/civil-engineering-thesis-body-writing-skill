@@ -20,8 +20,9 @@ class AgentInstallTests(unittest.TestCase):
         self.source.mkdir()
         for path, content in {
             'SKILL.md': '---\nname: civil-thesis-body-writing\ndescription: Write civil engineering prose.\n---\nRead references/workflows/agent-compatibility.md.\n',
-            'manifest.yaml': 'name: civil-thesis-body-writing\n',
-            'static/core/stance.md': 'Do not invent data.\n',
+            'references/index.md': 'Topic guides.\n',
+            'scripts/civil_visuals.py': 'print(1)\n',
+            'scripts/figure_quality.py': 'print(1)\n',
             'references/workflows/agent-compatibility.md': 'Keep host boundaries.\n',
             'references/style/example.md': 'Keep uncertainty.\n',
             'agents/openai.yaml': 'Codex only\n',
@@ -29,6 +30,8 @@ class AgentInstallTests(unittest.TestCase):
             'scripts/__pycache__/cached.pyc': 'do not export\n',
             'scripts/install.ps1': 'do not export\n',
             'scripts/tool.py': 'print("ok")\n',
+            'scripts/audit_numeric_consistency.py': 'print(2)\n',
+            'scripts/test_agent_install.py': 'do not export\n',
             'private.md': 'not part of public skill\n',
             'LICENSE': 'Preserve distribution terms.\n',
         }.items():
@@ -56,10 +59,10 @@ class AgentInstallTests(unittest.TestCase):
         with self.assertRaises(ValueError):
             installer.destination('claude-code', 'user', self.root)
 
-    def test_install_copies_references_and_static(self):
+    def test_install_copies_references_and_runtime_tools(self):
         target = self.root / 'project/.claude/skills' / installer.NAME
         installer.install(self.source, target, 'claude-code')
-        for name in ('SKILL.md', 'manifest.yaml', 'static/core/stance.md', 'references/style/example.md'):
+        for name in ('SKILL.md', 'references/index.md', *installer.TOOLS, 'references/style/example.md'):
             self.assertEqual((target / name).read_bytes(), (self.source / name).read_bytes())
         self.assertFalse((target / 'agents').exists())
 
@@ -98,7 +101,9 @@ class AgentInstallTests(unittest.TestCase):
         self.assertNotIn('private.md', names)
         self.assertNotIn('agents/openai.yaml', names)
         self.assertNotIn('scripts/install.ps1', names)
-        self.assertIn('scripts/tool.py', names)
+        self.assertNotIn('scripts/tool.py', names)
+        self.assertNotIn('scripts/test_agent_install.py', names)
+        self.assertTrue(installer.TOOLS.issubset(names))
         self.assertIn('LICENSE', names)
 
     def test_zip_structure_and_unicode_paths(self):
@@ -117,10 +122,25 @@ class AgentInstallTests(unittest.TestCase):
         self.assertEqual(output.read_bytes(), b'old archive')
 
     def test_missing_core_fails_before_install(self):
-        (self.source / 'manifest.yaml').unlink()
+        (self.source / 'references/index.md').unlink()
         with self.assertRaises(ValueError):
             installer.install(self.source, self.root / 'target', 'claude-code')
         self.assertFalse((self.root / 'target').exists())
+
+    def test_missing_tool_is_reported(self):
+        (self.source / 'scripts/civil_visuals.py').unlink()
+        with self.assertRaisesRegex(ValueError, 'civil_visuals'):
+            installer.payload(self.source, 'workbuddy')
+
+    def test_real_packages_keep_guides_and_exclude_maintenance(self):
+        root = installer.SOURCE
+        guides = {p.relative_to(root).as_posix() for p in (root / 'references').rglob('*.md')}
+        for host in ('claude-code', 'workbuddy'):
+            with self.subTest(host=host):
+                files = installer.payload(root, host)
+                self.assertFalse(guides - files.keys())
+                self.assertFalse(any(p.startswith('docs/') for p in files))
+                self.assertEqual({p for p in files if p.startswith('scripts/')}, installer.TOOLS)
 
     def test_failed_replacement_restores_original(self):
         target = self.root / 'target'

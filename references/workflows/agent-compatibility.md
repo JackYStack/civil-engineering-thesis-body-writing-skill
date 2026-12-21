@@ -38,15 +38,15 @@ python -X utf8 scripts/install_agent.py install --agent workbuddy --scope projec
 python -X utf8 scripts/install_agent.py package --agent workbuddy --output "/path/to/output/civil-thesis-body-writing-workbuddy.zip"
 ```
 
-在 WorkBuddy 的技能页选择添加/上传本地技能包，按客户端安全审查完成确认，再启用技能。ZIP只有一个技能顶层目录，保留 `manifest.yaml`、`static/` 和按需参考文件；WorkBuddy 导出副本补充平台展示字段，原始 `SKILL.md` 不变。`version: 0.1.0` 表示导出适配格式版本，不是论文或模型版本；`author` 标记来源仓库的维护者，不声明上游规则为原创。
+在 WorkBuddy 的技能页选择添加或上传本地技能包，按客户端安全审查完成确认后启用。ZIP 只有一个技能顶层目录。导出时为入口补充平台展示字段，源文件不变。`version` 表示适配格式版本，`author` 标记来源仓库维护者。
 
-本地项目安装不是云端技能部署；桌面个人库、云端个人库和团队项目库不得视为自动同步。若导入时丢失 `static/` 或参考文件，停止正式写作并报告缺失路径，不退回无依据的通用回答。
+本地安装与云端技能库分别管理。若缺少参考文件，说明受影响的任务，继续完成有依据的部分。
 
 ### 安装保护与导出范围
 
 已有同名目录默认拒绝覆盖；确认更新后加 `--replace`，旧目录会先备份到同级唯一的 `.bak-...` 目录。不删除备份、不自动重装其他技能。安装目录不能是源目录、源的上级或下级；检测到链接或冲突即拒绝。
 
-导出只选取技能入口、manifest、说明、验证依赖声明及 `static/`、`references/`、`scripts/`、`assets/` 中的受支持文件。排除 `.git`、`.github`、Codex 专属 `agents/openai.yaml`、缓存、旧安装器、运行产物及其他文件。部署包不等于完整开发仓库；维护时的分发验证应在原仓库执行，不能以部署包缺少仓库元数据判断写作规则失效。
+导出包含技能入口、参考资料、使用说明、可用的许可文件、图示资产及运行脚本。测试、`docs/` 维护记录、维护脚本、.git、.github、Codex 专用设置和缓存留在源仓库。维护验证在完整仓库执行。
 
 ## 运行前能力门
 
@@ -58,7 +58,8 @@ python -X utf8 scripts/install_agent.py package --agent workbuddy --output "/pat
 | 文件读取、目录搜索、shell | 映射到当前宿主的等价工具 | 只读权限不写文件；无 shell 就人工对照，不声称运行脚本或验证器 |
 | Zotero / InstSci / 网络检索 | 证据流程和确认规则 | MCP/连接器未配置或未授权则跳过外部调用，使用已提供文件；不能访问的引用标为未核实，不自动安装服务 |
 | DOCX / PDF / OCR / 公式 / 渲染 | 模板、对象保护和核对要求 | 依赖或字体缺失时，仅交付明确标注的文字修改稿；不生成伪兼容文件，不把未渲染页面判为通过 |
-| `nature-figure` / `nature-response` | brief、正文交接和局部修改 | 先确认宿主可加载这些独立技能；缺失时交付 brief 或修改段落，跳过实际绘图/回复包组装，不用普通写作输出冒充产物 |
+| 本地制图和模型 | XY、导图、流程、三角网格预览 | [按媒介选工具](civil-visuals.md)。Graphviz 缺失可只交 DOT，Matplotlib 与 Plotly 分别供曲线和网格使用。原生结果提取另查求解器能力 |
+| `nature-figure` / `nature-response` | 专项投稿图或回复包 | 选用时确认宿主能加载。缺失则保留已完成内容，明示专项交付缺口，尊重指定工具 |
 | 子 agent、浏览器/桌面控制、Codex 专属工具 | 抽象任务目的 | 无等价工具则顺序人工核对或跳过，并报告少了哪项独立检查；不调用 Codex 内部命名接口 |
 | Codex UI 元数据、自动调用策略 | 核心任务不依赖它们 | 在非 Codex 导出包中省略，不承诺宿主执行 `agents/openai.yaml` 的策略 |
 

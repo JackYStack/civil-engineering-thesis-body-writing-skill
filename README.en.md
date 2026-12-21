@@ -26,6 +26,12 @@ It links research objects, data, displays, formulas and literature to specific c
 
 Rule navigation: [Research and evidence](references/workflows/research-integrity-and-reproducibility.md) · [Grounded translation](references/workflows/literature-translation-grounding.md) · [Equations and displays](references/workflows/equation-figure-table-integrity.md) · [Consistency and delivery](references/workflows/manuscript-consistency-and-delivery.md) · [Integration scope and exclusions](references/meta/systematic-integration-map.md)
 
+## Civil research and figures
+
+Start with the [research question](references/architecture/civil-research-writing.md), [discipline checks](references/sections/civil-disciplines.md) and [source verification](references/workflows/source-verification.md). The [visual guide](references/workflows/civil-visuals.md) explores different ways to show the evidence at the intended publication width. You can request a numbered list of options, select several for rendering, or ask for figures directly. The guide includes four JSON examples, prompts and integration checks. See [tools and evidence](references/workflows/visual-sources.md) for software, MCP and publication guidance.
+
+From the skill root run `python -B -X utf8 scripts/civil_visuals.py spec.json out-01` with a fresh output directory. XY plots use Matplotlib. Diagrams retain DOT source and render with Graphviz when available. Plotly makes offline surface previews. Native FE extraction is separate. Use `nature-figure` for selected publication workflows.
+
 ## Quick Start
 
 1. Run `git clone https://github.com/JackYStack/civil-engineering-thesis-body-writing-skill.git`, or select `Code -> Download ZIP` on the GitHub repository page and fully extract it.
@@ -49,20 +55,18 @@ Rule navigation: [Research and evidence](references/workflows/research-integrity
 | Create, convert, or safely revise Word | `Use civil-thesis-body-writing for this Word task. First classify it as creation, Markdown conversion, or existing-DOCX revision; then follow the institution/journal template and validate equations, numbering, fields, and compatibility.` |
 | Organize InstSci/Zotero results | `Use civil-thesis-body-writing to organize these search results and show a deduplicated Zotero import preview before writing to the library.` |
 | Polish for a target journal | `Use civil-thesis-body-writing to research the target journal and comparable papers, report structural and depth differences, and then propose a full-manuscript revision plan.` |
-| Plan or generate a scientific figure | `Use civil-thesis-body-writing to establish the claim, data, and panel brief; hand plotting, export, and QA to nature-figure; then revise the caption and results text.` |
+| Plot, diagram or model | `Use civil-thesis-body-writing to preserve unloading paths and gaps in the plot, verify peak values and reconcile the caption with the source. Keep the editable files.` |
 
 ## How It Works
 
 ```mermaid
 flowchart TD
-    A[Manuscript, data, displays, equations and literature] --> B[Source anchors, evidence bank and terminology ledger]
-    B --> C[Load rules by genre, section and task]
-    C --> D[Draft, translate, polish, cite or revise documents]
-    D --> E[Scientific, numeric and cross-section checks]
-    E --> F[Prose, translation, findings or file delivery]
-    D -. When needed and authorized .-> G[Specialist plotting, computation and document tools]
-    G --> H[Inspect actual artifacts, native objects and rendering]
-    H --> F
+    A[Identify the deliverable] --> B{Local wording only}
+    B -->|Yes| C[Preserve technical meaning and return the edit]
+    B -->|No| D[Open the relevant guide and check evidence]
+    D --> E[Write, verify sources or create figures and documents]
+    E --> F[Check affected values, references and actual files]
+    F --> G[Deliver results with any material unresolved issues]
 ```
 
 Small edits load only relevant rules, not the entire workflow. The read-only helper recomputes explicitly mapped CSV checks. Plotting, symbolic/statistical computation, FE execution and Word/PDF rendering use available specialist tools; unperformed steps are not passes.
@@ -85,7 +89,7 @@ Small edits load only relevant rules, not the entire workflow. The read-only hel
 | InstSci/Zotero | Retrieval organization, import preview, and duplicate checks | Confirm before library writes; access success is not citation support |
 | Target-journal polishing | Journal requirements, exemplar differences, and a revision blueprint | Research before rewriting; do not imitate exemplar wording |
 | Format and final audit | Rule authority, format ledger, readiness gate, and fix preview | Generic rules do not prove institutional compliance; skipped checks are not passes |
-| Scientific-figure cooperation | Figure brief, semantic colour mapping, nature-figure handoff, artifact QA, and manuscript reintegration | The writing skill does not bypass the Python/R gate or claim artifacts without data and inspected files |
+| Civil engineering visuals | Plots, hierarchies, workflows, CAD/BIM, fields, maps and photographs | Choose tools by source and purpose. Keep observation, simulation and illustration distinct |
 
 See the [academic prose cleanup guide](references/style/academic-prose-cleanup.md), [reviewer-driven revision workflow](references/workflows/reviewer-driven-revision.md), and [anti-defensive writing guide](references/architecture/evidence-led-narrative-and-defensive-writing.md). The three language-editing intensities operate within the existing draft/revise routes; they are not separately installed skills.
 
@@ -118,7 +122,7 @@ The hosts share writing rules, not MCP connections, permissions, credentials, or
 
 ### Windows
 
-- **Prerequisite:** Codex and PowerShell, plus a complete repository directory containing `SKILL.md`, `manifest.yaml`, `static/`, `references/`, `scripts/`, and `agents/`.
+- **Prerequisite:** Codex and PowerShell, plus a complete repository directory containing `SKILL.md`, `references/`, `scripts/`, and `agents/`.
 - **Action:** Run this command from that directory:
 
 ```powershell
@@ -208,7 +212,7 @@ python3 -m venv .venv-validation
 ./.venv-validation/bin/python -X utf8 scripts/validate_all.py .
 ```
 
-Both dependency installation and validation call the virtual environment interpreter directly, so activation is not required. PyYAML is required only for repository validation; the skill runtime remains dependency-free. The complete entry point checks the router, manifest, output contracts, pressure tests, forward tests, writing style, citation workflow, public distribution, and privacy rules. GitHub Actions runs the same entry point on pushes to main, pull requests, and manual dispatch.
+Both dependency installation and validation call the virtual environment interpreter directly, so activation is not required. PyYAML is for repository validation. Rendering dependencies depend on the medium. Checks cover the task table, links, scenarios, numeric tools, figures, installation and distribution privacy. GitHub Actions runs the same entry point on pushes to main, pull requests, and manual dispatch.
 </details>
 
 ## Repository Structure
@@ -218,11 +222,10 @@ Both dependency installation and validation call the virtual environment interpr
 
 ```text
 civil-thesis-body-writing/
-  SKILL.md                 # Lightweight router
-  manifest.yaml            # Mode, section, source, and operation map
-  static/                  # Core rules and task fragments
+  SKILL.md                 # Task selection and deliverables
   references/              # On-demand workflows, styles, and examples
-  scripts/                 # Installers and deterministic validators
+  scripts/                 # Numeric checks, figures, installers and tests
+  docs/                    # Regression scenarios and change history in the source repository
   agents/openai.yaml       # Codex UI metadata
   .github/                 # CI and structured issue intake
 ```
@@ -246,7 +249,7 @@ This is a public repository. Issue Form `required` settings provide a structured
 This skill's architecture and several generalized workflows were informed by the following public projects. We thank their authors and maintainers:
 
 - [Gostyan/docx-skill-4-cn-paper](https://github.com/Gostyan/docx-skill-4-cn-paper): DOCX creation/conversion/revision branches and formatting validation.
-- [Yuan1z0825/nature-skills](https://github.com/Yuan1z0825/nature-skills): router/manifest architecture, academic-writing methods, and the bounded `nature-figure` cooperation route.
+- [Yuan1z0825/nature-skills](https://github.com/Yuan1z0825/nature-skills): earlier routing design, academic-writing methods, and the bounded `nature-figure` cooperation route.
 - [WUBING2023/PaperSpine](https://github.com/WUBING2023/PaperSpine): motivation threads, evidence banks, writing-rationale matrices, and logic-transfer audits.
 - [google-deepmind/science-skills](https://github.com/google-deepmind/science-skills): external-tool records, source status, and evidence boundaries.
 - [Rimagination/instsci](https://github.com/Rimagination/instsci): paper retrieval, access-status records, and Zotero handoff.

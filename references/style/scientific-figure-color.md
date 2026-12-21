@@ -2,7 +2,7 @@
 
 Use this guide when selecting, revising, or auditing colours for thesis and journal figures. It converts visual examples into task-specific rules; it is not a licence to copy a palette without checking data semantics, accessibility, and the target journal.
 
-When the user requests an actual rendered figure rather than a colour plan/audit, first build the manuscript-facing brief with [nature-figure-cooperation.md](../workflows/nature-figure-cooperation.md), then hand plotting, export, and visual QA to `nature-figure`.
+Use [civil visuals](../workflows/civil-visuals.md) to choose the correct medium. Check printed and on-screen colours against the actual output. For a `nature-figure` handoff follow [its cooperation guide](../workflows/nature-figure-cooperation.md).
 
 ## Source status
 

@@ -1,21 +1,6 @@
 # Target-Journal Polish and Full-Manuscript Revision Workflow
 
-Use this reference when the user asks for target-journal polishing, SCI submission polishing, journal-specific rewriting, whole-manuscript English revision, or matching a manuscript to a named journal such as `Engineering Structures`, `Structures`, `Journal of Building Engineering`, `Construction and Building Materials`, etc.
-
-This is a branch workflow. Do not run it for ordinary thesis-section writing or short paragraph polishing.
-
-This branch applies to independent journal manuscripts only. Do not use it to extract, compress or reorganize a thesis/chapter into an article; that capability has been removed. A change of target journal for an existing journal manuscript is not a thesis conversion.
-
-## Trigger Phrases
-
-Activate this workflow when the user asks for:
-
-- `目标期刊润色`, `按目标期刊修改`, `期刊适配`, `投稿前修改`;
-- `整篇SCI润色`, `英文投稿稿整篇修改`, `SCI投稿稿重写`;
-- `对标Engineering Structures/Structures/JOBE/...`;
-- `下载/学习几篇同方向范文`;
-- `比较我的论文和目标期刊论文的风格、字数、深度`;
-- `判断亮点是否符合期刊偏好`.
+Use when a specific journal or a comparison with exemplar papers controls the edit. Apply the relevant official requirements to the requested scope. If a full comparison is needed, use the stages below. For an independent manuscript without a specified venue follow [general journal writing](../sections/sci-writing-principles.md).
 
 ## Required Inputs
 
@@ -175,7 +160,7 @@ Before returning the final manuscript or revised sections, check:
 
 ## Output Format
 
-For target-journal polish/revision:
+For a full article adaptation use the applicable items below. A local edit only needs the changed passage and any journal evidence that affects that edit. Label inaccessible examples and skip comparisons that require unavailable full text.
 
 1. `目标期刊调研：` aims/scope, author-guide constraints, exemplar selection logic.
 2. `范文索引：` 3-6 comparable papers with path/DOI/URL and access status.

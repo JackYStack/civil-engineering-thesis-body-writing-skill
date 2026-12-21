@@ -164,13 +164,7 @@ Each numbered conclusion should contain one claim only. Do not add new data or r
 
 ## Paragraph Flow Rule
 
-Each paragraph should have one message:
-
-1. first sentence states the paragraph job;
-2. middle sentences provide evidence or reasoning;
-3. final sentence states mechanism, implication, transition, or boundary.
-
-If one paragraph contains both literature review and this-study result interpretation, split it.
+Read the paragraph in context. A reader should be able to identify what changes between the opening and the close. Anchor new evidence in a familiar object, comparison or unresolved question. Let the strongest supported finding determine where to stop. A direct comparison with a published result can belong beside the observation it explains. Start another paragraph when the question or line of reasoning changes.
 
 ## Verb Calibration
 

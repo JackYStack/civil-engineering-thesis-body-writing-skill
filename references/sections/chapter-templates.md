@@ -1,6 +1,6 @@
-# Chapter Templates for Civil Engineering Master's Thesis Body Text
+# Chapter Templates for Civil Engineering Research
 
-Use this reference when drafting full sections or chapters. Adapt the templates to the user's actual outline and evidence.
+Use the following experimental and numerical chapter patterns selectively. For a design study, field case, analytical model, dataset or software contribution, start with [research writing](../architecture/civil-research-writing.md) and [discipline checks](civil-disciplines.md). Follow the actual question, degree and evidence. Section numbering here is illustrative.
 
 ## 1. 绪论
 
@@ -143,9 +143,7 @@ Use control-variable logic:
 
 `在验证模型可靠性的基础上，选取...作为变化参数，其余参数保持不变，分析...对...的影响。`
 
-Each parameter subsection:
-
-`parameter definition -> trend -> quantitative comparison -> mechanism -> design implication/boundary`
+Compare responses over the tested parameter range. Include mechanisms or design consequences only where the evidence and the chapter question warrant them.
 
 ## 4. 机器学习/数据驱动章节
 
@@ -212,13 +210,7 @@ Avoid unsupported wording:
 
 ## 6. 本章小结
 
-Start with a one-sentence chapter task:
-
-`本章围绕...开展了...研究，主要得到以下结论：`
-
-Each numbered item should be claim + evidence + boundary:
-
-`（1）...结果表明，...。在...条件下，...，说明...。`
+Summarize the findings that answer the chapter question. State shared conditions once, then attach any exception to the result it qualifies. Use [the prose guide](../style/academic-prose-cleanup.md) for cases where a limitation changes the conclusion.
 
 Avoid:
 

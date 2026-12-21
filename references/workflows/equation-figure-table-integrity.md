@@ -30,7 +30,7 @@ Create the smallest useful record. A shared-source revision should update depend
 
 For Markdown use supported math delimiters, not plain code as rendered equations. Preserve the printed source number as a locator; generated manuscript numbering is a separate namespace. Do not translate variable names inside a formula.
 
-For DOCX follow [docx-creation-and-formatting.md](docx-creation-and-formatting.md) and, only for the confirmed project, [hfut-thesis-word-objects.md](../style/hfut-thesis-word-objects.md). Use native OMML when required, check the actual mathematical payload and number/callout mapping, and inspect rendered affected pages. Raw LaTeX in ordinary text and a raster equation are not native editable equations. No universal equation wrapper overrides the controlling template.
+For DOCX follow [docx-creation-and-formatting.md](docx-creation-and-formatting.md). Use native OMML when required, check the actual mathematical payload and number/callout mapping, and inspect rendered affected pages. Raw LaTeX in ordinary text and a raster equation are not native editable equations. No universal equation wrapper overrides the controlling template.
 
 ## Figures: distinguish evidence types
 
@@ -53,7 +53,7 @@ For quantitative work check:
 
 For image/contour work preserve raw files and record crop, contrast, scale calibration, colormap/range, stitching, reuse and data linkage as relevant. Do not selectively hide contrary damage or compare separately auto-scaled clouds as if their colors had a common scale.
 
-Actual figure execution follows [nature-figure-cooperation.md](nature-figure-cooperation.md), including its backend gate and dependency boundary. Hand over source/semantics/transforms/uncertainty, then inspect returned files rather than claiming a brief is a generated figure. On newer companion versions check source-preflight, alignment, rendered collisions and transform/uncertainty consistency when available; use the companion's actual current interface, not invented commands.
+Choose the appropriate medium through [civil visuals](civil-visuals.md). Confirm the source, position, transforms and uncertainty before plotting. Inspect actual files and return to the manuscript. If the publication workflow uses [nature-figure cooperation](nature-figure-cooperation.md), follow its current backend selection, preflight, layout and export checks.
 
 Inspect final inserted/printed size: readable labels and math, no clipping/collision, coherent panels, color-vision and grayscale distinctions, expected physical size, actual export format and embedded fonts/raster resolution as relevant. A source-code lint cannot replace rendered review, and a visually attractive figure cannot validate its data.
 

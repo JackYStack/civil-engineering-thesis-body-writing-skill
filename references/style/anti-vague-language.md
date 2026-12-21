@@ -264,9 +264,7 @@ Do not write a result paragraph without figure/table/equation/data support. If n
 
 ### Chapter Summary and Conclusion
 
-Each numbered item should be:
-
-`one claim + one evidence basis + one boundary/implication`
+Tie each conclusion to a finding. Use the [qualification check](academic-prose-cleanup.md) to decide whether the reader needs further context.
 
 Do not introduce new data, new literature, or unverified engineering recommendations in summaries.
 

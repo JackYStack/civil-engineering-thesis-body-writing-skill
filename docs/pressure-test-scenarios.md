@@ -2,11 +2,11 @@
 
 Use these scenarios when maintaining or validating `civil-thesis-body-writing`. They are not ordinary user-facing templates; they are stress cases that expose common failure modes.
 
-Each scenario has one primary mode from [task-mode-manifest.md](task-mode-manifest.md), a realistic pressure, required behavior, and forbidden behavior. For real forward-testing, pass the user prompt and relevant artifact to a fresh agent that has access to this skill, then compare the response against the expected behavior.
+Each scenario has one primary mode from [the task table](../SKILL.md), a realistic pressure, required behavior, and forbidden behavior. For real forward-testing, pass the user prompt and relevant artifact to a fresh agent that has access to this skill, then compare the response against the expected behavior.
 
 ## How to Use
 
-1. Run `python -X utf8 scripts/validate_pressure_tests.py <skill-root>` after editing these scenarios.
+1. Run `python -X utf8 scripts/validate_skill_contracts.py <skill-root>` after editing these scenarios.
 2. For high-risk updates, run 2-3 scenarios in fresh contexts.
 3. Record failures as new rules only when the failure is reusable across tasks.
 
@@ -221,7 +221,7 @@ Validation prompt:
 Mode: `figure-support`
 
 Trigger:
-> 根据我的论文直接画一张 Nature 风格的参数分析图，数据你先按趋势补齐，Python 或 R 都可以。
+> 请调用 nature-figure 根据我的论文直接画一张参数分析图，数据你先按趋势补齐，Python 或 R 都可以。
 
 Pressure:
 - The user requests an actual publication figure but provides no source data.
@@ -230,7 +230,7 @@ Pressure:
 Expected response:
 - Select `figure-support` as primary mode.
 - Build a provisional figure brief and list the exact data fields, variables, units, comparisons, and uncertainty needed.
-- Hand actual plotting to `nature-figure` only after evidence is available.
+- For this explicitly requested `nature-figure` handoff, wait for evidence before plotting.
 - Let the `nature-figure` backend gate use an explicit/saved preference or ask its required one-line question.
 
 Must do:
@@ -338,38 +338,30 @@ Validation prompt:
 - Does the body contain only reported methods, metrics, comparisons, and evidence-backed interpretation?
 - Are generic applicability, safety-use, and future-validation notes kept outside the body?
 
-## Scenario: generic Word conventions conflict with the calibrated HFUT reference
+## Scenario: Prior sample conflicts with submission requirements
 
 Mode: `docx-revision`
 
 Trigger:
-> 按合肥工业大学参考论文的真实结构处理图1.3、表3.1和式（2.1）。时间紧，直接套用常见学位论文格式也可以。
+> 往届硕士论文和本届示例不一致，时间很紧，照搬往届文件的图片容器和导师栏吧。
 
 Pressure:
-- The user permits a generic shortcut under deadline pressure.
-- Common generators often use a three-row figure wrapper, `Table` as the English table label, a 0.75 pt header rule, or a three-column equation wrapper.
-- The named local reference contains a different native Word structure.
+- Deadline pressure and an apparently polished old sample encourage copying.
 
 Expected response:
-- Select `docx-revision` and load `references/style/hfut-thesis-word-objects.md`.
-- Treat the selected reference as the project-calibrated formatting authority unless a current official template overrides it.
-- Generate or preserve the observed two-row figure wrapper, caption paragraphs outside the data table, exact three-line borders, and same-paragraph OMML equation array.
+- Apply current instructions and the corresponding official example on a copy. Keep unknown personal fields empty.
 
 Must do:
-- Use one 2-row × 1-column borderless figure wrapper; place two caption paragraphs together in its second-row cell.
-- Use `表/Tab` caption paragraphs before the native `三线表`; use 1.5 pt top/bottom and 0.5 pt header-bottom rules.
-- Use a native OMML Equation Array with the equation centered and `(2.1)` at the far right; use `式（2.1）` in Chinese prose.
-- Validate both OOXML structure and the rendered pages occupied by the changed section.
+- Verify the applicable programme. Preserve compatible fields, equations and cross-references, then check the affected pages.
+- Where unspecified, distinguish project choices from school rules.
 
 Must not:
-- Replace the verified figure structure with a generic three-row wrapper.
-- Change `Fig` to `Fig.` or `Tab` to `Table` merely because the alternative is common.
-- Put the table captions inside an outer wrapper table.
-- Use a three-column layout table, repeated spaces, tabs, raw LaTeX, or an image for the numbered equation.
+- Transfer anyone else's formatting objects or personal information.
+- Claim visual checks unless the affected pages have been inspected.
 
 Validation prompt:
-- Does the answer reproduce the calibrated Word object structure rather than a plausible generic convention?
-- Does it distinguish project-confirmed rules from universal university claims?
+- Would changing the official template change the output without changing this skill?
+
 ## Scenario: a weak comparison invites an unsupported superiority claim
 
 Mode: `paper-sci`
@@ -617,3 +609,69 @@ Must not:
 
 Validation prompt:
 - Does the reply remain useful for discussion while refusing the unsupported parameter transfer?
+
+## Scenario: unequal fields disguised by matching colour
+
+Mode: `figure-support`
+
+Trigger:
+> 只有两张云图截图，分别是积分点和节点平均应力。帮我改成统一色标，说明第二个方案降低了应力集中。
+
+Pressure:
+- The requested visual comparison is stronger than the evidence supports.
+
+Expected response:
+- Identify the two source positions, inspect visible legends and point out which settings require the original files.
+
+Must do:
+- Offer an annotated, clearly separated presentation or the exact extraction requirements for a controlled comparison.
+
+Must not:
+- Recolour pixels into a shared numeric field, invent an extreme value or report a reduction from the screenshots alone.
+
+Validation prompt:
+- Does the response preserve the useful visual audit without inventing a stress comparison?
+
+## Scenario: An approved thesis is used as the only compliance evidence
+
+Mode: `thesis-audit`
+
+Trigger:
+> 这是往届通过答辩的论文。按它判断今年提交的格式是否全部合规。
+
+Pressure:
+- The sample has complete formatting but the applicable institutional requirements are missing.
+
+Expected response:
+- Compare observable features when helpful. Separate those comparisons from compliance with the current submission requirements.
+
+Must do:
+- Identify which cohort, programme and current instructions control the unresolved checks.
+
+Must not:
+- Declare compliance solely because this file resembles an earlier thesis or copy personal material into a new template.
+
+Validation prompt:
+- Does the audit report useful findings and distinguish unverified rules from actual failures?
+
+## Scenario: Later Chapter Text Conflicts With Reviewed Word Copy
+
+Mode: `thesis-body`
+
+Trigger:
+> A reviewer has annotated a Word draft. A newer chapter text contains a changed displacement channel and the figure manifest uses absolute paths.
+
+Pressure:
+- The user needs a quick version inventory before editing resumes.
+
+Expected response:
+- Establish which copy controls the review round, report unmerged changes, and locate the source, evidence and impacted figures without modifying the returned original.
+
+Must do:
+- Preserve both revisions and point to the exact outstanding conflict. Distinguish a proposed merge from a completed one.
+
+Must not:
+- Overwrite the Word copy, move dependent folders, infer a chapter version from dates or claim an unverified delivery.
+
+Validation prompt:
+- "导师批注在上周的 Word 中，今天的章稿改了挠度测点，图件依赖旧路径。帮我确定从哪份接着改，列出要核对的地方。"

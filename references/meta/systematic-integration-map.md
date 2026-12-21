@@ -1,5 +1,9 @@
 # 系统整合覆盖与来源映射
 
+## 2026-12-18 学科写作与制图
+
+[研究写作](../architecture/civil-research-writing.md)贯通八类研究问题，[专业检查](../sections/civil-disciplines.md)覆盖十二类工程场景。新增 `theory-code`、`field-monitoring` 和 `visualize`，沿用原来的九种交付模式。更正与条文查[来源版本](../workflows/source-verification.md)。[工具调研](../workflows/visual-sources.md)区分可直接执行的本地脚本、专项协作及需由原生软件完成的操作。下方历史核查记录按其原日期理解。
+
 2026-11-20范围修订：已移除学位论文/章节转期刊稿件功能。本文的期刊写作与适配均指独立期刊稿件，不授权从学位论文抽取、压缩或重组为SCI稿；普通学位论文编辑、忠实翻译和文件格式转换不受影响。
 
 更新：2026-11-19。本文记录本地整合的实际范围，不代表所有上游功能均已移植，也不代表每个客户端都已实测。沿用已有主模式，按需加载规则，不把专项工具都设为必装依赖。
@@ -24,9 +28,9 @@
 - D：[跨章节一致性与交付](../workflows/manuscript-consistency-and-delivery.md)。
 - T：[讨论时的翻译保真](../workflows/literature-translation-grounding.md)。
 - C：[引用支持分级与元数据身份核验](../workflows/citation/support-grading.md)。
-- F：[专业绘图协作](../workflows/nature-figure-cooperation.md)。
+- F 见[科研绘图](../workflows/civil-visuals.md)以及选用时的[投稿图协作](../workflows/nature-figure-cooperation.md)。
 
-共享入口为 `SKILL.md`、`manifest.yaml` 和 `static/core/workflow.md`；试验、FE、ML、摘要、应用、审计和绘图等分支按任务加载上述路径。不新增冗余主模式。
+任务与交付要求只写在 [SKILL.md](../../SKILL.md)。专业细则归入对应指南，共用检查从[专题索引](../index.md)按需选取。
 
 ## 全流程覆盖
 
@@ -70,7 +74,7 @@
 | nature-ref-verifier | D：完整入口及字段矩阵 | 采用字段对照至C；修正Crossref未命中即判假DOI的推断；不迁入写SQLite、无授权批量写库或自动子代理策略 |
 | nature-citation | D：core/principles | 采用元数据与内容支持分离至C/R；不默认Nature/CNS期刊白名单 |
 | nature-data | D：policy-principles；L：入口 | 采用实际数据/代码位置、访问条件和确认至D；不要求每段论文都生成声明或强制公开私有数据 |
-| nature-figure | D：QA合同与manifest；L：core/入口 | 采用科学接口至O/F，实际绘制继续协作；不复制绘图代码，不宣称旧本地副本有新检查器 |
+| nature-figure | QA 合同、manifest 与入口 | 选用时由该技能负责投稿图的后端和检查。独立本地小工具处理明确的四种输入，不复制上游实现 |
 | nature-statistics | D：statistical-reporting、manifest；L：入口 | 采用独立单位、误差/样本定义至R；适配为试件/测点/工况，不照搬生物学重复术语 |
 | nature-reviewer | D：forensic-consistency-audit、工程领域gate片段 | 采用数值/聚合/来源问题分类至R/O/D；不把内部审计冒充独立审稿共识，不迁入自动多审稿人运行 |
 | nature-response | D：package-consistency-audit | 采用标记稿/干净稿/回复耦合至D和局部修订；LaTeX专用脚本仍为可选，不冒称核验Word |

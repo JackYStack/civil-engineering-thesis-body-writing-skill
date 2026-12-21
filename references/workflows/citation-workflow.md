@@ -1,36 +1,8 @@
-# Local-First Citation Workflow
+# 核实一句话需要什么证据
 
-This file is now a compatibility entry for the former merged citation workflow. Keep this path valid for old prompts, but load the focused files below for actual citation work.
+先看这句话是谁的发现。本文的试验、计算、模型精度和软件结果回到项目记录。已有研究、方法依据、机制解释及规范要求，逐项查外部来源。混在一句话中的两类判断可以分开写。
 
-## Load Order
-
-| File | Load When |
-|---|---|
-| [citation/index.md](citation/index.md) | You need the citation workflow map and do not yet know which focused guide to open. |
-| [citation/local-first-search.md](citation/local-first-search.md) | You need to find or verify candidate literature from user references, local files, Zotero, InstSci, or web fallback. |
-| [citation/support-grading.md](citation/support-grading.md) | You need to decide whether a source strongly supports a sentence, partially supports it, or should not be cited. |
-| [citation/output-format.md](citation/output-format.md) | You need to insert temporary markers, build a citation support bank, or return a candidate table. |
-| [citation/pcsp-directions.md](citation/pcsp-directions.md) | The topic is PCSP/ICSP, connector behaviour, DCA, partially composite sandwich panels, FE modelling, or PCSP data-driven prediction. |
-
-## Core Policy
-
-- Search local and user-provided evidence first. Use web search only when local evidence is insufficient, stale, or needs metadata verification.
-- Treat citation work as claim-level support. Every candidate must state the exact sentence or focused claim it can support.
-- Do not use external literature to replace the user's own test, finite-element, machine-learning, GUI, formula, or chapter-result evidence.
-- Retrieval/access status is not citation support. A Zotero record, InstSci download result, title match, abstract, or publisher metadata must still be inspected for the specific claim.
-- Use temporary markers `[R1]`, `[R2]`, ... unless the user provides a stable numbered bibliography.
-- Do not renumber the final bibliography. Output a candidate table for later integration.
-
-## Quick Workflow
-
-1. Segment the draft into citable claims.
-2. Skip claims that should be supported by the user's own figures, tables, formulas, datasets, or section evidence.
-3. Search user-provided and local sources first.
-4. Use web, DOI, publisher, standards, or InstSci fallback only when needed.
-5. Grade each candidate with [citation/support-grading.md](citation/support-grading.md).
-6. Insert markers and return the table using [citation/output-format.md](citation/output-format.md).
-7. Flag unsupported claims, metadata-only candidates, or sources needing full-text confirmation.
-
-## Maintenance Note
-
-Keep this compatibility entry short. New citation rules should be added to the focused files under `references/workflows/citation/`, registered in [citation/index.md](citation/index.md), and checked by `scripts/validate_citation_workflow.py`.
+1. 对照工程对象、受力或环境条件、指标定义和比较基准。[检索候选](citation/local-first-search.md)从已有原文和文献库开始，必要时查外部数据库与出版机构。夹心墙板可参考[专用检索方向](citation/pcsp-directions.md)。
+2. 对受版本影响的证据核查[更正、撤稿和标准有效性](source-verification.md)。遇到公式、图表或扫描件，用[原页复核](pdf-extraction-and-fulltext-qc.md)。记录真实查阅范围。
+3. 用[支持程度](citation/support-grading.md)判断原文能支撑到哪里。若原文只报告特定工况，改窄句子。保留相反结果。没有足够证据就指出缺口。
+4. 少量核查直接给出改句和出处。批量核查用[引文对应表](citation/output-format.md)。沿用已有编号，候选文献可临时标 `[R1]`，避免打乱原稿序号。

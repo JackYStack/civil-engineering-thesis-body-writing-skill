@@ -26,6 +26,12 @@
 
 规则导航：[研究与证据](references/workflows/research-integrity-and-reproducibility.md) · [文献翻译](references/workflows/literature-translation-grounding.md) · [公式图表](references/workflows/equation-figure-table-integrity.md) · [一致性与交付](references/workflows/manuscript-consistency-and-delivery.md) · [整合范围与未迁移项](references/meta/systematic-integration-map.md)
 
+## 土木工程研究与绘图
+
+由[研究问题](references/architecture/civil-research-writing.md)选择证据和章节，按[十二类工程场景](references/sections/civil-disciplines.md)核对对象与指标。文献和规范先查[原件与版本](references/workflows/source-verification.md)。[科研绘图](references/workflows/civil-visuals.md)从论文要说明的关系出发，按证据与版宽提供多种画法。可先给编号方案，选定一项或多项后再作图，也可直接绘制。指南附四种 JSON 用例、图文复核和可复用提示词。[工具调研](references/workflows/visual-sources.md)说明软件、MCP 与文献依据。
+
+在技能根目录执行 `python -B -X utf8 scripts/civil_visuals.py spec.json out-01`，输出到新目录。XY 图用 Matplotlib，导图与流程图保留 DOT，可用 Graphviz 渲染，三角网格用 Plotly 生成离线预览。原生有限元结果需另行提取。专项投稿图可选 `nature-figure`。
+
 ## 快速使用
 
 1. 使用 `git clone https://github.com/JackYStack/civil-engineering-thesis-body-writing-skill.git` 获取仓库，或在 GitHub 仓库页面选择 `Code -> Download ZIP` 并完整解压。
@@ -49,20 +55,20 @@
 | 创建、转换或安全修改 Word 稿件 | `使用 civil-thesis-body-writing 处理这个 Word 任务。先区分新建、Markdown 转换或已有 DOCX 修订，再按学校/期刊模板生成新文件并校核公式、编号、域和兼容性。` |
 | 整理 InstSci/Zotero 文献 | `使用 civil-thesis-body-writing 整理这些检索结果，先给 Zotero 导入预览和查重结果，不直接写入文库。` |
 | 按目标期刊润色 | `使用 civil-thesis-body-writing 调研目标期刊与同方向范文，先给出结构和深度差异，再制定整篇修改方案。` |
-| 规划或生成科研图表 | `使用 civil-thesis-body-writing 先建立图件论点、数据和面板 brief，再调用 nature-figure 绘图、导出和 QA，最后补写图题与结果段。` |
+| 数据图和结果段 | `用 civil-thesis-body-writing 按采集顺序绘制各试件的荷载–位移曲线，保留缺测断点，核对题注、结果段和表中的峰值。` |
+| 导图和技术路线 | `请分开画研究内容导图和带复核回路的实施流程图。提供可编辑源文件，标明尚未实施的步骤。` |
+| 工程与数值模型 | `比较两个施工阶段的地表沉降。先核实高程基准与模型步帧，再从同一视角输出，核对监测位置和有限元提取路径。` |
 
 ## 工作方式
 
 ```mermaid
 flowchart TD
-    A[文稿、数据、图表、公式与文献] --> B[来源定位、证据库与术语台账]
-    B --> C[按体裁、章节和任务加载规则]
-    C --> D[起草、翻译、润色、引用或文档修订]
-    D --> E[科学含义、数值及跨章节一致性核对]
-    E --> F[正文、译文、审查意见或文件交付]
-    D -. 按需且获得授权 .-> G[专项绘图、计算与文档工具]
-    G --> H[核对实际产物、原生对象和渲染]
-    H --> F
+    A[要交付什么] --> B{只改局部表述}
+    B -->|是| C[保留技术含义，直接给改稿]
+    B -->|否| D[打开相应指南，核对已有证据]
+    D --> E[组织正文、处理引文或制作图件和文档]
+    E --> F[检查受影响的量值、引用和实际文件]
+    F --> G[交付成果，说明仍待核实的部分]
 ```
 
 普通小段修改只加载相关规则，不强制运行整套流程。只读数值工具可复算显式映射的 CSV；绘图、符号/统计计算、FE 求解和 Word/PDF 渲染由可用专项工具执行，未执行的步骤不计为通过。
@@ -85,7 +91,7 @@ flowchart TD
 | InstSci/Zotero | 检索整理、导入预览与查重结果 | 写入文库前确认，访问成功不等于可引用 |
 | 目标期刊润色 | 期刊要求、范文差异与全文修改蓝图 | 先调研后重写，不机械模仿范文句式 |
 | 格式与终稿审查 | 规则依据、格式问题台账、Readiness Gate 与修复预览 | 通用规则不等于学校合规；跳过的检查不能记为通过 |
-| 科研图表协作 | 图件 brief、语义化配色、nature-figure 绘图交接、产物 QA 与正文再集成 | 正文 Skill 不绕过 Python/R 后端门；没有数据或产物时不声称已生成 |
+| 科研绘图 | 数据图表、思维导图、决策流程、受力与构造、CAD/BIM、有限元场量、空间图与实测影像 | 按源数据和用途选择工具。区分示意、实测和模拟，回查变换与题注 |
 
 具体规则见[学术表达清理指南](references/style/academic-prose-cleanup.md)、[审稿局部修订流程](references/workflows/reviewer-driven-revision.md)和[反防御性写作指南](references/architecture/evidence-led-narrative-and-defensive-writing.md)。三种语言处理强度沿用现有起草/修订操作，不是额外安装的独立 skill。
 
@@ -118,7 +124,7 @@ Claude Code 安装后使用 `/civil-thesis-body-writing`。WorkBuddy 可在支�
 
 ### Windows
 
-- **前提条件：** 已安装 Codex 和 PowerShell，并已取得包含 `SKILL.md`、`manifest.yaml`、`static/`、`references/`、`scripts/` 与 `agents/` 的完整仓库目录。
+- **前提条件：** 已安装 Codex 和 PowerShell，并已取得包含 `SKILL.md`、`references/`、`scripts/` 与 `agents/` 的完整仓库目录。
 - **操作：** 在该目录运行：
 
 ```powershell
@@ -208,7 +214,7 @@ python3 -m venv .venv-validation
 ./.venv-validation/bin/python -X utf8 scripts/validate_all.py .
 ```
 
-安装依赖和运行验证都直接调用该虚拟环境的 Python，无需激活环境。PyYAML 仅用于仓库验证，skill 运行时不依赖它。完整入口检查 router、manifest、输出契约、压力测试、前向测试、写作风格、引用工作流、公开分发和隐私规则。GitHub Actions 在推送到 main、pull request 和手动触发时运行同一入口。
+安装依赖和运行验证都直接调用该虚拟环境的 Python，无需激活环境。PyYAML 仅用于仓库验证，skill 运行时不依赖它。完整验证覆盖任务入口、指南链接、正向与压力场景定义、数值、绘图、安装和分发隐私。GitHub Actions 在推送到 main、pull request 和手动触发时运行同一入口。
 </details>
 
 ## 项目结构
@@ -218,11 +224,10 @@ python3 -m venv .venv-validation
 
 ```text
 civil-thesis-body-writing/
-  SKILL.md                 # 轻量 router
-  manifest.yaml            # 模式、章节、来源和操作映射
-  static/                  # 核心规则与任务碎片
+  SKILL.md                 # 九类任务、指南和交付要求
   references/              # 按需加载的工作流、风格与案例
-  scripts/                 # 安装脚本和确定性验证器
+  scripts/                 # 数值核对、制图、安装与验证
+  docs/                    # 源仓库的回归场景与更新记录
   agents/openai.yaml       # Codex UI 元数据
   .github/                 # CI 与问题反馈表单
 ```
@@ -246,7 +251,7 @@ civil-thesis-body-writing/
 本 Skill 的架构和部分通用工作流受以下公开项目启发。感谢这些项目的作者与维护者：
 
 - [Gostyan/docx-skill-4-cn-paper](https://github.com/Gostyan/docx-skill-4-cn-paper)：DOCX 新建、转换、修订分支及格式验证思路。
-- [Yuan1z0825/nature-skills](https://github.com/Yuan1z0825/nature-skills)：router/manifest 架构、学术写作方法和 `nature-figure` 协作边界。
+- [Yuan1z0825/nature-skills](https://github.com/Yuan1z0825/nature-skills)：早期任务路由、学术写作方法和 `nature-figure` 协作边界。
 - [WUBING2023/PaperSpine](https://github.com/WUBING2023/PaperSpine)：论证主线、证据库、写作理由矩阵和逻辑迁移审查。
 - [google-deepmind/science-skills](https://github.com/google-deepmind/science-skills)：外部工具调用、来源状态和证据边界规则。
 - [Rimagination/instsci](https://github.com/Rimagination/instsci)：论文获取、访问状态记录和 Zotero 交接流程。

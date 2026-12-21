@@ -35,8 +35,9 @@ REQUIRED_FILES = [
     "scripts/install.sh",
     "scripts/test_validate_distribution.py",
     "references/examples/public-usage-recipes.md",
-    "references/meta/regression-test-checklist.md",
-    "references/meta/real-task-regression-results.md",
+    "docs/regression-test-checklist.md",
+    "docs/update-log.md",
+    "docs/real-task-regression-results.md",
     "assets/readme-banner-cn.svg",
     "assets/readme-banner-en.svg",
     ".github/ISSUE_TEMPLATE/bug-report.yml",
@@ -119,8 +120,8 @@ RELEASE_GUIDANCE_FILES = [
     "README.md",
     "README.en.md",
     "references/index.md",
-    "references/meta/regression-test-checklist.md",
-    "references/meta/update-log.md",
+    "docs/regression-test-checklist.md",
+    "docs/update-log.md",
 ]
 
 INSTALLATION_ROUTES = {
@@ -726,14 +727,14 @@ def main() -> int:
             if required.lower() not in examples_text.lower():
                 errors.append(f"public usage recipes missing topic: {required}")
 
-    checklist = root / "references/meta/regression-test-checklist.md"
+    checklist = root / "docs/regression-test-checklist.md"
     if checklist.exists():
         checklist_text = read(checklist)
         for snippet in ["Phase 8D Regression Cases", "Repository Distribution Gate", "Privacy And Distribution Gate"]:
             if snippet not in checklist_text:
                 errors.append(f"regression checklist missing: {snippet}")
 
-    regression_results = root / "references/meta/real-task-regression-results.md"
+    regression_results = root / "docs/real-task-regression-results.md"
     if regression_results.exists():
         regression_text = read(regression_results)
         pass_count = len(re.findall(r"\bPASS\b", regression_text))
@@ -746,20 +747,17 @@ def main() -> int:
     references_index = root / "references/index.md"
     if references_index.exists():
         index_text = read(references_index)
-        for expected in ["examples/public-usage-recipes.md", "meta/regression-test-checklist.md", "meta/real-task-regression-results.md"]:
+        for expected in ["examples/public-usage-recipes.md", "meta/external-skill-sources.md", "meta/systematic-integration-map.md"]:
             if expected not in index_text:
                 errors.append(f"references/index.md does not mention {expected}")
     else:
         errors.append("missing references/index.md")
 
-    manifest = root / "manifest.yaml"
-    if manifest.exists():
-        manifest_text = read(manifest)
-        for validator in ["scripts/validate_distribution.py", "scripts/test_validate_distribution.py"]:
-            if validator not in manifest_text:
-                errors.append(f"manifest.yaml does not list {validator}")
-    else:
-        errors.append("missing manifest.yaml")
+    ledger = root / "references/meta/external-skill-sources.md"
+    sources = read(ledger) if ledger.is_file() else ""
+    for source_url in ACKNOWLEDGED_SKILL_SOURCES:
+        if source_url not in sources:
+            errors.append(f"external-skill-sources missing source URL: {source_url}")
 
     validate_all = root / "scripts/validate_all.py"
     if validate_all.exists():

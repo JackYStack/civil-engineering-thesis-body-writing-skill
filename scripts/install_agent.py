@@ -13,8 +13,9 @@ import zipfile
 
 NAME = 'civil-thesis-body-writing'
 SOURCE = Path(__file__).resolve().parents[1]
-ROOT_FILES = {'SKILL.md', 'manifest.yaml', 'README.md', 'README.en.md', 'requirements-validation.txt', 'LICENSE', 'LICENSE.txt', 'NOTICE', 'NOTICE.txt'}
-DIRECTORIES = {'static', 'references', 'scripts', 'assets'}
+ROOT_FILES = {'SKILL.md', 'README.md', 'README.en.md', 'LICENSE', 'LICENSE.txt', 'NOTICE', 'NOTICE.txt'}
+DIRECTORIES = {'references', 'assets'}
+TOOLS = {'scripts/audit_numeric_consistency.py', 'scripts/civil_visuals.py', 'scripts/figure_quality.py'}
 SUFFIXES = {'.md', '.yaml', '.yml', '.py', '.svg', '.png', '.jpg', '.jpeg', '.json', '.txt'}
 
 
@@ -28,18 +29,23 @@ def linked(path: Path) -> bool:
 
 def payload(source: Path, agent: str) -> dict[str, bytes]:
     result = {}
-    for path in sorted(source.rglob('*')):
+    # Traverse exportable directories only. Avoid virtual environments, worktrees and VCS metadata.
+    paths = [source / name for name in ROOT_FILES | TOOLS]
+    for name in DIRECTORIES:
+        directory = source / name
+        if linked(directory):
+            raise ValueError(f'Linked resource is not exportable: {name}')
+        paths.extend(directory.rglob('*'))
+    for path in sorted(paths):
         rel = path.relative_to(source)
         if any(p.startswith('.') or p == '__pycache__' for p in rel.parts):
-            continue
-        if not (str(rel) in ROOT_FILES or rel.parts[0] in DIRECTORIES):
             continue
         if linked(path) or source.resolve() not in path.resolve().parents:
             raise ValueError(f'Linked resource is not exportable: {rel}')
         if not path.is_file() or (str(rel) not in ROOT_FILES and path.suffix.lower() not in SUFFIXES):
             continue
         result[rel.as_posix()] = path.read_bytes()
-    for required in ('SKILL.md', 'manifest.yaml', 'static/core/stance.md', 'references/workflows/agent-compatibility.md'):
+    for required in ('SKILL.md', 'references/index.md', 'references/workflows/agent-compatibility.md', *sorted(TOOLS)):
         if required not in result:
             raise ValueError(f'Missing required resource: {required}')
     if agent == 'workbuddy':
@@ -50,8 +56,8 @@ def payload(source: Path, agent: str) -> dict[str, bytes]:
         if 'display_name:' in metadata:
             raise ValueError('Unexpected existing platform metadata')
         metadata += ('display_name: 土木论文写作\ndisplay_name_en: Civil Engineering Thesis Writing\n'
-                     'description_zh: 土木工程论文起草、润色、引用核查与审稿局部修订。\n'
-                     'description_en: Civil-engineering drafting, polishing, citation support, and reviewer revision.\n'
+                     'description_zh: 土木工程研究写作、文献核查、科研绘图、模型展示与审稿修订。\n'
+                     'description_en: Civil-engineering research writing, sources, scientific figures, models and reviewer revision.\n'
                      'version: "0.1.0"\nauthor: "JackYStack repository maintainers"\n')
         result['SKILL.md'] = ('---' + metadata + '---' + body).encode('utf-8')
     return result

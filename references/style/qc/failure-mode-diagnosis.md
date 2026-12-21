@@ -18,11 +18,11 @@ Diagnose in this order. Stop at the earliest active failure, repair it, then mov
 
 | Failure Mode | First Fix |
 |---|---|
-| Task-mode failure | Re-select mode and output contract before rewriting. |
+| Task-mode failure | Identify the actual deliverable and its intended reader before rewriting. |
 | Section-job failure | Rewrite the paragraph function, not only the sentences. |
 | Reader-question failure | Rebuild the handoff: what the reader now knows, what question remains, and why the next step is necessary. |
-| Evidence failure | Build or request an evidence bank before strengthening the claim. |
-| Terminology failure | Refresh the terminology ledger and apply canonical terms consistently. |
+| Evidence failure | Find the source for this claim. Narrow it if the comparison is unsupported. |
+| Terminology failure | Check the definition against the first use and any existing terminology record. |
 | Boundary failure | Narrow the claim to the tested/modelled/data-supported range. |
 | Language failure | Apply anti-vague and local style polishing rules. |
 

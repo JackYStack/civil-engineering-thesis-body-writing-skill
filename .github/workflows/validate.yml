@@ -21,7 +21,7 @@ jobs:
           python-version: "3.11"
 
       - name: Install validation dependencies
-        run: python -m pip install -r requirements-validation.txt
+        run: python -m pip install -r requirements-validation.txt matplotlib pymupdf plotly
 
       - name: Run skill validation
         run: python -X utf8 scripts/validate_all.py .
