@@ -17,7 +17,7 @@ description: Use when planning, writing, illustrating or checking Chinese or Eng
 | `citation-support` | [文献、标准与论断核查](references/workflows/citation-workflow.md) | 逐句给出来源、原文位置、支持程度和必要改写。 |
 | `translation-logic` | [文献译读与中英核对](references/workflows/literature-translation-grounding.md) | 对齐术语、否定、数值和限定条件，分开译文与解释。 |
 | `instsci-zotero` | [InstSci 获取](references/workflows/instsci-paper-retrieval-workflow.md)或 [Zotero 入库](references/workflows/instsci-to-zotero-import-workflow.md) | 写入前预览去重与变更范围，按已有授权执行，区分已获取、已入库和已读原文。 |
-| `figure-support` | [数据图、导图、流程、工程与模型图](references/workflows/civil-visuals.md) | 按研究问题和版宽充分探索不同画法。方案多或绘制成本高时，先给可多选的编号清单，等用户选定后再画。已指定方案或要求直接出图时按要求绘制。安排留白与标数，按成稿尺寸试读原色、灰度并复核数据。 |
+| `figure-support` | [数据图、导图、流程、工程与模型图](references/workflows/civil-visuals.md) | 未限定画法时，首轮展示全部有实质差异的可行方案，现有材料能画的逐项给样图，编号并排供多选。推荐时仍展示其余选项。耗时渲染先给草图。已选、指定或要求直接交付时按要求执行。安排留白与标数，按成稿尺寸试读原色、灰度并复核数据。 |
 | `docx-revision` | [新建或转换 Word](references/workflows/docx-creation-and-formatting.md)或[编辑已有文件](references/workflows/docx-ooxml-editing.md) | 保留原件，说明格式依据和修改范围。核对原生公式、域和批注，按受影响范围检查渲染页。 |
 | `thesis-audit` | [格式与送审核查](references/workflows/thesis-format-audit.md) | 按当期适用文件列出问题位置、依据、未查项和修复建议。仅审查内容时用下文的证据核对。 |
 

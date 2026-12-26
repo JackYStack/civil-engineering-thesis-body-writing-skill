@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Build a civil-engineering plot, diagram or mesh preview from a local JSON specification."""
+"""Build a civil-engineering plot, diagram, mesh preview or offline figure selector from a local JSON specification."""
 import argparse
 import csv
 import hashlib
@@ -493,6 +493,179 @@ def mesh(spec, out):
     }
 
 
+
+def choices(spec, root, out):
+    """Keep each candidate tied to its original preview. Never publish a partial set."""
+    import re
+    from base64 import b64encode
+    from html import escape
+    from xml.etree import ElementTree as ET
+
+    title = escape(label(spec["title"]))
+    note = escape(label(spec["note"])) if "note" in spec else ""
+    items = spec["options"]
+    require(isinstance(items, list) and items, "Provide at least one figure")
+    picked = spec.get("selected", [])
+    require(isinstance(picked, list), "selected must be a list of existing IDs")
+    picked = [label(x) for x in picked]
+    cards, sources = [], {}
+    for item in items:
+        check_keys(item, "id name focus limit file")
+        code = label(item["id"])
+        require(not any(ch in code for ch in "、,"), "Use a single ID per figure")
+        require(code not in sources, f"Duplicate figure ID: {code}")
+        name, focus, limit = [escape(label(item[k])) for k in ("name", "focus", "limit")]
+        path = Path(label(item["file"]))
+        require(not path.is_absolute() and not path.drive, f"{code}: supply a relative preview path")
+        file = root / path
+        require(file.resolve().is_relative_to(root.resolve()), f"{code}: preview outside input folder")
+        require(file.is_file(), f"{code}: missing preview {path}")
+        raw = file.read_bytes()
+        if file.suffix.lower() == ".svg":
+            try:
+                require(ET.fromstring(raw).tag == "{http://www.w3.org/2000/svg}svg", f"{code}: invalid SVG")
+            except ET.ParseError as error:
+                raise ValueError(f"{code}: invalid SVG") from error
+            mime = "image/svg+xml"
+        elif raw.startswith(b"\x89PNG\r\n\x1a\n"):
+            mime = "image/png"
+        elif raw.startswith(b"\xff\xd8\xff"):
+            mime = "image/jpeg"
+        else:
+            raise ValueError(f"{code}: use a PNG, JPEG or standalone SVG preview")
+        sources[code] = digest(raw)
+        checked = " checked" if code in picked else ""
+        key = escape(code)
+        uri = "data:" + mime + ";base64," + b64encode(raw).decode("ascii")
+        cards.append(
+            f'<article><label><b>{key}</b><strong>{name}</strong>'
+            f'<input type="checkbox" value="{key}"{checked}></label>'
+            f'<button class="preview" aria-label="放大 {key} {name}">'
+            f'<img alt="{key} {name}" src="{uri}"></button>'
+            f'<p>{focus}</p><p class="trade">{limit}</p></article>'
+        )
+    require(set(picked) <= set(sources), "Unknown ID in selected")
+    fields = {"CARDS": "\n".join(cards), "TITLE": title, "NOTE": note}
+    page = re.sub(r"@@(\w+)@@", lambda m: fields[m[1]], CHOICES_PAGE)
+    (out / "choices.html").write_bytes(page.encode("utf-8"))
+    return {"previews": sources, "selected": picked}
+
+
+CHOICES_PAGE = """<!doctype html>
+<html lang="zh-CN"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta http-equiv="Content-Security-Policy" content="default-src 'none'; img-src data:; style-src 'unsafe-inline'; script-src 'unsafe-inline'">
+<title>@@TITLE@@</title>
+<style>
+:root{--ink:#152e44;--muted:#4e6475;--line:#d2dde4;--accent:#00665d}
+*{box-sizing:border-box}
+body{margin:0 auto;color:var(--ink);font:15px/1.55 "Segoe UI","Noto Sans SC","Microsoft YaHei",sans-serif;background:#f3f6f8;max-width:1780px;padding:16px clamp(14px,2.4vw,48px) 32px}
+h1,p{margin:0}h1{font-size:clamp(21px,2vw,30px);font-weight:700}
+header p,.trade{color:var(--muted)}header p{margin-top:3px}
+button{background:white;border:1px solid #b7c9d4;border-radius:5px;color:var(--ink);padding:5px 13px;font:inherit;cursor:pointer;min-height:36px}
+button:hover{border-color:var(--accent);color:var(--accent)}
+button:disabled{opacity:.48;cursor:default}
+:focus-visible{outline:3px solid #c7660a;outline-offset:2px}
+nav,.tools,label,.switch,dialog header{display:flex;align-items:center;gap:9px}
+nav{position:sticky;top:0;background:#f3f6f8;z-index:1;justify-content:space-between;flex-wrap:wrap;padding:13px 0}
+.switch button[aria-pressed=true],#copy{background:var(--ink);border-color:var(--ink);color:white}
+#copy{background:var(--accent);border-color:var(--accent)}
+#codes{font-weight:600;user-select:all;color:var(--accent);overflow-wrap:anywhere}
+#status{font-size:14px;color:var(--muted)}
+.switch,.tools{flex-wrap:wrap}
+main{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,275px),1fr));gap:14px}
+main.compare{grid-template-columns:repeat(auto-fit,minmax(min(100%,490px),1fr))}
+article{min-width:0;display:flex;flex-direction:column;padding:11px 13px 13px;background:white;border:1px solid var(--line);border-radius:8px}
+article:has(input:checked){border-color:var(--accent);box-shadow:inset 0 0 0 1px var(--accent)}
+label{cursor:pointer;font-size:16px;padding:1px 0 7px}
+label b{background:#e5edf4;color:#264963;padding:0 7px;min-width:27px;text-align:center;border-radius:4px}
+label:has(input:checked) b{background:var(--accent);color:white}
+input{accent-color:var(--accent);height:19px;width:19px;margin:0 0 0 auto;flex-shrink:0;cursor:pointer}
+.preview{padding:6px 0;border:0;border-radius:0;width:100%;margin:auto 0 7px;cursor:zoom-in}
+.preview:hover{outline:1px solid var(--line)}
+.preview img{display:block;width:100%;height:clamp(168px,21vh,245px);object-fit:contain}
+.compare img{height:auto;max-height:70vh}
+article p{font-size:14px}article .trade{font-size:13px;margin-top:3px}
+dialog{border:none;padding:0;border-radius:10px;width:min(96vw,1500px);max-width:none;max-height:96vh;color:var(--ink)}
+dialog[open]{display:flex;flex-direction:column}
+dialog::backdrop{background:rgb(15 32 47/.56)}
+dialog header{flex-wrap:wrap;padding:10px 16px;border-bottom:1px solid var(--line)}
+#name{margin-right:auto;font-size:17px}
+#viewer{min-height:0;overflow:auto;padding:12px;text-align:center}
+#viewer img{display:block;width:100%;max-height:74vh;object-fit:contain;cursor:zoom-in}
+#viewer.zoom img{width:max(155%,1080px);max-height:none;cursor:zoom-out}
+dialog p{padding:8px 16px 13px}
+[hidden]{display:none!important}
+@media(max-width:800px){nav{position:static}label{font-size:15px}#name{flex-basis:100%}dialog button,nav button{padding:5px 9px}.tools{gap:7px}}
+@media(max-width:585px){.preview img{height:auto;max-height:45vh}.trade{font-size:14px}}
+@media print{body{padding:0;background:white}nav,dialog[open],input{display:none}main,main.compare{grid-template-columns:1fr 1fr}article{break-inside:avoid}.preview img{height:49mm}}
+</style></head><body>
+<header><h1>@@TITLE@@</h1><p>@@NOTE@@</p></header>
+<nav aria-label="选图"><div class="switch"><button id="all" aria-pressed="true">全部方案</button>
+<button id="compare" aria-pressed="false">对照已选</button><span id="status" role="status">点图放大，勾选可对比</span></div>
+<div class="tools"><span id="codes"></span><button id="clear">清空</button><button id="copy">复制编号</button></div></nav>
+<main>@@CARDS@@</main>
+<dialog aria-labelledby="name"><header><strong id="name"></strong><button id="prev">上一张</button>
+<button id="next">下一张</button><button id="pick"></button><button id="close">关闭</button></header>
+<div id="viewer"><img alt=""></div><p id="detail"></p></dialog>
+<script>
+const $=id=>document.getElementById(id);
+const grid=document.querySelector('main'), modal=document.querySelector('dialog');
+const cards=[...grid.children], box=card=>card.querySelector('input');
+let current, comparison=false, visible=cards;
+function refresh(){
+ const chosen=cards.filter(c=>box(c).checked);
+ if(!chosen.length)comparison=false;
+ visible=comparison?chosen:cards;
+ for(const c of cards)c.hidden=comparison&&!box(c).checked;
+ grid.classList.toggle('compare',comparison);
+ $('all').textContent='全部方案 ('+cards.length+')';
+ $('all').setAttribute('aria-pressed',!comparison);
+ $('compare').setAttribute('aria-pressed',comparison);
+ $('compare').textContent='对照已选 ('+chosen.length+')';
+ $('compare').disabled=$('copy').disabled=$('clear').disabled=!chosen.length;
+ $('codes').textContent=chosen.map(c=>box(c).value).join('、');
+ $('status').textContent=comparison?'点图查看细节':'点图放大，勾选可对比';
+}
+function show(c){
+ current=c;
+ const source=c.querySelector('img'), img=$('viewer').querySelector('img');
+ $('name').textContent=img.alt=source.alt;img.src=source.src;
+ $('viewer').classList.remove('zoom');$('viewer').scrollTo(0,0);
+ $('pick').textContent=box(c).checked?'取消选择':'选中这张';
+ $('prev').disabled=$('next').disabled=visible.length<2;
+ $('detail').textContent=[...c.querySelectorAll('p')].map(p=>p.textContent).join(' ');
+ if(!modal.open)modal.showModal();
+}
+function step(i){show(visible[(visible.indexOf(current)+i+visible.length)%visible.length])}
+grid.onchange=refresh;
+cards.forEach(c=>{
+ c.querySelector('button').onclick=()=>show(c);
+ const img=c.querySelector('img');
+ function failed(){img.alt='预览无法显示，请重新导出 '+box(c).value;img.parentElement.disabled=true;}
+ img.onerror=failed;if(img.complete&&!img.naturalWidth)failed();
+});
+$('all').onclick=()=>{comparison=false;refresh();window.scrollTo(0,0)};
+$('compare').onclick=()=>{comparison=true;refresh();window.scrollTo(0,0)};
+$('clear').onclick=()=>{for(const c of cards)box(c).checked=false;refresh()};
+$('copy').onclick=async()=>{
+ try{await navigator.clipboard.writeText($('codes').textContent);$('status').textContent='编号已复制'}
+ catch{const r=document.createRange();r.selectNodeContents($('codes'));const s=getSelection();s.removeAllRanges();s.addRange(r);$('status').textContent='已选中编号，请手动复制'}
+};
+$('close').onclick=()=>modal.close();
+$('viewer').onclick=()=>$('viewer').classList.toggle('zoom');
+$('pick').onclick=()=>{
+ box(current).checked=!box(current).checked;
+ refresh();if(current.hidden)modal.close();else show(current);
+};
+$('prev').onclick=()=>step(-1);$('next').onclick=()=>step(1);
+modal.onkeydown=e=>{if(e.key==='ArrowLeft')step(-1);if(e.key==='ArrowRight')step(1)};
+refresh();
+</script></body></html>
+"""
+
+
+
 def unique(pairs):
     result = {}
     for k, v in pairs:
@@ -511,6 +684,7 @@ def build(source, target):
         "flow": "nodes edges start decisions font width_mm",
         "mindmap": "nodes edges start font width_mm",
         "mesh": "vertices triangles unit field eye",
+        "choices": "title note selected options",
     }
     require(isinstance(kind, str) and kind in inputs, "Unknown kind")
     check_keys(spec, "kind " + inputs[kind])
@@ -523,6 +697,8 @@ def build(source, target):
             info = xy(spec, source.parent, out)
         elif kind == "mesh":
             info = mesh(spec, out)
+        elif kind == "choices":
+            info = choices(spec, source.parent, out)
         else:
             info = diagram(spec, out)
         result = {

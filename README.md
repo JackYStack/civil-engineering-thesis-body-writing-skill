@@ -28,7 +28,7 @@
 
 ## 土木工程研究与绘图
 
-由[研究问题](references/architecture/civil-research-writing.md)选择证据和章节，按[十二类工程场景](references/sections/civil-disciplines.md)核对对象与指标。文献和规范先查[原件与版本](references/workflows/source-verification.md)。[科研绘图](references/workflows/civil-visuals.md)从论文要说明的关系出发，按证据与版宽提供多种画法。可先给编号方案，选定一项或多项后再作图，也可直接绘制。指南附四种 JSON 用例、图文复核和可复用提示词。[工具调研](references/workflows/visual-sources.md)说明软件、MCP 与文献依据。
+由[研究问题](references/architecture/civil-research-writing.md)选择证据和章节，按[十二类工程场景](references/sections/civil-disciplines.md)核对对象与指标。文献和规范先查[原件与版本](references/workflows/source-verification.md)。[科研绘图](references/workflows/civil-visuals.md)从论文要说明的关系出发，按证据与版宽提供多种画法。首轮默认展示全部可行画法的编号样图，支持放大、并排多选，再精修选中的图。也可指定画法直接出图。指南附五种 JSON 用例、图文复核和可复用提示词。[工具调研](references/workflows/visual-sources.md)说明软件、MCP 与文献依据。
 
 在技能根目录执行 `python -B -X utf8 scripts/civil_visuals.py spec.json out-01`，输出到新目录。XY 图用 Matplotlib，导图与流程图保留 DOT，可用 Graphviz 渲染，三角网格用 Plotly 生成离线预览。原生有限元结果需另行提取。专项投稿图可选 `nature-figure`。
 

@@ -120,13 +120,40 @@ class VisualChecks(unittest.TestCase):
             Path(__file__).resolve().parents[1] / "references/workflows/civil-visuals.md"
         ).read_text(encoding="utf-8")
         specs = [json.loads(block) for block in re.findall(r"```json\n(.*?)\n```", doc, re.S)]
-        self.assertEqual([s["kind"] for s in specs], ["xy", "mindmap", "flow", "mesh"])
+        self.assertEqual([s["kind"] for s in specs], ["xy", "mindmap", "flow", "mesh", "choices"])
         csv = re.search(r"```csv\n(.*?)\n```", doc, re.S)[1].encode("utf-8")
         points = cv.series(specs[0], csv)["QA"]
         self.assertEqual(points[2:], [(0.5, 0.2), (None, 3), (2, 3)])
         for diagram in specs[1:3]:
             cv.graph(diagram)
         cv.check_mesh(specs[3])
+        for code in "AB":
+            (self.root / f"{code}.svg").write_text(
+                f'<svg xmlns="http://www.w3.org/2000/svg"><text>{code}</text></svg>',
+                encoding="utf-8",
+            )
+        choices = specs[4]
+        choices.update(selected=["B"], title="A & B @@NOTE@@")
+        result = self.run_spec(choices)
+        self.assertEqual(list(result["previews"]), ["A", "B"])
+        page = (self.dest / "choices.html").read_text(encoding="utf-8")
+        self.assertIn("A &amp; B @@NOTE@@", page)
+        self.assertEqual(page.count("data:image/svg+xml;base64,"), 2)
+        self.assertIn('value="B" checked', page)
+        self.assertNotIn('value="A" checked', page)
+
+    def test_no_partial_figure_selector(self):
+        a = dict(id="A", name="test", focus="focus", limit="limit", file="A.svg")
+        (self.root / "A.svg").write_bytes(b'<svg xmlns="http://www.w3.org/2000/svg"/>')
+        for other, selection in [
+            (a, []),
+            (dict(a, id="B", file="missing.png"), []),
+            (dict(a, id="B", file="../A.png"), []),
+            (dict(a, id="B"), ["C"]),
+        ]:
+            with self.subTest(other=other, selection=selection), self.assertRaises(ValueError):
+                self.run_spec(dict(kind="choices", title="test", options=[a, other], selected=selection))
+            self.assertFalse(self.dest.exists())
 
     @unittest.skipUnless(importlib.util.find_spec("matplotlib"), "Matplotlib not installed")
     def test_identity_from_rendered_scale_and_duplicate_points(self):
