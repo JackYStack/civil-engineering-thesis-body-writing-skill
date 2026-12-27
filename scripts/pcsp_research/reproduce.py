@@ -84,9 +84,15 @@ def local():
     events = ledger.example()
     learn = capability.evaluate(capability.example())
     cycle = research.entrance()
-    stages = sorted({s["环节"] for s in cycle})
-    if "".join(stages) != "ABCDEFGHIJKLMNO":
-        raise ValueError("科研循环缺环节，请检查迁移资格与历史材料")
+    path = "".join(s["环节"] for s in cycle)
+    if not (path.startswith("ABCDEFG") and "GJFG" in path and "GIKLMN" in path and path.endswith("HO")):
+        raise ValueError("入口回放顺序不符，核对补证、复验与方法继承")
+    for i, stage in enumerate(cycle):
+        if stage["环节"] in ("I", "H"):
+            ref = stage.get("依据序号", 0)
+            if not 0 < ref <= i or ref != path.rfind("G", 0, i) + 1:
+                raise ValueError("推断或纠错未引用本轮取证")
+    stages = sorted(set(path))
     # 仅为比对封存回执沿用旧字段名，其值只核对记录顺序。
     matrix = []
     for p in ("A", "B"):

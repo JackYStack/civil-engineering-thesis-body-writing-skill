@@ -20,7 +20,8 @@ PCSP = {f'scripts/pcsp_research/{name}.py' for name in (
     'inclined', 'ledger', 'opening', 'pcsp_paths', 'proof', 'protocol', 'reproduce',
     'research', 'response', 'review', 'transfer',
 )}
-TOOLS = PCSP | {'scripts/pcsp.py', 'scripts/research_claims.py', 'scripts/audit_numeric_consistency.py', 'scripts/civil_visuals.py', 'scripts/figure_quality.py'}
+TOOLS = PCSP | {'scripts/research_io.py', 'scripts/research_model.py', 'scripts/research_inquiry.py', 'scripts/research_design.py',
+                'scripts/research_agent.py', 'scripts/research_methods.py', 'scripts/pcsp.py', 'scripts/research_claims.py', 'scripts/audit_numeric_consistency.py', 'scripts/civil_visuals.py', 'scripts/figure_quality.py'}
 SUFFIXES = {'.md', '.yaml', '.yml', '.py', '.svg', '.png', '.jpg', '.jpeg', '.json', '.txt'}
 
 

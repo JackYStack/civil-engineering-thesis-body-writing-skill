@@ -11,8 +11,11 @@ from math import isfinite
 from pathlib import Path
 
 import opening
+from pcsp_paths import permissions
+from research_methods import digest
 
-ARCHIVE = opening.require_project() / "03_研究记录/夹心墙板科研智能体实测/接续/研究循环"
+RECORDS = Path("03_研究记录/夹心墙板科研智能体实测")
+ARCHIVE = opening.ROOT / RECORDS / "接续/研究循环" if opening.ROOT else None
 ORIGIN = ("来源", "试件族", "基础设计")
 GUARDED, RAW, END = "核对首帧", "首帧照计", "终点排序"
 SCOPE = "同单位、共用正阈值、完整同步且坐标严格递增，首帧两通道均低于阈值。只比较记录帧。"
@@ -223,6 +226,7 @@ def _next(row, problem, method, know, run):
 
 
 def evaluate(data: dict) -> dict:
+    opening.require_project()
     fields = {"原法", "修订法", "母集", "入选", "复验", "下一题", "存疑测点", "撤回"}
     if not isinstance(data, dict) or set(data) - fields:
         raise ValueError("只接受记录和预设方法，不接受外填划域或判定")
@@ -243,6 +247,8 @@ def evaluate(data: dict) -> dict:
     selected = _names(data.get("入选", list(ids)), "入选")
     if not selected <= ids:
         raise ValueError("入选对象须来自同一母集")
+    decision = permissions("新记录")
+    withdrawn.update(p for p in ("知识", "工具") if not decision[p]["可用"])
     know = _knowledge(withdrawn)
     run, tool = _tool(withdrawn)
     seen = json.loads((ARCHIVE / "迁移输入.json").read_bytes()) if run else []
@@ -273,6 +279,136 @@ def evaluate(data: dict) -> dict:
                   停止理由="继续重放同一批记录不能补充独立观测")
     return dict(性质="本地程序演练。已揭示材料仅作回归，真实陌生材料未验证。",
                 固定母集=comparison, 方法=method, 反思=review, 知识=know, 工具=tool, 下一题=task)
+
+
+def _archive_cases(project):
+    folder = project.resolve() / RECORDS
+    source = folder / "公开直剪/三维肋面与劈裂/汇总/入口开口历程.csv"
+    archive = folder / "接续/研究循环"
+    receipt = archive / "复用依据.json"
+    migration = archive / "迁移输入.json"
+    sealed = json.loads(receipt.read_bytes())["来源摘要"]
+    for file in (source, migration):
+        if digest(file) != sealed[file.name]:
+            raise ValueError(f"{file.name} 已偏离归档，请先复核来源")
+    rows = [dict(id=f"边距{far}-刚度{k}-步长{step}", context="53° 受拉斜杆", unit="μm",
+                 axis="滑移 mm", limit=opening.START, 来源=source.name, 试件族="53° 受拉斜杆",
+                 基础设计="预设面有限元", 测点=["孔壁", "入口外缘"],
+                 frames=[[r["D"], r["wallUm"], r["edgeUm"]] for r in seq])
+            for (far, k, step), seq in opening.histories(source).items()]
+    exposed = [_sample(r) for r in json.loads(migration.read_bytes())]
+    return rows, [source, receipt, migration], exposed
+
+
+def _sample(row):
+    values = [[float(v) for v in frame] for frame in row["frames"]]
+    key = hashlib.sha256(json.dumps(values).encode()).hexdigest()
+    return dict(读数摘要=key, **{k: row[k].strip() for k in ORIGIN if k in row})
+
+
+def _validate(rows):
+    if not isinstance(rows, list) or not rows:
+        raise ValueError("请提供原始记录列表")
+    for row in rows:
+        problem = _check(row, set())
+        if problem:
+            raise ValueError(f'{row["id"]} {problem}')
+    _names([r["id"] for r in rows], "题号")
+
+
+def _candidate(row, part):
+    # 停用期间专门复验待修订分支。知识复验单独核读原列，无需调用被停用的工具。
+    if part == "知识":
+        return _readings(row, None)["参照"]
+    from first_pair import first_pair
+    try:
+        return list(first_pair(row["frames"], row["limit"]))
+    except ValueError as exc:
+        if "首帧" in str(exc):
+            return "拒判"
+        raise
+
+
+def revision(project, cases, original, part):
+    """固定原来的分母，逐一保存终点推断、实际首达和修订后的结果。"""
+    if project:
+        rows, files, exposed = _archive_cases(project)
+    else:
+        rows, files, exposed = json.loads(cases.read_bytes()), [cases], []
+    _validate(rows)
+    if part == "工具":
+        import first_pair
+        files.append(Path(first_pair.__file__))
+    else:
+        files.append(Path(__file__))
+    items = {}
+    for row in rows:
+        item = _readings(row, None)
+        item["结果"][GUARDED] = _candidate(row, part)
+        items[row["id"]] = item
+    compared = _compare(items, set(items), original, GUARDED, {})
+    if not compared["纠正"] or not compared["正确保留"] or not all(_correct(v, GUARDED) for v in items.values()):
+        raise ValueError("须纠正原反例并保留原来正确的例子，逐题复核修订结果")
+    return dict(原法=original, 修订法=GUARDED, 条件=SCOPE, 原例=items,
+                反例=compared["纠正"], 应保留例=compared["正确保留"],
+                样本=[_sample(r) for r in rows] + exposed,
+                依据={str(f.resolve()): digest(f) for f in files})
+
+
+def _trial(file):
+    rows = json.loads(file.read_bytes())
+    if not isinstance(rows, list) or not all(isinstance(r, dict) for r in rows):
+        raise ValueError("复验输入须为原始记录列表")
+    kinds = [r.pop("属性", "演练") for r in rows]
+    _validate(rows)
+    return rows, kinds
+
+
+def first_answer(file, part, seen):
+    """首答只接收新输入，不读取答案。已揭示例或来源重叠不得冒充迁移。"""
+    rows, kinds = _trial(file)
+    demo = example()
+    public = [_sample(r)["读数摘要"] for r in demo["母集"] + demo["复验"] + [demo["下一题"]]]
+    samples, predictions = [], {}
+    real = all(k in ("实测", "有限元") for k in kinds)
+    for row in rows:
+        sample = _sample(row)
+        if any(any(old.get(k) == v for k, v in sample.items()) for old in seen + samples):
+            raise ValueError("来源、试件族、基础设计或读数与已有材料重合，须换独立材料")
+        if sample["读数摘要"] in public or "合成" in row["context"]:
+            real = False
+        samples.append(sample)
+        predictions[row["id"]] = _candidate(row, part)
+    return dict(首答=predictions, 样本=samples, 属性=kinds,
+                性质="按提供者标注的独立材料" if real else "演练",
+                输入=str(file.resolve()), 依据={str(file.resolve()): digest(file)})
+
+
+def reveal(file, last):
+    """揭示后独立逐列核读，原预测保持不变。复核人和未揭示声明由提供者负责。"""
+    answers = json.loads(file.read_bytes())
+    if not isinstance(answers, dict):
+        raise ValueError("须提供独立复核人、核对依据、未预先揭示和逐题答案")
+    target = answers.get("答案")
+    issue, reference = None, {}
+    raw = Path(last["输入"])
+    if not raw.is_file() or digest(raw) != last["依据"][last["输入"]]:
+        issue = "复验输入缺失或已变，保留首答，另取材料"
+    else:
+        rows, _ = _trial(raw)
+        reference = {r["id"]: _readings(r, None)["参照"] for r in rows}
+        if (target != last["首答"] or target != reference or
+                any(isinstance(v, list) and any(type(x) is bool for x in v[:2]) for v in target.values())):
+            issue = "首答、揭示答案与逐列复核不一致，回查通道、阈值与记录窗口"
+        elif "拒判" not in target.values() or not any(isinstance(v, list) and v[2] in ("A", "B")
+                                                       for v in target.values()):
+            issue = "须复验域内的可区分先后和域外的正确拒判"
+        elif last["性质"] == "演练":
+            issue = "演练与已揭示材料只作回归，须更换独立实测或有限元记录"
+        elif (answers.get("未预先揭示") is not True or any(not isinstance(answers.get(k), str)
+                or not answers[k].strip() for k in ("独立复核人", "核对依据"))):
+            issue = "缺少独立核对依据或未预先揭示声明"
+    return dict(揭示=answers, 逐列复核=reference, 未通过原因=issue)
 
 
 if __name__ == "__main__":

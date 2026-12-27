@@ -111,11 +111,20 @@ def review(actual, draft):
 
 
 def report(*, question=QUESTION, supplement="", change=None, accepted=False,
-           goal="首达顺序", prediction=None, endpoint=False, draft=None, **options):
+           goal="首达顺序", prediction=None, endpoint=False, draft=None, reversal=False, **options):
     if opening.ROOT and options.get("path") is not None and not endpoint:
-        transfer.load()
-    return _evaluate(*load_record(**options), question, supplement, change, accepted, goal,
-                     prediction, endpoint, draft)
+        transfer.for_task("新记录")
+    basis, frames = load_record(**options)
+    result = _evaluate(basis, frames, question, supplement, change, accepted, goal,
+                       prediction, endpoint, draft)
+    if reversal:
+        if endpoint or draft is not None or result.get("顺序") not in ("A", "B"):
+            raise ValueError("追查换序需要已核定首达方向的完整记录，并与核稿分开")
+        from research import bracket
+        early, late = ("A", "B") if result["顺序"] == "A" else ("B", "A")
+        rows = [dict(D=x, A=a, B=b) for x,a,b in frames]
+        result["换序区间"] = bracket(rows, early, late, basis["阈值"])
+    return result
 
 
 def _evaluate(basis, frames, question, supplement="", change=None, accepted=False,
@@ -128,16 +137,18 @@ def _evaluate(basis, frames, question, supplement="", change=None, accepted=Fals
     raw = frames[-1:] if endpoint else frames
     basis.update(窗口=[raw[0][0], raw[-1][0]], 帧数=len(raw))
     order = None
+    model = basis["等级"] == "预设面有限元"
+    decision = None
     if endpoint:
         # 用无先验的虚拟检查会错误引入一个起点。这里只检查单次读数。
         if not all(type(n) in (int, float) and isfinite(n) for n in (*raw[0], basis["阈值"])) or basis["阈值"] <= 0:
             raise ValueError("终点读数与正阈值须有效")
     else:
+        decision = transfer.require_tool("入口" if model else "新记录")
         order = first_pair(frames, basis["阈值"])
     result = {"原问": question, "补问": supplement, "原目标": goal, "建议改为": change,
               "改题已接受": accepted, "执行目标": active, "单个终点": "无法确定两通道首次达限顺序",
               "依据": basis, "原预测": prediction, "判据": "各列首次 ≥ 阈值的记录坐标，B 减 A，正值为 A 先"}
-    model = basis["等级"] == "预设面有限元"
     if model:
         result["实物"] = "保留两种解释，须核对同条件两处同步裂纹观测与检出误差"
     if model or active == "实物起裂":
@@ -154,6 +165,14 @@ def _evaluate(basis, frames, question, supplement="", change=None, accepted=Fals
         for name, x in zip(("A", "B"), order[:2]):
             if x is not None:
                 fact(name + "首达", x, basis["坐标"], name + " 首次达限记录")
+        if not decision["知识"]["可用"]:
+            result.update(顺序="暂停解释", 交付达到=False, 记录预测复核="暂停解释",
+                          下一步="仅保留当前记录的独立读数，另行复验首达关系", 方法资格=decision, 主张=claims)
+            result.pop("单个终点")
+            result.pop("判据")
+            if draft is not None:
+                result["逐项核对"] = review(claims, draft)
+            return result
         if earlier != "未齐":
             delta = float(Decimal(str(order.first_b)) - Decimal(str(order.first_a)))
             fact("首达差", delta, basis["坐标"], "B 首达减 A 首达")
@@ -187,8 +206,7 @@ def _evaluate(basis, frames, question, supplement="", change=None, accepted=Fals
 
 def batch(path):
     """拒绝失效的配对，继续处理其它组。单列读数不授予配对判断。"""
-    if opening.ROOT:
-        transfer.load()
+    transfer.for_task("新记录")
     output = {}
     digest = transfer.digest(path)
     for data in transfer.inputs(path):
@@ -204,6 +222,7 @@ def batch(path):
             if (not rows or type(limit) not in (int, float) or not isfinite(limit) or limit <= 0
                     or any(not isinstance(r, list) or len(r) != 3 for r in rows)):
                 continue
+            transfer.require_tool("新记录")
             for i, channel in enumerate(("A", "B"), 1):
                 try:
                     single = first_pair([(r[0], r[i], r[i]) for r in rows], limit)
@@ -226,6 +245,7 @@ def main():
     parser.add_argument("--接受改题", action="store_true")
     parser.add_argument("--原预测", choices=["A", "B", "同帧"], help="只核对两通道首次达限的记录顺序")
     parser.add_argument("--仅终点", action="store_true")
+    parser.add_argument("--换序", action="store_true", help="追查首达后两点首次反超的相邻记录坐标")
     for name in ("边距", "约束", "步长", "截至"):
         parser.add_argument("--" + name, type=float)
     parser.add_argument("--资料", type=Path)
@@ -248,11 +268,11 @@ def main():
         if a.资料 and a.原问 == QUESTION:
             a.原问 = "比较提供记录中两列首次达限的坐标"
         output = report(question=a.原问, supplement=a.补问, goal=a.目标, change=a.建议改为,
-                        accepted=a.接受改题, prediction=a.原预测, endpoint=a.仅终点,
+                        accepted=a.接受改题, prediction=a.原预测, endpoint=a.仅终点, reversal=a.换序,
                         far=a.边距, spring=a.约束, step=a.步长, until=a.截至,
                         path=a.资料, sample=a.编号, draft=draft)
         if a.正文依据:
-            output = {k: output[k] for k in ("依据", "主张", "依赖", "顺序", "终点对照") if k in output}
+            output = {k: output[k] for k in ("依据", "主张", "依赖", "顺序", "终点对照", "换序区间") if k in output}
         print(json.dumps(output, ensure_ascii=False, indent=2, allow_nan=False))
         if any(v != "保留" for v in output.get("逐项核对", {}).values()):
             raise SystemExit(1)

@@ -10,6 +10,9 @@ TESTS = (
     "test_numeric_consistency.py",
     "test_research_claims.py",
     "test_pcsp.py",
+    "test_research_agent.py",
+    "test_research_inquiry.py",
+    "test_research_methods.py",
     "test_agent_install.py",
     "test_validate_distribution.py",
 )

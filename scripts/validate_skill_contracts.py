@@ -90,7 +90,7 @@ def check_guides(root: Path, docs: dict[str, str]) -> list[str]:
     if overview not in graph["SKILL.md"]:
         errors.append("Link the user guide directly from SKILL.md")
     entry_points = set(TASKS.values()) | {
-        "architecture/research-decisions.md", "workflows/pcsp-calculation.md",
+        "architecture/research-decisions.md", "architecture/research-agent.md", "workflows/pcsp-calculation.md",
         "mechanics/language.md", "workflows/project-and-draft-management.md",
     }
     for path in sorted(entry_points):

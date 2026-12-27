@@ -59,7 +59,7 @@ def fix_method(study, folder):
     start = len(study.trace)
     study.add("I", "终点开口反映后续张开，缺少首达时序。撤回以终点排序推断首达顺序的做法。")
     try:
-        transfer.load(folder, study.add)
+        transfer.load(folder, study.add, scope="入口")
     except (OSError, ValueError, KeyError, TypeError) as exc:
         if study.trace[-1]["环节"] != "I":
             study.add("I", f"复用依据不全或已改变。{exc}")
@@ -130,11 +130,11 @@ def entrance(far=15, spring=0, step=.03, *, folder=transfer.TRIAL, endpoint_only
     return study.result()
 
 
-def bracket(rows, first, later):
+def bracket(rows, first, later, threshold=opening.START):
     """首达一侧领先后，另一侧首次反超的相邻记录。只定位记录中的换序。"""
     started = False
     for a, b in zip(rows, rows[1:]):
-        if a[first] >= opening.START and a[first] > a[later]:
+        if a[first] >= threshold and a[first] > a[later]:
             started = True
         if started and a[later] <= a[first] and b[later] > b[first]:
             return a["D"], b["D"]
@@ -185,20 +185,23 @@ def restraint(far=15, step=.03):
 def reuse(far=75, cover=15, step=.03, layers=5, *, folder=transfer.TRIAL):
     title = f"换到边距 {far:g} mm、保护层 {cover:g} mm 后，哪一处先达到初始软化阈值？"
     try:
-        record = transfer.load(folder)
+        record = transfer.for_task("保护层", folder)
     except (OSError, ValueError, KeyError, TypeError) as exc:
         return [{"环节":"A", "内容":title}, {"环节":"B", "内容":f"暂不借用旧经验。{exc}"},
                 {"环节":"I", "内容":"核查失效来源。仍可独立核对当前工况的原始记录。"}]
-    study = Study(title, f'从复用依据读取方法。{record["方法"]}{record["条件"]}',
-                  f"53° 斜杆，无横向弹簧，步长 {step:g} mm，径向 {layers} 层。分别查孔壁与入口外缘。",
-                  "孔壁先达限、外缘先达限，或当前采样分辨率无法区分。",
-                  f"孔壁首达滑移减外缘首达滑移。统一按 {opening.START:g} μm 比较。")
     def read():
         table = opening.histories(opening.COVER, cover=True)
         seq = table.get((far, cover, step, layers))
         if not seq:
             raise ValueError("无匹配的保护层工况")
         return transfer.order(seq)
+
+    if record is None:
+        return readings_only(title, opening.COVER.name, read(), "mm")
+    study = Study(title, f'从复用依据读取方法。{record["方法"]}{record["条件"]}',
+                  f"53° 斜杆，无横向弹簧，步长 {step:g} mm，径向 {layers} 层。分别查孔壁与入口外缘。",
+                  "孔壁先达限、外缘先达限，或当前采样分辨率无法区分。",
+                  f"孔壁首达滑移减外缘首达滑移。统一按 {opening.START:g} μm 比较。")
 
     def compare(pair):
         a, b, _ = pair
@@ -215,12 +218,22 @@ def reuse(far=75, cover=15, step=.03, layers=5, *, folder=transfer.TRIAL):
     return study.result()
 
 
+def readings_only(title, source, pair, axis):
+    return [{"环节": "A", "内容": title}, {"环节": "F", "内容": source},
+            {"环节": "G", "内容": f"独立核读（{axis}）", "首达坐标": list(pair[:2])},
+            {"环节": "J", "内容": "暂停引用旧知识，仅保留当前记录的数值。"}]
+
+
 def new_records(path, *, folder=transfer.TRIAL):
     """对另给的同步记录复用首达方法。只读归档，结果不回写迁移材料。"""
-    record = transfer.load(folder) if folder else {"方法": transfer.LESSON, "条件": transfer.SCOPE}
+    record = transfer.for_task("新记录", folder)
     results = {}
     for r in transfer.inputs(path):
-        study = Study(f'{r["id"]} 两通道哪一处先记录到达限？',
+        title = f'{r["id"]} 两通道哪一处先记录到达限？'
+        if record is None:
+            results[r["id"]] = readings_only(title, str(path), first_pair(r["frames"], r["limit"]), r["axis"])
+            continue
+        study = Study(title,
                       f'{r["context"]} {record["方法"]}{record["条件"]}',
                       f'坐标为{r["axis"]}。两处共用阈值 {r["limit"]} {r["unit"]}。',
                       "A 先、B 先，或记录不足以区分。",

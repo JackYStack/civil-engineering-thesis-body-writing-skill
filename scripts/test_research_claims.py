@@ -30,6 +30,85 @@ class Uses(unittest.TestCase):
         self.assertEqual(set(result["待更正"]), {"正文", "英文"})
         self.assertEqual(self.old, previous)
         self.assertFalse(claims.compare(self.now, previous)["待更正"])
+        handoff = claims.compare(self.now, json.loads(json.dumps(result)))
+        self.assertEqual(handoff["有效撤回"], ["D"])
+        self.assertEqual(handoff["可沿用"], result["可沿用"])
+        legacy = {k: result[k] for k in ("引用", "待更正", "依赖")}
+        self.assertEqual(claims.compare(self.now, legacy)["有效撤回"], ["D"])
+        for reason in ({"D": " "}, {"D": True}, {"P": "查表"}, ["D"]):
+            with self.assertRaises(ValueError):
+                claims.compare(self.now, handoff, restored=reason)
+        with self.assertRaises(ValueError):
+            claims.refresh(self.now, handoff, ["正文=D"])
+        why = {"D": "复核原表第4行的跨中测点"}
+        with self.assertRaises(ValueError):
+            claims.compare(self.now, handoff, ["D"], restored=why)
+        with self.assertRaises(ValueError):
+            claims.compare({"主张": {}}, handoff, restored=why)
+        recovered = claims.compare(self.now, handoff, restored=why)
+        self.assertEqual(recovered["有效撤回"], [])
+        self.assertFalse(recovered["待更正"])
+        self.assertEqual(claims.compare(self.now, recovered)["恢复依据"], why)
+        again = claims.compare(self.now, recovered, ["D"])
+        self.assertFalse(again["恢复依据"])
+        self.assertEqual(again["有效撤回"], ["D"])
+
+    def test_mixed_revisions_and_position_specific_updates(self):
+        data = self.now["主张"]
+        data["T"] = dict(data["D"], 数值=1.6, 含义="挠度与限值之比", 单位="1")
+        data["Q"] = dict(data["D"], 数值="超限", 含义="限值判定", 单位="类别")
+        self.now["依赖"] = {"T": ["D"], "Q": ["T"]}
+        old = claims.select(self.now, ["正文=P,D", "英文=T", "图注=Q", "小结=Q"])
+        only_q = claims.select(self.now, ["小结=Q"])
+        data["D"]["数值"] = 1
+        mixed = claims.compare(self.now, old)
+        self.assertEqual(mixed["可沿用"], {"正文": ["P"]})
+        self.assertEqual(set(mixed["待重算"]), {"Q", "T"})
+        self.assertFalse(claims.compare(self.now, only_q)["可沿用"])
+        edited = claims.refresh(self.now, mixed, ["正文=D", "附表=D"])
+        self.assertEqual(edited["可沿用"], {"正文": ["P", "D"], "附表": ["D"]})
+        for spec in ("英文=T", "图注=Q", "附图=Q"):
+            with self.assertRaises(ValueError):
+                claims.refresh(self.now, edited, [spec])
+        data["Q"]["数值"] = "未超限"
+        with self.assertRaises(ValueError):
+            claims.refresh(self.now, edited, ["图注=Q"])  # 中间值仍旧
+        data["T"]["数值"] = .5
+        checked = claims.refresh(self.now, edited, ["英文=T", "图注=Q"])
+        self.assertEqual(set(checked["待更正"]), {"小结"})
+        fixed = claims.refresh(self.now, checked, ["小结=Q"])
+        self.assertFalse(claims.compare(self.now, fixed)["待更正"])
+        self.assertEqual(old["引用"]["正文"]["D"]["数值"], 3.2)
+        data["D"]["数值"] = 1.2
+        self.assertEqual(set(claims.compare(self.now, fixed)["待重算"]), {"Q", "T"})
+
+    def test_changed_source_requires_new_support_even_for_equal_result(self):
+        self.now["依赖"] = {"D": ["P"]}
+        old = claims.select(self.now, ["正文=D"])
+        hold = claims.compare(self.now, old, ["P"])
+        self.now["主张"]["P"]["依据"]["来源"] = "复测表第2行"
+        checked = claims.compare(self.now, hold, restored={"P": "已核复测表"})
+        self.assertEqual(checked["待重算"], ["D"])
+        self.now["主张"]["D"]["含义"] = "挠度"
+        with self.assertRaises(ValueError):
+            claims.refresh(self.now, checked, ["正文=D"])
+        self.now["主张"]["D"]["依据"]["复算"] = "按复测表第2行重查挠度曲线"
+        self.assertFalse(claims.refresh(self.now, checked, ["正文=D"])["待更正"])
+        del self.now["依赖"]
+        self.assertFalse(claims.compare(self.now, old)["可沿用"])
+        self.assertFalse(claims.compare(case(), {"引用": self.old["引用"]})["待更正"])
+
+    def test_new_evidence_before_and_between_draft_edits(self):
+        draft = claims.select({"主张": {"P": self.now["主张"]["P"]}}, ["附图=D"])
+        self.now["依赖"] = {"D": ["P"]}
+        first = claims.refresh(self.now, draft, ["附图=D"])
+        self.now["主张"]["P"]["数值"] = 15
+        self.now["主张"]["D"]["数值"] = 4
+        second = claims.compare(self.now, first)
+        self.assertIn("附图", second["待更正"])
+        self.now["主张"]["P"]["数值"] = 18
+        with self.assertRaises(ValueError):
+            claims.refresh(self.now, second, ["附图=D"])  # 不得沿用15 kN下的读数
 
     def test_change_in_only_one_translation(self):
         for field, value in [("数值", -3.2), ("含义", "跨中向上挠度"), ("单位", "μm")]:

@@ -27,12 +27,14 @@ def main():
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter,
                                      epilog="\n".join(f"{k:15} {v}" for k, v in TOOLS.items()))
     parser.add_argument("--project", type=Path, help="已有课题根目录，放在子命令之前")
+    parser.add_argument("--methods", type=Path, help="项目方法记录，默认读取 .research-agent/methods.json")
     parser.add_argument("command", choices=TOOLS)
     parser.add_argument("args", nargs=argparse.REMAINDER)
     a = parser.parse_args()
     folder = Path(__file__).resolve().parent / "pcsp_research"
     sys.path.insert(0, str(folder))
     import pcsp_paths
+    pcsp_paths.methods = a.methods
     if a.project:
         root = a.project.resolve()
         if not (root / "03_研究记录").is_dir():

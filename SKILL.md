@@ -35,7 +35,9 @@ description: Use for civil engineering research, data checks, thesis and journal
 
 在本次证据支持的范围内落笔。把有争议的推断退回取证，独立成立的事实先交付。新材料到来时，沿同一论断追到正文、图表、摘要和结论。方法改动要复查反例及应保留例，另用新材料检验。分开决定能沿用的认识和能继续调用的工具。
 
-核对荷载与挠度、双通道先后或夹心墙板机理时，按[科研计算与验证](references/workflows/pcsp-calculation.md)调用本技能内置的 [pcsp.py](scripts/pcsp.py)。新材料直接核读，复做课题归档时指定项目目录。需要专业复核或独立首答时，把原问与可见证据交给 `pcsp_research`，按返回的条件、读数及未决分歧组织正文。跨处引用的定量判断用[引用复核](scripts/research_claims.py)逐项对照。不给常规修改增加代理或记录负担。
+跨轮取证、证据变更、方法纠错或接手时，按 [Research Agent 的研究接续](references/architecture/research-agent.md)使用[项目任务程序](scripts/research_agent.py)。由助手整理原问、判据和获准材料，先查能区分解释的证据。初判后沿新分歧主动补查并重评。解释同时失效或测点难以区分机理时，按[观测模型与干预](references/architecture/research-models.md)回查遗漏的量，推导可分辨条件，核实实际能做的方案。重建关系保留原答，区分事后回查和新预测。撤回、重算和恢复按依赖追到实际成果，逐项验证后再采用。方法修订后先复核旧例和保留例，再封存新题首答并独立复验。下一题先查方法资格与同源撤回，再取本题读数。日常单次任务不建记录。
+
+核对荷载与挠度、双通道先后或夹心墙板机理时，按[科研计算与验证](references/workflows/pcsp-calculation.md)调用本技能内置的 [pcsp.py](scripts/pcsp.py)。新材料直接核读，复做课题归档时指定项目目录。需要专业复核或独立首答时，把原问与可见证据交给项目中的 Research Agent（`research_agent`），按返回的条件、读数及未决分歧组织正文。跨处引用的定量判断用[引用复核](scripts/research_claims.py)逐项对照。不给常规修改增加代理或记录负担。
 
 ## 选择任务
 

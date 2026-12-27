@@ -47,6 +47,21 @@ def same(x, y):
     return x == y
 
 
+def links(data):
+    graph = data.get("依赖", {})
+    if not isinstance(graph, dict):
+        raise ValueError("依赖须按论断编号给出")
+    for key, refs in graph.items():
+        if (not isinstance(refs, list) or not isinstance(key, str) or not key.strip()
+                or not all(isinstance(r, str) and r.strip() for r in refs)):
+            raise ValueError("每项依赖须给出上游论断编号数组")
+    return graph
+
+
+def inputs(claims, key, refs):
+    return {r: claims.get(r) for r in [key, *refs]}
+
+
 def select(current, specs):
     claims = obj(current.get("主张"), "核读结果")
     uses = {}
@@ -57,53 +72,93 @@ def select(current, specs):
         if not sep or not place or place in uses or not all(keys) or len(keys) != len(set(keys)):
             raise ValueError("逐处指定不重复的位置=编号,编号")
         uses[place] = {k: deepcopy(claims.get(k)) for k in keys}
-    return {"引用": uses, "依赖": deepcopy(current.get("依赖", {}))}
+    graph = links(current)
+    # Keep a result together with its inputs even when no location cites the inputs.
+    snapshots = {k: inputs(claims, k, refs) for k, refs in graph.items()}
+    return {"引用": uses, "依赖": deepcopy(graph), "上游快照": deepcopy(snapshots)}
 
 
 def affected_ids(source, uses, draft, current, withdrawn):
-    """A missing or withdrawn input invalidates derived claims, not other sources."""
+    """Check each derivation before its consumers, including uncited intermediate values."""
     old = {k for use in uses.values() for k in obj(use, "论断编号")}
-    graph = {}
-    for data in (draft, current):
-        links = data.get("依赖", {})
-        if not isinstance(links, dict):
-            raise ValueError("依赖须按论断编号给出")
-        for key, refs in links.items():
-            if (not isinstance(refs, list) or not key.strip()
-                    or not all(isinstance(r, str) and r.strip() for r in refs)):
-                raise ValueError("每项依赖须给出上游论断编号数组")
-            graph.setdefault(key, set()).update(refs)
-    known = set(source) | old | set(graph)
+    before, after = dict(links(draft)), links(current)
+    graph = {k: set(before.get(k, ())) | set(after.get(k, ())) for k in before.keys() | after.keys()}
+    snapshots = draft.get("上游快照", {})
+    if not isinstance(snapshots, dict):
+        raise ValueError("上游快照须按论断编号给出")
+    snapshots = dict(snapshots)
+    known = set(source) | old | set(graph) | set(draft.get("有效撤回", ()))
     known.update(k for refs in graph.values() for k in refs)
-    if set(withdrawn) - known:
+    if withdrawn - known:
         raise ValueError("撤回编号在本次主张和旧引用中均不存在")
-    invalid = set(withdrawn) | {k for k in known if missing(source.get(k))}
+    invalid = withdrawn | {k for k in known if missing(source.get(k))}
+    stale = set()
     pending = set(graph)
     while pending:
         ready = {k for k in pending if not graph[k] & pending}
         if not ready:
             raise ValueError("论断依据出现循环，须回到独立原件核查")
-        invalid.update(k for k in ready if graph[k] & invalid)
+        for k in ready:
+            refs = graph[k]
+            if refs & invalid:
+                invalid.add(k)
+            saved = snapshots.get(k, {})
+            if not isinstance(saved, dict):
+                raise ValueError("上游快照须保留派生项和直接依据")
+            # A changed input with the old result is a mixed revision. Equal results
+            # need a new source or recomputation record in their evidence.
+            changed = any(not same(saved.get(r), source.get(r)) for r in refs)
+            old_result = (isinstance(saved.get(k), dict) and isinstance(source.get(k), dict)
+                          and all(same(saved[k].get(f), source[k].get(f)) for f in ("数值", "依据")))
+            missing_snapshot = k not in saved and (k in before or any(use.get(k) for use in uses.values()))
+            if (refs & stale or set(before.get(k, ())) - set(after.get(k, ()))
+                    or missing_snapshot or (changed and old_result)):
+                stale.add(k)
+            elif k not in invalid:
+                # Track the latest verified inputs even if the manuscript is still
+                # at an earlier revision. Never overwrite the registered uses.
+                before[k] = after.get(k, [])
+                snapshots[k] = inputs(source, k, before[k])
         pending -= ready
-    return invalid
+    return invalid, stale, before, snapshots
 
 
-def compare(current, draft, withdrawn=()):
+def compare(current, draft, withdrawn=(), *, restored=None):
     # Keep the received uses intact. Rechecking a rejected item must not turn it into a pass.
     source = obj(current, "原件核读结果").get("主张")
     if not isinstance(source, dict):
         raise ValueError("缺本次主张")
     uses = obj(obj(draft, "对照文件").get("引用"), "引用位置")
-    invalid = affected_ids(source, uses, draft, current, withdrawn)
+    previous = draft.get("有效撤回", [])
+    if "有效撤回" not in draft:  # Earlier receipts only identified direct withdrawals in the errors.
+        previous = [k for use in draft.get("待更正", {}).values() for k, errors in use.items()
+                    if errors == ["依据已撤回"]]
+    if (not isinstance(previous, list) or isinstance(withdrawn, str)
+            or not all(isinstance(k, str) and k.strip() for k in previous)):
+        raise ValueError("撤回须给出论断编号列表")
+    withdrawn = set(withdrawn)
+    restored = {} if restored is None else restored
+    if (not isinstance(restored, dict) or restored.keys() - set(previous)
+            or restored.keys() & withdrawn
+            or not all(isinstance(v, str) and v.strip() for v in restored.values())):
+        raise ValueError("仅可恢复已撤回且本轮未再撤回的编号，须逐项说明复核依据")
+    active = (set(previous) | withdrawn) - restored.keys()
+    invalid, stale, graph, snapshots = affected_ids(source, uses, draft, current, active)
+    if restored.keys() & (invalid | stale):
+        raise ValueError("恢复项仍缺有效依据或待重算")
+    reasons = {k: v for k, v in draft.get("恢复依据", {}).items() if k not in active}
+    reasons.update(restored)
     affected, passed = {}, {}
     for position, use in uses.items():
         for key, old in use.items():
             new = source.get(key)
             errors = missing(new) or missing(old)
-            if key in withdrawn:
+            if key in active:
                 errors = ["依据已撤回"]
             elif key in invalid and not errors:
                 errors = ["上游依据缺失或撤回"]
+            elif key in stale and not errors:
+                errors = ["上游依据变更，须复核派生项"]
             elif not errors:
                 errors = sorted(k for k in new.keys() | old.keys()
                                 if k not in new or k not in old or not same(new[k], old[k]))
@@ -111,9 +166,27 @@ def compare(current, draft, withdrawn=()):
                 affected.setdefault(position, {})[key] = errors
             else:
                 passed.setdefault(position, []).append(key)
-    return {"引用": uses, "依赖": draft.get("依赖", current.get("依赖", {})),
+    return {"引用": deepcopy(uses), "依赖": deepcopy(graph), "上游快照": deepcopy(snapshots),
+            "有效撤回": sorted(active), "恢复依据": reasons, "待重算": sorted(stale),
             "可沿用": passed, "待更正": affected,
             "核对范围": "逐项对照已登记引用与提供的核读结果。原件真实性、文字含义与采纳另核。"}
+
+
+def refresh(current, draft, specs):
+    """Register only the named, actually revised uses and recheck the entire draft."""
+    update = select(current, specs)
+    checked = compare(current, draft)
+    for place, use in obj(update["引用"], "更新位置").items():
+        stale = use.keys() & set(checked["待重算"])
+        if stale:
+            raise ValueError(f"{place} 仍待重算：{'、'.join(sorted(stale))}")
+        checked["引用"].setdefault(place, {}).update(use)
+    result = compare(current, checked)
+    for place, use in update["引用"].items():
+        blocked = use.keys() & result["待更正"].get(place, {}).keys()
+        if blocked:
+            raise ValueError(f"{place} 仍缺有效依据：{'、'.join(sorted(blocked))}")
+    return result
 
 
 def load(path):
@@ -174,10 +247,12 @@ def main():
     group.add_argument("--定位", action="append", help="净稿原文短引，可重复。以空行分段，可用 Markdown 标题")
     parser.add_argument("--应有", action="append", help="对照时另查预期的 位置=编号,编号，可重复")
     parser.add_argument("--撤回", action="append", default=[], help="已撤回的编号，可重复")
+    parser.add_argument("--恢复", action="append", default=[], help="编号=复核依据，可重复")
+    parser.add_argument("--更新", action="append", help="已实际改写的位置=编号,编号，可重复")
     args = parser.parse_args()
     try:
-        if args.应有 and not args.对照:
-            raise ValueError("--应有 仅用于 --对照")
+        if (args.应有 or args.恢复 or args.更新) and not args.对照:
+            raise ValueError("--应有、--恢复、--更新 仅用于 --对照")
         if args.定位:
             if args.撤回:
                 raise ValueError("--定位 不能与 --撤回 同用")
@@ -188,7 +263,15 @@ def main():
                 raise ValueError("两个输入不能共用标准输入")
             current = load(args.source)
             draft = load(args.对照) if args.对照 else select(current, args.引用)
-            result = compare(current, draft, args.撤回)
+            restored = {}
+            for spec in args.恢复:
+                key, _, reason = spec.partition("=")
+                if key.strip() in restored:
+                    raise ValueError("恢复编号重复")
+                restored[key.strip()] = reason.strip()
+            result = compare(current, draft, args.撤回, restored=restored)
+            if args.更新:
+                result = refresh(current, result, args.更新)
             if args.应有:
                 expected = select(current, args.应有)["引用"]
                 for position, use in expected.items():

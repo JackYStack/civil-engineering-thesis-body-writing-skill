@@ -32,6 +32,12 @@
 
 在技能根目录执行 `python -B -X utf8 scripts/civil_visuals.py spec.json out-01`，输出到新目录。XY 图用 Matplotlib，导图与流程图保留 DOT，可用 Graphviz 渲染，三角网格用 Plotly 生成离线预览。原生有限元结果需另行提取。专项投稿图可选 `nature-figure`。
 
+### Research Agent
+
+[研究接续](references/architecture/research-agent.md)支持按研究目标补查原件、追踪变更影响和检验方法复用。项目角色名为 `research_agent`。可从原问和已有材料进入[观测模型与干预](references/architecture/research-models.md)，检验共同前提、推导测点组合、安排补证、重读成果并交接。区间判别和双通道记录可独立使用，夹心墙板归档为专项应用。安装技能不会修改宿主的角色配置。
+
+需要在 Codex 项目中使用独立角色时，将 [Research Agent 配置](agents/research_agent.toml) 复制到目标项目的 `.codex/agents/research_agent.toml`，并在该项目的新会话中使用 `research_agent`。已有同名配置时先合并本地约定。任务回执和方法记录保存在项目的 `.research-agent/`，请将这个目录加入项目的 `.gitignore`。
+
 ## 快速使用
 
 **不确定该怎么开始？** 可以直接发材料，说“导师觉得这段结论写大了，帮我看看”。技能会先对照原始结果，指出哪一步依据不足，说明局部改写和补做分析各能解决什么。已经明确要改稿时，必要的核数、术语和关联表述检查会一起完成。

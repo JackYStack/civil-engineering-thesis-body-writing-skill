@@ -32,6 +32,12 @@ Start with the [research question](references/architecture/civil-research-writin
 
 From the skill root run `python -B -X utf8 scripts/civil_visuals.py spec.json out-01` with a fresh output directory. XY plots use Matplotlib. Diagrams retain DOT source and render with Graphviz when available. Plotly makes offline surface previews. Native FE extraction is separate. Use `nature-figure` for selected publication workflows.
 
+### Research Agent
+
+[Research workflows](references/architecture/research-agent.md) support follow-up observations, claim review after evidence changes and method revalidation. [Observation models](references/architecture/research-models.md) support additional variables, measurement design, conditional predictions and project handoffs. The local runner works without project-specific panel archives. The optional Codex project role uses the name `research_agent`. Installing the skill leaves host configuration unchanged.
+
+To use the optional Codex role, copy the [Research Agent configuration](agents/research_agent.toml) to `.codex/agents/research_agent.toml` in your project, then start a new session there. Merge any existing local instructions first. Add `.research-agent/` to the project’s `.gitignore` to keep case and method records local.
+
 ## Quick Start
 
 Describe the decision you need to make and share whatever evidence you have. For example, “My reviewer thinks this conclusion is too strong. What do the curves support?” The skill checks the relevant evidence, recommends a starting point and explains material trade-offs. For a specific request it carries out the supporting checks directly.

@@ -7,6 +7,7 @@ from pathlib import Path
 
 import first_pair
 import opening
+from pcsp_paths import permissions
 
 TRIAL = opening.ROOT / "03_研究记录/夹心墙板科研智能体实测/接续/研究循环" if opening.ROOT else None
 RULE = Path(first_pair.__file__)
@@ -18,16 +19,26 @@ def digest(path):
     return hashlib.sha256(path.read_bytes().replace(b"\r\n", b"\n")).hexdigest()
 
 
-def order(series):
+def require_tool(scope):
+    decision = permissions(scope)
+    tool = decision["工具"]
+    if not tool["可用"]:
+        raise ValueError(f'{decision["方法"]} 工具在{scope}不可用（{tool["状态"]}）。'
+                         f'{tool["原因"]}。可核对独立末值或人工逐列取数')
+    return decision
+
+
+def order(series, *, scope="保护层"):
+    require_tool(scope)
     return first_pair.first_pair(((r["D"], r["wallUm"], r["edgeUm"]) for r in series), opening.START)
 
 
-def replay(groups):
+def replay(groups, *, scope="入口"):
     """对照原按列核读程序。两档边距分别包含被推翻的例子和应保留的例子。"""
     kept, changed = [], []
     for key, series in groups.items():
         old = opening.events(series)[:2]
-        observation = order(series)
+        observation = order(series, scope=scope)
         if None in old or observation[:2] != old or observation.earlier != "A":
             raise ValueError(f"原例 {key} 的孔壁和外缘首达记录与原核读不符")
         last = series[-1]
@@ -53,15 +64,16 @@ def inputs(source):
     return data
 
 
-def predict(folder):
+def predict(folder, *, scope="新记录"):
     # 此步只使用输入。首次预测在答案交付前另行提交，不随重放更新。
+    require_tool(scope)
     source = folder / "迁移输入.json"
     out = {r["id"]: list(first_pair.first_pair(r["frames"], r["limit"])) for r in inputs(source)}
     return {"算法摘要": digest(RULE), "输入摘要": digest(source), "预测": out}
 
 
-def verify(folder=TRIAL):
-    result = predict(folder)
+def verify(folder=TRIAL, *, scope="新记录"):
+    result = predict(folder, scope=scope)
     saved = json.loads((folder / "首次预测.json").read_bytes())
     if saved != result:
         raise ValueError("算法、输入或结果与首次预测不符。原题只可回归，改过的方法需另取新材料")
@@ -78,22 +90,25 @@ def verify(folder=TRIAL):
     return len(answers)
 
 
-def qualify(folder=TRIAL, log=None):
+def qualify(folder=TRIAL, log=None, *, scope="入口"):
     """按 L→M 顺序复核。任一处失败均不签发复用依据。"""
+    if not require_tool(scope)["知识"]["可用"]:
+        raise ValueError("项目已暂停沿用首达关系，仅可独立核读当前材料")
+
     def step(node, note):
         if log is not None:
             log(node, note)
 
     step("K", LESSON)
     try:
-        changed, kept = replay(opening.histories())
+        changed, kept = replay(opening.histories(), scope=scope)
         step("L", f"核对首次达限的两个坐标，{changed} 组纠正终点排序，{kept} 组保留原方向。")
     except (OSError, ValueError, KeyError, TypeError) as exc:
         step("L", "旧例或反例复核中断。")
         step("I", str(exc))
         raise
     try:
-        n = verify(folder)
+        n = verify(folder, scope=scope)
         step("M", f"复核封存的 {n} 组合成观测，首达坐标与顺序均和独立答案相符。")
         files = [RULE, opening.SOURCE, *(folder / name for name in
                  ("迁移前约定.md", "迁移输入.json", "首次预测.json", "迁移答案.json"))]
@@ -105,15 +120,22 @@ def qualify(folder=TRIAL, log=None):
         raise
 
 
-def load(folder=TRIAL, log=None):
+def load(folder=TRIAL, log=None, *, scope="保护层"):
     """复核记录发生变化时停用旧经验，不撤掉能独立读取的原始量。"""
-    receipt = qualify(folder, log)
+    receipt = qualify(folder, log, scope=scope)
     saved = json.loads((folder / "复用依据.json").read_bytes())
     if receipt != saved:
         raise ValueError("依据已变动，停止沿用旧方法，先复核改变的来源")
     if log is not None:
         log("N", f"取得本地方法。{SCOPE}")
     return receipt
+
+
+def for_task(scope, folder=TRIAL):
+    """使用旧关系须核查复用依据。暂停引用时只允许计算当前记录的数值。"""
+    if not require_tool(scope)["知识"]["可用"]:
+        return None
+    return load(folder, scope=scope) if folder else {"方法": LESSON, "条件": SCOPE}
 
 
 if __name__ == "__main__":
