@@ -1,6 +1,6 @@
 # Use-Case Templates for Civil Thesis and Paper Writing
 
-Use this file when the user asks how to use `civil-thesis-body-writing`, requests prompt templates, or wants a formal manuscript-level use of the skill. Treat these as starting templates, not fixed output forms.
+Use these examples when the user asks for prompts or wants to specify a detailed handoff. For an open question about what to do, start with [the user's material and goal](../starting-points.md). Infer the relevant details from available sources. The fields below are optional examples. Ask only about a missing decision that changes the work.
 
 ## 1. 大论文二/三级节正文写作
 
@@ -13,7 +13,7 @@ User prompt template:
 方法：
 变量/工况：
 已有证据：图X、表X、公式X、数据范围...
-想证明的结论：
+想检验的问题或初步判断（如有）
 边界/限制：
 引用要求：是否需要本地优先检索文献。
 输出要求：正文稿 + 写作依据 + 需补充或确认。

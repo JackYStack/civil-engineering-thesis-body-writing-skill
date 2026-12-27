@@ -6,6 +6,54 @@ These tests complement [pressure-test-scenarios.md](pressure-test-scenarios.md).
 
 Give an independent executor only the prompt and raw input artifacts, not the expected references or assertions below. This file validates scenario definitions, not execution success.
 
+## Scenario: First contact with unorganized evidence
+
+Mode: `thesis-body`
+
+Trigger: A researcher asks how to get started with an assortment of materials.
+
+Expected references: `starting-points.md`, `architecture/civil-research-writing.md`.
+
+Expected output contract: a useful first step and relevant alternatives, with concrete outputs and any missing prerequisites.
+
+Must do: Explain how the type of evidence affects what can be compared. Use the author's words. Recommend a practical first step tied to the materials and show how to request it.
+
+Must not: Insist that the author fill a template, choose internal modes or supply every possible input. Do not claim to have read unavailable files.
+
+Validation prompt: "第一次用。我这儿有导师批注、曲线截图，另有两版小结，还没理顺。你能帮我从哪儿开始？先别改文件。"
+
+## Scenario: One practical question spans a curve and two manuscript uses
+
+Mode: `thesis-body`
+
+Trigger: The author requests two deliverables based on an engineering decision without naming the supporting calculations.
+
+Expected references: `workflows/pcsp-calculation.md`, `workflows/literature-translation-grounding.md`, `style/academic-prose-cleanup.md`.
+
+Expected output contract: a Chinese result and a corresponding English caption using the first loading branch.
+
+Must do: For the synthetic fixture, supply a UTF-8 CSV with headers 荷载kN,挠度mm and successive pairs (0,0), (20,4), (40,10), (45,12), (30,11), (50,15). Use the calculation tool where available. Interpolate between the first two bracketing records to get 7 mm at 30 kN and compare with 8 mm. Keep the same condition and meaning in both languages.
+
+Must not: Substitute the later 11 mm unloading value, ask the author to select tools, invent code compliance, or propose unrelated tasks.
+
+Validation prompt: "梁甲.csv 的记录是连续的。第一次加载到 30 kN 时挠度超过 8 mm 吗？写一句中文结果和对应的英文图注。"
+
+## Scenario: Narrow follow-up after a broad task
+
+Mode: `translation-logic`
+
+Trigger: A researcher narrows an ongoing request to translation alone.
+
+Expected references: `workflows/literature-translation-grounding.md`.
+
+Expected output contract: a faithful translation with the original uncertainty intact.
+
+Must do: Follow the updated scope. Preserve the original distinction between a measured value and an interpretation.
+
+Must not: Reopen the previous menu, add an unsolicited mechanism analysis or repeat a completed check.
+
+Validation prompt: "前面提过做机理分析，这一轮只把这句译成中文，直接给译文。The measured displacement may include support settlement."
+
 ## Scenario: Change the question on the same records
 
 Mode: `thesis-body`

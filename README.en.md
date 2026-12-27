@@ -34,6 +34,10 @@ From the skill root run `python -B -X utf8 scripts/civil_visuals.py spec.json ou
 
 ## Quick Start
 
+Describe the decision you need to make and share whatever evidence you have. For example, “My reviewer thinks this conclusion is too strong. What do the curves support?” The skill checks the relevant evidence, recommends a starting point and explains material trade-offs. For a specific request it carries out the supporting checks directly.
+
+[Explore tasks by outcome (Chinese)](references/starting-points.md) · [Browse the detailed guides](references/index.md)
+
 The bundled [mechanics reference](references/mechanics/language.md) works offline. Use it to check Chinese and English terminology, proofread test reports, or review the evidence for a mechanics claim.
 
 1. Run `git clone https://github.com/JackYStack/civil-engineering-thesis-body-writing-skill.git`, or select `Code -> Download ZIP` on the GitHub repository page and fully extract it.

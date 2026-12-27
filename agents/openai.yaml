@@ -1,7 +1,7 @@
 interface:
   display_name: "土木工程科研写作与绘图"
-  short_description: "土木科研计算、机理验证、中英文正文写作、论证审查与图表复核"
-  default_prompt: "请用 $civil-thesis-body-writing 从我的原问和现有材料出发，按需比较解释、补查证据并核对适用条件，直接完成指定的研究、写作、校对、审查或绘图任务。"
+  short_description: "从手头的土木研究材料出发，帮你选方法、核数据、写论文、做图和审稿"
+  default_prompt: "请用 $civil-thesis-body-writing 结合我的材料和目标，选用必要的方法，遇到影响结果的选择时说明差别和建议。"
 
 policy:
   allow_implicit_invocation: true

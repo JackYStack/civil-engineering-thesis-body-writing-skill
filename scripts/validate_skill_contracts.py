@@ -84,6 +84,19 @@ def check_guides(root: Path, docs: dict[str, str]) -> list[str]:
             if target.startswith(("../", "/")) or not (root / target).is_file():
                 errors.append(f"Broken link: {name} -> {target}")
 
+    # People entering with a question should be able to find the same services
+    # as those who already know a route name, including cross-cutting work.
+    overview = "references/starting-points.md"
+    if overview not in graph["SKILL.md"]:
+        errors.append("Link the user guide directly from SKILL.md")
+    entry_points = set(TASKS.values()) | {
+        "architecture/research-decisions.md", "workflows/pcsp-calculation.md",
+        "mechanics/language.md", "workflows/project-and-draft-management.md",
+    }
+    for path in sorted(entry_points):
+        if "references/" + path not in graph.get(overview, set()):
+            errors.append(f"Task guide missing from user overview: {path}")
+
     # Maintenance notes cannot be the only route to a working guide.
     reached, pending = set(), ["SKILL.md"]
     while pending:

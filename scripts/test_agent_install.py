@@ -138,6 +138,15 @@ class AgentInstallTests(unittest.TestCase):
         with self.assertRaisesRegex(ValueError, 'civil_visuals'):
             installer.payload(self.source, 'workbuddy')
 
+    def test_users_can_find_the_starting_points_in_every_export(self):
+        page = 'references/starting-points.md'
+        for host in ('codex', 'claude-code', 'workbuddy'):
+            with self.subTest(host=host):
+                files = installer.payload(installer.SOURCE, host)
+                self.assertIn(page, files)
+                self.assertIn(f'({page})', files['SKILL.md'].decode('utf-8'))
+                self.assertIn(f'({page})', files['README.md'].decode('utf-8'))
+
     def test_real_packages_keep_guides_and_exclude_maintenance(self):
         root = installer.SOURCE
         guides = {p.relative_to(root).as_posix() for p in (root / 'references').rglob('*.md')}

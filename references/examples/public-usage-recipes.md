@@ -1,6 +1,6 @@
 # Public Usage Recipes
 
-These examples are safe for public distribution. They are prompt templates, not sample-paper content. Replace bracketed fields with the user's real material at runtime.
+For help choosing a task, begin with [what the user wants to decide](../starting-points.md). These optional examples illustrate specific requests. Adapt them to the available material. The user can describe a problem in ordinary language and leave the choice of supporting methods to the assistant.
 
 ## Case: Chinese Thesis Section Draft
 

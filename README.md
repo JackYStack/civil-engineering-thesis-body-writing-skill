@@ -34,6 +34,10 @@
 
 ## 快速使用
 
+**不确定该怎么开始？** 可以直接发材料，说“导师觉得这段结论写大了，帮我看看”。技能会先对照原始结果，指出哪一步依据不足，说明局部改写和补做分析各能解决什么。已经明确要改稿时，必要的核数、术语和关联表述检查会一起完成。
+
+[从手头材料看能做什么](references/starting-points.md) · [按问题查详细方法](references/index.md)
+
 [力学专业表达与检索](references/mechanics/language.md)随技能离线安装。可以直接询问术语的英汉用法、校对试验报告，或核查一段受力分析的依据。
 
 1. 使用 `git clone https://github.com/JackYStack/civil-engineering-thesis-body-writing-skill.git` 获取仓库，或在 GitHub 仓库页面选择 `Code -> Download ZIP` 并完整解压。
