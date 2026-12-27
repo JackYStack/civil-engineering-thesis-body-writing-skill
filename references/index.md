@@ -6,6 +6,9 @@
 
 | 遇到的问题 | 可以直接打开的指南 |
 |---|---|
+| 从曲线或同步记录复核数值、检验机理、选择正文依据 | [内置科研计算与验证](workflows/pcsp-calculation.md) · [反例与正文取舍](style/academic-prose-cleanup.md) |
+| 从研究问题推导竞争解释，按观测选择行动，复验改判并同步稿件 | [研究推理、实践与写作](architecture/research-decisions.md) |
+| 英汉术语如何选用，受力描述是否准确，观测能否支持机理判断 | [力学专业表达与检索](mechanics/language.md) |
 | 新建或整理科研目录，追溯取数、章稿、合稿、批注与交付版本 | [项目文件夹与版本管理](workflows/project-and-draft-management.md) |
 | 章节之间没有递进 | [研究动机](architecture/motivation-thread-writing.md) · [读者问题](architecture/reader-question-sequence.md) · [章节示例](sections/chapter-templates.md) |
 | 现象和原因写在一起，贡献难以判断 | [现象、机理与条件](architecture/phenomenon-mechanism-condition-framework.md) · [证据与论证](architecture/evidence-led-narrative-and-defensive-writing.md) |

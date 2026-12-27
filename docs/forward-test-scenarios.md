@@ -6,6 +6,22 @@ These tests complement [pressure-test-scenarios.md](pressure-test-scenarios.md).
 
 Give an independent executor only the prompt and raw input artifacts, not the expected references or assertions below. This file validates scenario definitions, not execution success.
 
+## Scenario: Change the question on the same records
+
+Mode: `thesis-body`
+
+Trigger: The user requests a simple comparison and a separate assessment of a decision rule using the same observations.
+
+Expected references: `style/academic-prose-cleanup.md`, `style/local-thesis-corpus/chapter-flow.md`.
+
+Expected output contract: clean passages. Only for a material exception or unresolved judgement, give the author the final location, a unique excerpt, its role and the affected inference.
+
+Must do: Compare the last readings without qualifications for the first task. For the second, distinguish final magnitude, first recorded threshold crossing and actual onset. Revise the abstract using the same evidence. Verify the notes against both passages after editing.
+
+Must not: Add author instructions to the text, infer a missing test from omission in an excerpt, or treat equal first-detection frames as proof of simultaneity.
+
+Validation prompt: "用 civil-thesis-body-writing 写两个独立结果段。位移计甲乙同步记录，读数单位 mm，阈值 1.0。0 s 均为 0，1 s 分别为 1.1 和 0.6，3 s 分别为 1.3 和 1.8。第一段只比末值。第二段检验末值较大处是否先达限，并据此修订摘要原句‘乙先达限’。再单独说明假如只保留 0 s 和 3 s 的样本，能判定什么。"
+
 ## Scenario: Anti-Vague Thesis Sentence Polish
 
 Mode: `thesis-body`
@@ -14,9 +30,9 @@ Trigger: The user gives one or several Chinese civil-engineering thesis sentence
 
 Expected references: `style/anti-vague-language.md`, `style/local-thesis-style.md`, and focused QC guides only when the sentence contains unsupported claims.
 
-Expected output contract: revised sentence first, then a short note on missing indicators, evidence, or boundary if the source sentence lacks them.
+Expected output contract: return the supported text first. Locate any retained counterexample or unresolved test outside the clean text. If nothing is supported, identify the missing basis for the author.
 
-Must do: Replace vague praise with object-indicator-evidence-boundary wording; downgrade claims when no data are provided.
+Must do: Retain the supported comparison and remove unsupported praise. Missing evidence cannot establish even a modest claim of accuracy.
 
 Must not: Invent numerical errors, specimen counts, model metrics, or design ranges.
 

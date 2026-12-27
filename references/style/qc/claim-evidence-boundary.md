@@ -2,15 +2,9 @@
 
 Use this guide whenever a sentence makes a technical judgement, explains a mechanism, cites literature, interprets a result, proposes a design use, or summarizes a conclusion.
 
-## Key Sentence Slots
+## Trace a judgement through the paragraph
 
-For each important judgement sentence, try to fill these slots:
-
-```text
-research object -> condition/parameter -> indicator -> evidence -> mechanism -> boundary
-```
-
-Not every sentence needs all six slots, but a paragraph-level claim should be traceable to them. If four or more slots are missing, the sentence is probably vague.
+Read the question, evidence and inference together. Which comparison or relation makes the conclusion follow? Can a reader recover the relevant objects and conditions from the surrounding text? A change of reference load, denominator or measurement location can reverse an apparent trend. Restore the missing relation in its natural place. A result need not explain a mechanism unless the question calls for one.
 
 ## Own Evidence First
 
@@ -53,31 +47,15 @@ Repair patterns:
 |---|---|
 | `该方法具有重要工程意义。` | Name the design step, performance indicator, parameter range, and limitation. |
 | `有限元结果与试验结果吻合较好。` | State curve stage, peak-load error, failure mode, strain/slip comparison, and mismatch if present. |
-| `拉结件间距影响较大。` | State the affected indicator, baseline spacing, direction, magnitude if available, and mechanism. |
+| `拉结件间距影响较大。` | Name the observed response, comparison and direction. Explain the transfer mechanism only if supported. |
 | `模型具有较高预测精度。` | State test-set metrics, comparison model, target variable, and data range. |
 | `GUI 可为工程设计提供参考。` | State it supports preliminary design, rapid screening, parameter adjustment, or verification preparation, not code-level replacement. |
 
 ## Mechanism Check
 
-A mechanism sentence should explain a path, not only restate the trend.
+If a proposed explanation goes from wider connector spacing to lower stiffness, check the assumed force transfer, the corresponding slip measurement or validated calculation, and the stiffness comparison at a shared loading stage. Say which parts are observations and which are inferences. Do not infer a loss of ultimate strength from an elastic stiffness comparison.
 
-Weak:
-
-```text
-随着拉结件间距增大，墙板性能降低。
-```
-
-Better direction:
-
-```text
-随着拉结件间距增大，单位长度内可传递的界面剪力降低，内外叶板协同变形能力减弱，因此截面整体抗弯刚度或承载力随之降低。
-```
-
-When no mechanism is proven, downgrade:
-
-```text
-该趋势可能与...有关，仍需结合更多试件或参数分析验证。
-```
+If two explanations fit the available observation, examine what would distinguish them. Discuss that ambiguity only where the text needs to decide between them. Use the [author-location guidance](../academic-prose-cleanup.md) for a material exception or unresolved inference.
 
 ## Boundary Check
 
@@ -88,19 +66,13 @@ State boundaries when claims concern:
 - ML dataset coverage, extrapolation, feature space, model uncertainty, or target distribution;
 - GUI/design workflow, code verification, safety factor, serviceability state, or ultimate limit state.
 
-Boundary language:
-
-- `在本文参数范围内`;
-- `对于采用...连接件的 PCSP`;
-- `在所建立有限元模型假定下`;
-- `基于当前数据集覆盖范围`;
-- `可用于初步筛选，工程应用仍需结合规范、试验或有限元复核`.
+Place a condition next to the claim whose meaning it changes. Reuse unchanged conditions from the preceding text. For a screening method, distinguish the criteria actually checked from any criteria the decision still depends on.
 
 ## Output For Formal Audits
 
 When reporting claim problems, use traceable wording:
 
-| 编号 | 问题类型 | 原句/位置 | 缺失槽位 | 建议处理 |
+| 编号 | 问题类型 | 原句/位置 | 欠缺的依据 | 建议处理 |
 |---|---|---|---|---|
 | C1 | evidence | ... | evidence, baseline | Add figure/table/metric or downgrade claim. |
 | C2 | boundary | ... | boundary | Limit to parameter range and validation condition. |

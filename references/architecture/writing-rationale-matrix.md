@@ -1,44 +1,12 @@
 # Writing Rationale Matrix for Civil Thesis and Paper Tasks
 
-Use this reference before substantial writing or rewriting. The matrix explains why each writing unit exists before final prose is produced. It is a design tool, not a post-hoc change log.
+Use a plan when a substantial rewrite changes the argument, reuses evidence across chapters, or needs a handover. Reuse the approved outline and evidence records. For a sentence or a straightforward section, work directly from the question and the surrounding text.
 
-## When to Use
+## Choose the useful level of detail
 
-Use a writing rationale matrix for:
+Explain how each affected unit contributes to the answer and what evidence permits the transition. Group connected changes. The argument and the cost of losing a decision determine how much to record. Where an unresolved choice changes the scientific meaning or exceeds the mandate, ask about that choice and proceed with independent work.
 
-- formal revision of a full `.docx`/Word manuscript;
-- abstract, introduction, conclusion, or research-status restructuring;
-- independent journal manuscript revision;
-- Chinese-to-English submission draft logic rebuilding;
-- a section longer than about 800-1000 Chinese characters with multiple claims;
-- tasks where the user explicitly says `正式使用 skill`, `整节修改`, `整篇修改`, or `按论文逻辑重构`.
-
-Do not require it for a short paragraph polish, terminology correction, or one-sentence rewrite.
-
-## Confirmation Gate Before Full Drafting
-
-For full sections, full manuscripts, target-journal polishing, or formal `.docx` revision, do not jump directly from "the text is weak" to a rewritten manuscript. First produce a compact confirmation gate unless the user has already provided an explicit plan. This planning step does not authorize converting a thesis into an article.
-
-The gate should contain:
-
-1. `one-sentence argument`: what the section or manuscript must prove;
-2. `reader-question sequence`: the main question each major unit answers;
-3. `paragraph or unit map`: the planned unit order and function;
-4. `terminology ledger`: terms or symbols that must stay fixed;
-5. `evidence boundary`: figures, tables, formulas, datasets, citations, standards, or code artifacts that can support claims;
-6. `overclaim guard`: claims that must be weakened or avoided.
-
-Proceed directly only when the task is narrow, the replacement target is explicit, or the user asks for an immediate local rewrite. If the gate exposes a material ambiguity, ask only the blocking question and keep the rest of the plan visible.
-
-## Matrix Levels
-
-Choose the lightest level that still controls logic:
-
-- `light`: 3-5 rows for an abstract, short subsection, or application paragraph.
-- `standard`: 8-15 rows for one full section or paper-style body segment.
-- `full`: 20+ rows for a full manuscript or formal Word revision.
-
-## Required Table
+## Optional planning table
 
 | Unit | Current Function or Problem | Motivation Link | Evidence Anchor | Literature or Exemplar Pattern | Planned Move | Final Check |
 |---|---|---|---|---|---|---|
@@ -55,7 +23,7 @@ Column requirements:
 
 ## Whole-Work Row
 
-For full manuscripts or major section rewrites, the first row should justify the whole structure:
+For a major rewrite, check the overall structure against the following questions.
 
 - why this section/paper is organized in this order;
 - how the order follows the motivation thread;
@@ -79,14 +47,6 @@ A usable row must name the writing action and the evidence reason. For example:
 |---|---|---|---|---|---|---|
 | 4.2 model application opening | Current paragraph explains SHAP before the user-facing application route, so the design workflow is not visible. | The section should prove that predicted DCA can be converted into preliminary design indicators. | GUI functions, predicted `DCA_s`/`DCA_c`, deflection and capacity post-processing formulas. | Local paper style introduces tool/workflow first, then explains interpretation and optimization. | Move GUI/workflow first; explain DCA-to-response calculation; place SHAP as parameter adjustment support. | Reader can identify input, model output, engineering response, optimization action, and verification boundary. |
 
-## Output Use
+## Output use
 
-When a matrix is used, the response can include:
-
-1. `主线校准`
-2. `写作理由矩阵`
-3. `正文稿/修改稿`
-4. `证据与引用对应`
-5. `风险与需确认`
-
-For long documents, save the matrix as a Markdown artifact before editing the Word file so later revisions can be traced.
+Keep working notes outside the manuscript. Save the reasoning behind consequential revisions in the current version record when needed for later work. Provide the plan when requested. For drafted text, use [author notes tied to the delivered copy](../style/academic-prose-cleanup.md).

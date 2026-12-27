@@ -1,22 +1,8 @@
 # Anti-Vague Language Rules
 
-Use this file when drafting, revising, polishing, or auditing Chinese civil-engineering thesis or paper text. The goal is to prevent fluent but empty prose. Prefer a rough sentence with traceable evidence over a smooth sentence with no object, indicator, data, mechanism, or boundary.
+修订学位论文和期刊稿时，先找出原句让读者相信的判断，再查看同段、相邻图表和原始记录能否支撑它。空泛可能源于缺少比较对象、阶段、判据或中间的力学关系。只补决定判断的那一环。
 
-## Core Rule
-
-Every key judgement sentence should answer at least four of these six slots:
-
-`研究对象 + 条件/参数 + 指标 + 证据 + 机理 + 边界`
-
-Use all six slots when writing results, conclusions, model validation, design recommendations, or engineering implications.
-
-If a sentence cannot answer the required slots, either:
-
-- rewrite it with the available evidence;
-- downgrade the claim strength;
-- or move the missing item to `需补充或确认`.
-
-Do not invent values, figures, equations, standards, or references to make a sentence look specific.
+比较读数时，同一工况下的可比观测即可回答。声称某种机制起主导作用时，须说明该机制解释了哪项观测，哪些对照可以辨别其他解释。若依据只支持关联，写到关联为止。若检验机制本身就是任务，则说明为什么分不开，按[清稿与作者定位](academic-prose-cleanup.md)处理。
 
 ## Vague Word Watchlist
 
@@ -35,102 +21,25 @@ When these words appear, ask:
 - 由哪张图、哪张表、哪个公式、哪个误差或哪篇文献支持？
 - 在什么参数范围、模型假定或工程条件下成立？
 
-If the sentence cannot answer these questions, revise it.
+用段内已有信息回答相关的问题。读者能从上文明确识别对象、基准和范围时，后句从新发现接续。
 
-## Claim Strength Ladder
+## Evidence and wording
 
-Choose claim strength from the available evidence.
+以下为假设情境，演示如何取舍信息。实际用数、论文中的图表编号与试验条件回到本题核读。
 
-- Strong evidence with data: use `提高/降低...%`, `误差为...`, `由...变化至...`, `在...范围内`.
-- Medium evidence without exact data: use `呈增大趋势`, `变化幅度有限`, `整体上高于/低于`, `基本一致`.
-- Weak evidence or missing value: use `可能与...有关`, `可作为初步判断`, `仍需结合...复核`.
-- No evidence: do not make the claim; write `缺少...数据，暂不能判断...`.
-
-## Sentence Slot Templates
-
-### Result Sentence
-
-Weak:
-
-`拉结件间距对墙板性能影响较大。`
-
-Better with data:
-
-`在其他参数保持不变时，拉结件间距由...增至...后，墙板...指标由...变为...，变化幅度为...，说明拉结件间距主要通过改变两叶板间剪力传递能力影响整体受力性能。`
-
-Better without data:
-
-`从图X可看出，拉结件间距增大后，墙板...指标整体呈下降趋势，但具体变化幅度仍需结合表X中的承载力和挠度数据进一步量化。`
-
-### Validation Sentence
-
-Weak:
-
-`有限元结果与试验结果吻合较好。`
-
-Better:
-
-`有限元模型得到的荷载-位移曲线在弹性阶段与试验曲线基本一致，峰值承载力误差为...，破坏位置均集中于...，说明该模型能够在本文试件参数范围内反映构件的主要受力响应。`
-
-Without data:
-
-`有限元结果与试验结果在破坏模式和曲线趋势上具有一致性，但由于尚未给出峰值承载力误差和刚度误差，暂不宜表述为“吻合较好”。`
-
-### Engineering Value Sentence
-
-Weak:
-
-`该方法具有重要工程意义。`
-
-Better:
-
-`该方法可在初步设计阶段快速估计...，减少逐一建立有限元模型的工作量；但其适用性仍限定于本文数据集覆盖的...参数范围。`
-
-### Model Performance Sentence
-
-Weak:
-
-`该模型具有较高预测精度和应用价值。`
-
-Better:
-
-`该模型在测试集上的R2、RMSE和MAE分别为...、...和...，误差水平低于...模型，说明其对...与...之间的非线性映射具有较好的拟合能力，可用于本文参数范围内的...初步预测。`
-
-Without data:
-
-`由于尚未给出R2、RMSE、MAE或交叉验证结果，暂不能判断该模型预测精度是否优于对比模型。`
-
-### Design Recommendation Sentence
-
-Weak:
-
-`GUI可为工程设计提供有效参考。`
-
-Better:
-
-`GUI将...输入参数转换为...预测结果，并进一步计算...等设计指标，可用于方案比选和参数敏感性分析；正式工程设计仍需结合规范验算和有限元复核。`
+| 写作问题 | 可采用的材料与表述 | 需要先解决的分歧 |
+|---|---|---|
+| 拉结件间距变化 | 两组曲线只支持定性比较时，可写“在相同荷载下，拉结件间距较大的一组板端滑移较大。” | 两组间距不能证明整个区间单调变化。检查是否同时改变了杆径或锚固条件。 |
+| 模型吻合程度 | 荷载–挠度曲线起初接近、后来分开时，写清分开的荷载段与偏差方向。 | 若只知峰值误差，直接报告峰值。刚度、滑移及破坏部位另取相应依据。 |
+| 方法的工程用途 | 明确该步骤从哪些候选布置中筛掉了哪些不满足条件的方案。 | 仅取得程序输出时，说明已完成的计算。正式验算是否完成由实际记录决定。 |
+| 两种预测方法的优劣 | 按同一测试集、同一指标比较。若两种误差指标的排序相反，分别说明适用的评价目标。 | 稳定性需要重复划分、独立工况或其他与稳定性对应的证据。未核到这些证据时不评价稳定性。 |
+| 缺少所需资料 | 如果问题是比较两个模型的精度，且已核实两者只报告了不同量纲的误差，可交代误差对应的响应量及为何不能据此排名。 | 材料可继续获取时先回查。未找到读数、计划复核和措辞建议只交作者。 |
 
 ## PCSP-Specific Rewrite Rules
 
-### DCA and Composite Action
+### DCA and connector spacing
 
-Do not write only:
-
-`组合度反映墙板协同工作水平。`
-
-Write:
-
-`组合度用于表征内、外叶板在弯曲或受压过程中共同工作的程度，其变化会影响截面刚度、跨中挠度和极限承载力。本文中应明确采用刚度组合度、承载力组合度，或二者分别讨论。`
-
-### Connector Spacing
-
-Do not write only:
-
-`拉结件间距越大，墙板性能越差。`
-
-Write:
-
-`拉结件间距增大会降低单位长度内的剪力传递能力，使内、外叶板间相对滑移增大，从而降低组合度；该趋势应结合承载力、刚度、挠度或DCA指标进行量化。`
+刚度组合度和承载力组合度各按所用响应量及两端参照定义。报告一项时写清它的用途。改变拉结件间距后，分别核对板端滑移、叶板受力和整体响应。若试验没有测得滑移，不凭挠度变化替作者补出局部滑移的增减。
 
 ### Connector Stiffness and Capacity
 
@@ -143,7 +52,7 @@ Do not merge them into a vague `拉结件性能较好`.
 
 ### FE Validation
 
-A credible validation sentence should mention at least two:
+Select the response that tests the model assumption or intended use. Relevant evidence may include
 
 - load-deflection curve agreement;
 - peak load error;
@@ -154,7 +63,7 @@ A credible validation sentence should mention at least two:
 
 ### ML Prediction
 
-A credible ML sentence should mention at least two:
+Evaluate the stated prediction claim using the relevant information below. Keep method details in the methods section.
 
 - dataset size and source;
 - input and output variables;
@@ -163,25 +72,9 @@ A credible ML sentence should mention at least two:
 - comparison baseline;
 - parameter range or extrapolation warning.
 
-### SHAP Interpretation
+### SHAP and assisted design
 
-Do not write:
-
-`SHAP结果有效指导参数优化。`
-
-Write:
-
-`SHAP结果用于识别模型预测中贡献较大的输入参数，并结合结构受力机理判断参数调整方向；该分析解释的是模型在当前数据范围内的预测行为，不等同于独立的因果试验结论。`
-
-### GUI and Assisted Design
-
-Do not write:
-
-`GUI实现了智能设计。`
-
-Write:
-
-`GUI集成参数输入、DCA预测和工程响应后处理，可用于初步方案筛选；筛选结果仍需通过有限元分析、试验结果或规范公式进行复核。`
+SHAP 反映输入变量对模型预测的贡献。若要提出构造调整，交代如何从这一线索提出候选方案、用何种对照判断实际响应。界面演示只说明实际执行的计算。在设计方法章节，把筛选条件与后续验算的分工放在流程相应位置。
 
 ## SCI Phrase Template Guardrails
 
@@ -218,23 +111,11 @@ Weak:
 
 Better:
 
-`Figure X shows that ... changes from ... to ... as ... increases, indicating that ... within the investigated parameter range.`
-
-If values are unavailable:
-
-`Figure X shows a monotonic increasing/decreasing trend in ..., but the magnitude should be reported before claiming a significant effect.`
+When values can be read, report the change against an explicit baseline. A qualitative figure may support “At the same load, specimens with wider connector spacing showed greater end slip.” Use the actual figure and groups, and avoid inferring a numerical slope from visual separation.
 
 ### Discussion Sentence Guardrails
 
-Discussion templates must include comparison and boundary.
-
-Weak:
-
-`This finding is consistent with previous studies.`
-
-Better:
-
-`This trend is consistent with connector-based PCSP studies in which increasing shear-transfer capacity reduced wythe slip; however, the present conclusion is limited to the connector type and spacing range considered in this dataset.`
+Identify the comparable result and the conditions shared with the cited study. Mention a difference in loading or specimen geometry when it changes the interpretation. For example, two studies may report the same ranking of peak loads but opposite rankings of residual slip. Name the comparison that bears on the question.
 
 Do not write a causal claim from SHAP alone. SHAP explains model behavior within the dataset; mechanical causality must be supported by structural reasoning, tests, FE results, or literature.
 
@@ -242,12 +123,7 @@ Do not write a causal claim from SHAP alone. SHAP explains model behavior within
 
 ### Background and Significance
 
-Avoid policy slogans. Every `意义` sentence should identify:
-
-- the engineering pain point;
-- the research object;
-- the performance or design issue affected;
-- why the current method is insufficient.
+Identify the engineering difficulty and how it affects the specific decision or response being studied.
 
 ### Literature Review
 

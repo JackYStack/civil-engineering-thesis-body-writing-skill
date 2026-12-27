@@ -1,5 +1,6 @@
 """Isolated deployment tests; these do not invoke an agent or mutate user profiles."""
 
+import json
 from pathlib import Path
 import subprocess
 import sys
@@ -21,10 +22,14 @@ class AgentInstallTests(unittest.TestCase):
         for path, content in {
             'SKILL.md': '---\nname: civil-thesis-body-writing\ndescription: Write civil engineering prose.\n---\nRead references/workflows/agent-compatibility.md.\n',
             'references/index.md': 'Topic guides.\n',
+            **{name: 'print(1)\n' for name in installer.PCSP},
+            'scripts/pcsp.py': 'print(1)\n',
             'scripts/civil_visuals.py': 'print(1)\n',
+            'scripts/research_claims.py': 'print(1)\n',
             'scripts/figure_quality.py': 'print(1)\n',
             'references/workflows/agent-compatibility.md': 'Keep host boundaries.\n',
             'references/style/example.md': 'Keep uncertainty.\n',
+            'references/style/notes.tsv': 'do not export\n',
             'agents/openai.yaml': 'Codex only\n',
             '.git/config': 'do not export\n',
             'scripts/__pycache__/cached.pyc': 'do not export\n',
@@ -101,6 +106,7 @@ class AgentInstallTests(unittest.TestCase):
         self.assertNotIn('private.md', names)
         self.assertNotIn('agents/openai.yaml', names)
         self.assertNotIn('scripts/install.ps1', names)
+        self.assertNotIn('references/style/notes.tsv', names)
         self.assertNotIn('scripts/tool.py', names)
         self.assertNotIn('scripts/test_agent_install.py', names)
         self.assertTrue(installer.TOOLS.issubset(names))
@@ -141,6 +147,35 @@ class AgentInstallTests(unittest.TestCase):
                 self.assertFalse(guides - files.keys())
                 self.assertFalse(any(p.startswith('docs/') for p in files))
                 self.assertEqual({p for p in files if p.startswith('scripts/')}, installer.TOOLS)
+
+    def test_offline_mechanics_survives_export(self):
+        root = installer.SOURCE
+        library = Path('references/mechanics')
+
+        def check(folder):
+            return json.loads(subprocess.check_output(
+                [sys.executable, '-B', '-X', 'utf8', str(folder / library / '调用.py'), '核验'],
+                cwd=self.root,
+            ))
+
+        expected = check(root)
+        expected['来源地址去重'] = 0
+        for host in ('claude-code', 'workbuddy'):
+            with self.subTest(host=host):
+                target = self.root / host
+                installer.install(root, target, host)
+                self.assertFalse((target / library / '自测.py').exists())
+                self.assertFalse((target / library / '.local').exists())
+                self.assertEqual(check(target), expected)
+                query = subprocess.check_output(
+                    [sys.executable, '-B', '-X', 'utf8', str(target / library / '调用.py'),
+                     '检索', 'X10', '--含来源', '--json'], cwd=self.root,
+                )
+                result = json.loads(query)
+                self.assertEqual(result['学科'][0]['编号'], 'X10')
+                self.assertTrue(result['依据'])
+                self.assertIn('来源说明', result)
+                self.assertNotIn('地址', result['依据'][0])
 
     def test_failed_replacement_restores_original(self):
         target = self.root / 'target'

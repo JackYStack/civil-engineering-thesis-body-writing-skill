@@ -15,7 +15,12 @@ NAME = 'civil-thesis-body-writing'
 SOURCE = Path(__file__).resolve().parents[1]
 ROOT_FILES = {'SKILL.md', 'README.md', 'README.en.md', 'LICENSE', 'LICENSE.txt', 'NOTICE', 'NOTICE.txt'}
 DIRECTORIES = {'references', 'assets'}
-TOOLS = {'scripts/audit_numeric_consistency.py', 'scripts/civil_visuals.py', 'scripts/figure_quality.py'}
+PCSP = {f'scripts/pcsp_research/{name}.py' for name in (
+    'capability', 'check', 'check_writing', 'claims', 'evidence', 'first_pair', 'handoff',
+    'inclined', 'ledger', 'opening', 'pcsp_paths', 'proof', 'protocol', 'reproduce',
+    'research', 'response', 'review', 'transfer',
+)}
+TOOLS = PCSP | {'scripts/pcsp.py', 'scripts/research_claims.py', 'scripts/audit_numeric_consistency.py', 'scripts/civil_visuals.py', 'scripts/figure_quality.py'}
 SUFFIXES = {'.md', '.yaml', '.yml', '.py', '.svg', '.png', '.jpg', '.jpeg', '.json', '.txt'}
 
 
@@ -42,7 +47,10 @@ def payload(source: Path, agent: str) -> dict[str, bytes]:
             continue
         if linked(path) or source.resolve() not in path.resolve().parents:
             raise ValueError(f'Linked resource is not exportable: {rel}')
-        if not path.is_file() or (str(rel) not in ROOT_FILES and path.suffix.lower() not in SUFFIXES):
+        if not path.is_file() or rel.as_posix() == 'references/mechanics/自测.py':
+            continue
+        table = rel.parts[:2] == ('references', 'mechanics') and path.suffix.lower() == '.tsv'
+        if str(rel) not in ROOT_FILES and path.suffix.lower() not in SUFFIXES and not table:
             continue
         result[rel.as_posix()] = path.read_bytes()
     for required in ('SKILL.md', 'references/index.md', 'references/workflows/agent-compatibility.md', *sorted(TOOLS)):
@@ -56,8 +64,8 @@ def payload(source: Path, agent: str) -> dict[str, bytes]:
         if 'display_name:' in metadata:
             raise ValueError('Unexpected existing platform metadata')
         metadata += ('display_name: 土木论文写作\ndisplay_name_en: Civil Engineering Thesis Writing\n'
-                     'description_zh: 土木工程研究写作、文献核查、科研绘图、模型展示与审稿修订。\n'
-                     'description_en: Civil-engineering research writing, sources, scientific figures, models and reviewer revision.\n'
+                     'description_zh: 土木工程研究写作、力学术语英汉对照、专业校对与论证审查、文献核查、科研绘图、模型展示与审稿修订。\n'
+                     'description_en: Civil-engineering research writing, mechanics terminology, technical reviews, sources, scientific figures, models and reviewer revision.\n'
                      'version: "0.1.0"\nauthor: "JackYStack repository maintainers"\n')
         result['SKILL.md'] = ('---' + metadata + '---' + body).encode('utf-8')
     return result

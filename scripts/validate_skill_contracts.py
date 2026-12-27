@@ -26,6 +26,9 @@ TASKS = {
 
 # Preserve reachable capabilities independently of editorial wording.
 REQUIRED_GUIDES = (
+    "architecture/research-decisions.md",
+    "workflows/pcsp-calculation.md",
+    "mechanics/language.md",
     "workflows/docx-creation-and-formatting.md",
     "workflows/docx-ooxml-editing.md",
     "workflows/thesis-format-audit.md",

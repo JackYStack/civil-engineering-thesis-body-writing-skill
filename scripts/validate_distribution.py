@@ -4,6 +4,7 @@
 from __future__ import annotations
 
 import re
+import subprocess
 import sys
 import xml.etree.ElementTree as ET
 from pathlib import Path
@@ -290,6 +291,7 @@ PLACEHOLDER_USERS = {
 }
 
 SCAN_SUFFIXES = {
+    ".tsv",
     ".md",
     ".yaml",
     ".yml",
@@ -325,6 +327,12 @@ def read(path: Path) -> str:
 def iter_scanned_files(root: Path):
     for path in sorted(root.rglob("*")):
         if not path.is_file():
+            continue
+        # Only an untracked, explicitly ignored local catalog may stay in the
+        # worktree. A tracked copy or a copy in a distribution is scanned.
+        if (path.relative_to(root).as_posix() == "references/mechanics/.local/来源.tsv"
+                and (root / ".git").exists() and not path.is_symlink()
+                and subprocess.run(["git", "check-ignore", "-q", "--", str(path)], cwd=root).returncode == 0):
             continue
         rel_parts = set(path.relative_to(root).parts)
         if rel_parts & SCAN_SKIP_DIRS:

@@ -36,7 +36,7 @@ Rewrite as direct content. For example, use `参数化计算以3.2节建立并�
 | 有限元/数值模拟 | 建模目的 -> 本构/单元/相互作用 -> 边界/加载 -> 验证 -> 参数分析 -> 建议/公式 -> 小结 | assumptions, parameters, validation evidence before expansion | parameter analysis before validation |
 | 机器学习/数据驱动 | 数据来源 -> 输入/输出 -> 预处理 -> 模型与调参 -> 评价指标 -> 对比 -> 解释 -> 应用边界 | sample size, feature meaning, metrics, train/test logic, SHAP or sensitivity boundary | treating the model as an unexplained black box |
 | 模型应用/设计方法 | 工具/流程先行 -> 输入参数 -> 模型输出 -> 工程后处理 -> 参数调整 -> 复核方式 -> 适用范围 | GUI/function inputs, predicted indices, deflection/capacity checks, FE/code review boundary | claiming replacement of design codes |
-| 本章小结 | task recap -> 3-5 numbered evidence-based findings | each finding tied to earlier figures/tables/data | new results not discussed in body text |
+| 本章小结 | 逐项回答本章提出的问题 | tie each finding to earlier evidence | introducing results or mechanisms absent from the chapter |
 
 ## Paragraph Patterns
 
@@ -68,9 +68,7 @@ Rules:
 
 ### Result
 
-Pattern:
-
-`图/表X给出了...。由图/表可知，随着...变化，...呈现...趋势。其中，...由...变化至...，表明...。其原因在于...，从而导致...。`
+Describe the difference under comparable conditions. If the section asks why it occurs, connect it to the observed intermediate response and the applicable mechanical relation. A comparison may end with the observed difference.
 
 Rules:
 
@@ -92,9 +90,7 @@ Rules:
 
 ### Design Implication
 
-Pattern:
-
-`在...参数范围内，...可用于...的初步评估/参数筛选/复核前判断；工程应用时仍需结合...进行校核。`
+When a result changes a design choice, identify the criterion, the alternatives and the decision it supports. Report checks actually made. Put uncompleted work in the author notes if it affects the task.
 
 Rules:
 
@@ -111,19 +107,11 @@ Rules:
 - For SHAP, write it as explanation and parameter-guidance evidence. It can support why a parameter matters and how to adjust it; it is not by itself proof of causality.
 - For GUI or assisted-design workflows, write the route as `输入设计参数 -> 预测DCA或响应指标 -> 工程后处理 -> 参数调整 -> FE/规范复核 -> 输出建议`.
 
-## Reusable Sentence Frames
+## Connecting the paragraph
 
-Use these as adaptable frames, not fixed boilerplate:
+当前一段建立比较基准时，后一段可直接用这个基准解释偏差。方法段定义加载阶段和提取位置，结果段沿用这些定义。若比较中途从使用荷载转到峰值，说明后一指标回答了哪一个新问题。
 
-- `针对上述问题，本文主要开展以下几个方面的研究。`
-- `本章以...为研究对象，围绕...开展试验/模拟/预测分析。`
-- `在验证模型可靠性的基础上，进一步开展...参数分析。`
-- `由图X可以看出，...随...的增加呈现...变化趋势。`
-- `表X列出了...结果，其中...误差为...，说明...。`
-- `上述变化主要与...有关，即...改变了...，进而影响...。`
-- `需要指出的是，上述结论是在...参数范围和...假定条件下得到的。`
-- `工程应用时，该方法可用于...阶段的...判断，后续仍需结合...进行复核。`
-- `本章围绕...开展研究，主要得到以下结论：`
+段首不必重复章节安排。段末以本段新得到的判断收束。解释缺依据时，先区分是没有材料还是现有材料无法区分解释，采用[正文取舍和稿外定位](academic-prose-cleanup.md)。
 
 ## Downgrade or Rewrite These Expressions
 
@@ -139,11 +127,7 @@ Do not leave these expressions unsupported:
 | `可为工程应用提供参考` | in what parameter range, for preliminary design, screening, checking, or experiment planning |
 | `优化效果明显` | target function, baseline scheme, changed parameter, and improvement indicator |
 
-If the evidence is missing, use restrained wording:
-
-- `在本文数据范围内，模型预测结果表现出较好的稳定性。`
-- `该结果表明...可能是影响...的重要因素，仍需结合更多样本或试验进一步验证。`
-- `该方法可作为初步筛选工具，不能替代后续有限元分析或规范校核。`
+When evidence is missing, omit the unsupported assertion. If the question turns on the gap, give the supported part and explain precisely which inference remains unresolved. The supplied excerpt establishes only what the excerpt contains.
 
 ## Quick QC Checklist
 
@@ -155,7 +139,7 @@ Before returning thesis body text, check:
 - Are DCA, stiffness, capacity, deflection, slip, and failure mode clearly distinguished?
 - Are ML/SHAP/GUI claims written as assisted prediction or preliminary design support rather than final code design?
 - Are literature citations used for background/method/prior work rather than to replace the user's own evidence?
-- Are chapter summaries numbered, evidence-based, and free of new unintroduced results?
+- Do chapter summaries preserve the conditions and disconfirming results that change the answer?
 - Does the body avoid chapter-role comparison and reviewer-facing explanations while retaining necessary technical cross-references?
 - Are vague expressions either quantified, bounded, or moved to `需补充或确认`?
 

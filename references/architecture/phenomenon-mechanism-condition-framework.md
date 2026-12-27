@@ -27,7 +27,7 @@ Rules:
 5. **Discussion closes on the supported contribution.** State the result's object, indicator and tested conditions, retaining adverse findings and assumptions needed for interpretation. Keep unrelated self-critique in working notes; do not append a stock defensive paragraph or hide material evidence.
 6. **Transitions should carry curiosity.** Section endings should make the next section necessary: after the introduction, the reader should ask "how will this be solved?"; after methods, "what did the route reveal?"; after results, "why does this happen and where does it hold?"; after discussion, "what needs refinement next?"
 
-Do not overuse dramatic connectors. Words such as "however", "in contrast", "unexpectedly", "nevertheless", and "this indicates" are useful only when supported by evidence. In Chinese thesis prose, prefer measured transitions such as "然而", "需要指出的是", "与上述趋势不同", "进一步分析可知", and "这说明".
+Choose the transition from the evidence. Establish which object or condition changed and what the comparison reveals before deciding whether a contrast or causal connector is warranted.
 
 ## 1. Three-Layer Logic
 

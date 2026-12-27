@@ -9,17 +9,17 @@ Check the output in this order:
 1. The selected task mode is still correct.
 2. The output follows the required contract for that mode.
 3. Technical terms, symbols, abbreviations, figure/table captions, and GUI/code labels are consistent.
-4. Key claims have evidence, mechanism, and boundary.
+4. Key claims follow from the evidence. A causal claim identifies the supported mechanism.
 5. Vague judgement words have been replaced, quantified, or downgraded.
-6. Missing evidence is reported under `需补充或确认`, not hidden.
+6. Follow the [clean copy and author notes](../academic-prose-cleanup.md) guidance. Locate material counterexamples and unresolved judgements in the final wording, even when written correctly. Keep tasks for the author separate.
 7. The final answer does not overstate preliminary design, auxiliary tools, prediction models, or parameter screening as normative design.
 
 ## Thesis Body Checklist
 
 - Body paragraphs state engineering content directly; chapter-role comparison, anti-duplication defense, and reviewer-facing structural explanation remain outside the body.
 - Each section has a clear task: background, method, validation, result, mechanism, application, or summary.
-- Each result paragraph identifies object, condition, indicator, trend, evidence, and boundary where available.
-- Chapter summaries only summarize what the chapter proved; they do not introduce new data or unsupported future claims.
+- Read from the comparison to the conclusion. Recover unchanged conditions from context and check that a change in baseline is explained.
+- Check the summary and downstream use of a corrected finding. Preserve any exception that changes the answer.
 - The tone remains objective and thesis-appropriate, with enough explanation for advisor review.
 - Local style is used as a structure guide, not as copied sample wording or copied conclusions.
 
@@ -28,7 +28,7 @@ Check the output in this order:
 - The manuscript has one central problem or contribution rather than several thesis-like tasks.
 - Title and abstract name the object, method, key output, and boundary.
 - Introduction narrows from engineering demand to a specific unresolved problem.
-- Results and Discussion translate data into mechanism and boundary; they do not only report tables.
+- Results and Discussion explain which comparison changes the conclusion. Develop a mechanism only to the extent supported by evidence.
 - Conclusions are short, evidenced, and restricted to proved claims.
 - Target-journal polishing does not begin until journal, article type, and exemplar evidence are clear.
 

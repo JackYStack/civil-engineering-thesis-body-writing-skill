@@ -38,27 +38,17 @@ Safer replacements include:
 - "provided a rapid estimate before detailed FE verification";
 - "identified the dominant feature under the trained model".
 
-## Evidence-Linked Sentence Test
+## Test the inference
 
-Before final output, each key sentence should answer at least four of the following:
-
-- object: which member, material, connector, model, dataset, or loading condition?
-- condition: under which parameter range, model assumption, or load state?
-- indicator: which response or metric?
-- evidence: which test, FE result, figure, table, equation, dataset, or citation?
-- comparison: relative to which baseline?
-- mechanism: why does the trend occur?
-- boundary: where does the conclusion stop?
-
-If a sentence answers fewer than four and makes a strong judgment, it is probably too vague for paper style.
+Read the claim with its evidence and neighboring sentences. Check whether the comparison uses the same specimen, baseline and loading stage, or explains any change. Restore the physical relation, criterion or observation that lets the reader draw the stated conclusion. Report a trend without assigning a cause when the cause has not been tested. If an exception changes the conclusion, follow the [delivery guidance](../academic-prose-cleanup.md).
 
 ## Local Paper Style Quality Check
 
 Check the manuscript at three levels:
 
 - Section level: each section answers a different reader question and does not repeat the same background or method justification.
-- Paragraph level: each paragraph has one claim, one evidence anchor, and one engineering interpretation.
-- Sentence level: terms, symbols, units, and indicators are stable; no vague praise substitutes for data.
+- Paragraph level: the evidence answers the question the paragraph raises. An engineering interpretation needs a defensible link to the measured or computed response.
+- Sentence level: terms, symbols, units and indicators remain stable. Replace vague praise with relevant evidence.
 
 For bilingual or translated manuscripts, check that English wording does not strengthen the original Chinese claim. "Potentially useful for preliminary design" should not become "provides a reliable design method" unless the paper validates that stronger claim.
 

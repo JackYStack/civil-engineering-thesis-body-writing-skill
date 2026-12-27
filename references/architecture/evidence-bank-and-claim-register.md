@@ -58,21 +58,14 @@ Claim strength levels:
 
 - Do not write a result sentence unless it has an evidence anchor.
 - Do not use external literature to replace missing user results.
-- If a claim has evidence but lacks parameter range, add the boundary before returning the text.
-- If the evidence is a figure without numerical extraction, write a trend sentence and mark missing values under `需补充或确认`.
+- Add a parameter range only when the source establishes it and the reader needs it. Check the source first when a range would change the answer.
+- Report a visual trend when that is what the figure supports. Separately request a missing value only when it is necessary to answer the question and cannot be recovered.
 - If the evidence comes from GUI or code, distinguish implemented function from validated engineering conclusion.
 - If a claim is only an intended contribution, label it as a planned objective rather than a proven conclusion.
 
 ## Minimal Workflow
 
-For short section writing, the evidence bank can be internal and summarized under `写作依据`.
+For a short passage, keep this mapping internal. For a longer manuscript, reuse existing source, figure, revision and claim records. Keep a source location, the decision it supports and the affected passages together under the existing ID. If a retained counterexample or unresolved test changes the claim, link its [author note](../style/academic-prose-cleanup.md) to the final wording.
 
-For formal manuscript work, produce or update these artifacts:
-
-- `source_inventory.md`
-- `evidence_bank.md`
-- `claim_register.md`
-- `writing_rationale_matrix.md`
-- `rewrite_matrix.md` when revising an existing draft
-- `logic_transfer_audit.md` when preserving original logic matters
+Create a separate source inventory, evidence bank, claim register, [writing plan](writing-rationale-matrix.md) or revision history only when the project needs that specific record. Recheck affected uses after an upstream change.
 

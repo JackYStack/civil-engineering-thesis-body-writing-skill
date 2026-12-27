@@ -43,6 +43,7 @@ class DistributionMutationTests(unittest.TestCase):
                 ".git",
                 ".superpowers",
                 ".venv-validation",
+                ".local",
                 "__pycache__",
                 ".pytest_cache",
                 "*.pyc",
@@ -88,6 +89,14 @@ class DistributionMutationTests(unittest.TestCase):
         if ".venv-validation/" not in text.splitlines():
             text += ".venv-validation/\n"
         gitignore.write_text(text, encoding="utf-8")
+
+    def test_reference_list_in_a_package_is_rejected(self) -> None:
+        def add_catalog(root):
+            catalog = root / "references/mechanics/.local/来源.tsv"
+            catalog.parent.mkdir(parents=True, exist_ok=True)
+            catalog.write_text("10." + "1234/example", encoding="utf-8")
+
+        self.assert_mutation_rejected(add_catalog, "private/disallowed token")
 
     def test_unmodified_distribution_passes(self) -> None:
         temporary, root = self.fixture()

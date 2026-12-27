@@ -34,6 +34,8 @@ From the skill root run `python -B -X utf8 scripts/civil_visuals.py spec.json ou
 
 ## Quick Start
 
+The bundled [mechanics reference](references/mechanics/language.md) works offline. Use it to check Chinese and English terminology, proofread test reports, or review the evidence for a mechanics claim.
+
 1. Run `git clone https://github.com/JackYStack/civil-engineering-thesis-body-writing-skill.git`, or select `Code -> Download ZIP` on the GitHub repository page and fully extract it.
 2. For Codex, run `.\scripts\install.ps1` in Windows PowerShell or `bash scripts/install.sh` in Linux/macOS Bash. Other clients: see [Claude Code and WorkBuddy](#claude-code-and-workbuddy).
 3. Load the skill in the intended client and send: `Use civil-thesis-body-writing to revise this civil-engineering manuscript section. Preserve data, terminology, equations, and citations, and do not add conclusions unsupported by the supplied evidence.` Restart Codex after installation; enable other clients using the adapter steps below.

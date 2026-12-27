@@ -8,6 +8,8 @@ import sys
 TESTS = (
     "test_civil_visuals.py",
     "test_numeric_consistency.py",
+    "test_research_claims.py",
+    "test_pcsp.py",
     "test_agent_install.py",
     "test_validate_distribution.py",
 )
@@ -18,6 +20,7 @@ def main(root: Path) -> int:
     scripts = root / "scripts"
     jobs = [(scripts / name, [root]) for name in CHECKS]
     jobs.extend((scripts / name, []) for name in TESTS)
+    jobs.append((root / "references" / "mechanics" / "自测.py", []))
     official = root.parent / ".system/skill-creator/scripts/quick_validate.py"
     if official.is_file():
         jobs.append((official, [root]))

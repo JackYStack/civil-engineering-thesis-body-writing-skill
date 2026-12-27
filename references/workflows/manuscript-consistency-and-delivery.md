@@ -17,6 +17,8 @@ For major work scan relevant lifecycle areas: research question/outline; source 
 - Conclusions introduce no new measured result. Keep material qualifications established by the evidence; do not delete failure cases or assume a separate limitations section is required to state necessary conditions.
 - Preserve technical terms, symbols, translations and comparison baselines using the existing terminology ledger. A style sample supplies writing patterns, not its research facts.
 
+After revising a claim, check where the original judgement is still used, including translated text, independent captions and the abstract. Read the delivered wording again for material counterexamples or limits on what the evidence can distinguish. Locate these for the author following [the clean-copy guidance](../style/academic-prose-cleanup.md). Recheck quotations after a move or edit and remove stale pointers.
+
 ## Change propagation
 
 For a changed source/result/definition, identify affected data transformations, equations, plots, tables, captions, body statements, abstract, conclusions, references, appendices and any reply quotes. Use stable IDs/anchors until numbering is final. Revalidate only affected dependencies unless a global change requires wider checks.
