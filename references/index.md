@@ -24,6 +24,8 @@
 
 ## 绘图与交付
 
+- [图元定义、辨认与迁移检查](figures/README.md)按中英文名称、实际图类和作用查部件，追溯专业资料，区分图例、量值、标尺及工程语义。
+
 - [科研配色](style/scientific-figure-color.md) · [工具与文献依据](workflows/visual-sources.md) · [选用 nature-figure 时的协作](workflows/nature-figure-cooperation.md)。
 - [绘图脚本](../scripts/civil_visuals.py)处理曲线、导图、流程和表面网格。[数值核对脚本](../scripts/audit_numeric_consistency.py)复核已指定对应关系的数据。输入要求分别见[制图示例](workflows/civil-visuals.md)和[数值核对说明](workflows/equation-figure-table-integrity.md)。
 - [合工大当届制度来源](style/hfut-thesis-word-objects.md)仅在院校匹配时使用。[外部论文审查工具](workflows/thesis-skills-audit-workflow.md)按需调用。

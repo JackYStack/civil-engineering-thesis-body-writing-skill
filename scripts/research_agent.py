@@ -13,6 +13,7 @@ import research_claims as claims
 import research_methods as methods
 import research_design as actions
 import research_inquiry as inquiry
+import research_outputs as outputs
 from contextlib import contextmanager
 from research_io import SUMMARY, apart, digest, interval, local, text, valid_id
 
@@ -73,7 +74,7 @@ def discriminate(root, plan, suspended, *, interpret=True):
         if digest(path) != signature:
             raise ValueError("取证期间原件发生变化")
         expected = {**meta, **{k: rule[k] for k in ("指标", "单位", "等级", "窗口")}}
-        for name in ("参考系", "方向", "零点", "批次", "位置", "尺度"):
+        for name in ("参考系", "方向", "零点", "批次", "位置", "尺度", "试件编号", "加载事件"):
             if name in rule:
                 expected[name] = rule[name]
         bad = [k for k, v in expected.items() if not claims.same(v, item.get(k))]
@@ -83,9 +84,12 @@ def discriminate(root, plan, suspended, *, interpret=True):
             continue
         bounds = interval(item["区间"])
         basis = {**expected, "来源": text(item["来源"]), "原件": rule["资料"], "摘要": signature}
-        if "原始记录" in item or "列" in rule or "筛选" in rule:
+        for tag in ("批次", "加载事件", "试件编号"):
+            if tag in item:
+                basis[tag] = text(item[tag])
+        if "原始记录" in item or {"列","筛选","取数"}.intersection(rule):
             ref = inquiry.original(root, item["原始记录"], bounds) if "原始记录" in item else None
-            if not ref or any(k in rule and not claims.same(rule[k], ref.get(k)) for k in ("列", "筛选")):
+            if not ref or any(k in rule and not claims.same(rule[k], ref.get(k)) for k in ("列", "筛选", "取数")):
                 pending.append(key + " 复核原始记录与摘录")
                 action["结果"] = "原始位置或数值不符"
                 continue
@@ -99,7 +103,10 @@ def discriminate(root, plan, suspended, *, interpret=True):
         action.update(区间=bounds, 核后=remaining[:],
                       结果="两种或更多解释仍相容" if len(remaining)>1 else
                       "复核其余证据是否矛盾" if remaining else "原有解释均与记录冲突")
-    if not interpret:
+    conflict = inquiry.sync_conflict(readings, readings, plan)
+    if conflict:
+        pending.append(conflict)
+    if not interpret or conflict:
         return dict(主张=readings, 依赖={}, 取证经过=trace, 待补证=pending, 判断="暂缓解释", 交付达到=False)
     if not remaining:
         pending.append("回查共同前提、对象和观测误差，修订假设后另作预测")
@@ -226,7 +233,9 @@ def check_outputs(root, plan, report, previous, change, suspended, restored):
         draft = claims.compare(report, draft, change.get("撤回", []), restored=restored)
     stamps = dict(previous.get("文件版本", {}))
     issues = {}
+    checks = report["成果核对"] = {}
     for name, use in uses.items():
+        checks[name] = {k: "待核" for k in use["引用"]}
         if name in draft["待更正"]:
             issues[name] = "引用待更正"
         absent = set(use["引用"]) - set(draft["引用"].get(name, {}))
@@ -240,11 +249,23 @@ def check_outputs(root, plan, report, previous, change, suspended, restored):
             issues[name] = "成果文件缺失"
             continue
         mark = digest(path)
-        if "短引" in use:
-            quotes = use["短引"]
-            if not isinstance(quotes, list) or claims.locate(path.read_text(encoding="utf-8-sig"), quotes)["待更正"]:
-                issues[name] = "短引缺失或不唯一，需重读修订稿"
+        if "短引" in use or "核对" in use:
+            try:
+                checks[name], location = outputs.review(path, use, report)
+                report.setdefault("文内定位", {})[name] = location
+            except (OSError, ValueError, KeyError) as exc:
+                issues[name] = str(exc)
                 continue
+            for key, status in checks[name].items():
+                if status not in ("已核", "待核") or status == "待核" and key in use.get("核对", {}):
+                    issues.setdefault(name, "实际内容需复核")
+                    draft["待更正"].setdefault(name, {}).setdefault(key, []).append(status)
+                    if key in draft["可沿用"].get(name, []):
+                        draft["可沿用"][name].remove(key)
+                        if not draft["可沿用"][name]:
+                            del draft["可沿用"][name]
+            if digest(path) != mark:
+                raise ValueError("读取成果期间版本改变，请重新核对")
         if name in issues:
             continue
         if (name in updates and stamps.get(name) == mark
@@ -287,15 +308,70 @@ def origin(plan, key):
     return dict(info, 文件=plan["资料"], 编号=plan["编号"])
 
 
+def frozen_origin(previous, key, copy_only):
+    saved = previous.get("撤回来源", {}).get(key)
+    if saved:
+        return deepcopy(saved)
+    source = origin(previous["任务书"], key)
+    if not source:
+        return None
+    record = previous["核读"]["主张"].get(key, {}).get("依据", {})
+    if not copy_only and "原始记录" in record:
+        source["原始记录"] = record["原始记录"]
+    elif not copy_only and record.get("原件") and source.get("文件"):
+        source["原件摘要"] = record["摘要"]
+    return source
+
+
+def same_observation(root, old, new):
+    """同一单元格可有多份摘录。另一列、另一行或仅撤回抄件时不牵连。"""
+    if not old or not new or old.get("列") != new.get("列"):
+        return False
+    if old.get("列"):
+        if old.get("取数") != new.get("取数"):
+            return False
+        if old.get("筛选") != new.get("筛选") and not (
+                old.get("末行") and old.get("摘要") == new.get("摘要") and old["末行"] == new.get("末行")):
+            return False
+    elif old.get("位置") != new.get("位置"):
+        return False
+    return (old.get("摘要") == new.get("摘要")
+            or local(root, old["原件"]) == local(root, new["原件"]))
+
+
 def shared_holds(root, plan):
     def signature(item):
         if item:
             item = dict(item)
+            item.pop("原始记录", None)
+            item.pop("原件摘要", None)
             for field in ("关系", "文件"):
                 if field in item:
                     item[field] = local(root, item[field])
         return item
     current = origins(plan)
+    cache, copies = {}, {}
+
+    def duplicate(prior, item):
+        if not prior.get("原件摘要") or not item.get("文件") or item.get("对象") != prior.get("对象") or item.get("工况") != prior.get("工况"):
+            return False
+        path = local(root,item["文件"])
+        if path not in copies:
+            copies[path] = digest(path) if path.is_file() else None
+        return copies[path] == prior["原件摘要"]
+
+    def original_record(name, item):
+        if not item or not item.get("文件") or name not in current:
+            return None
+        if name not in cache:
+            try:
+                data, _ = inquiry.load(root, item["文件"])
+                link = data.get("原始记录")
+                cache[name] = inquiry.original(root, link, interval(data["区间"])) if link else None
+            except (OSError, ValueError, TypeError, KeyError):
+                # 常规取证会把损坏或缺失的原件列为待查。
+                cache[name] = None
+        return cache[name]
     blocked = {}
     for row in tasks(root):
         if row["编号"] == plan["任务"]:
@@ -306,8 +382,11 @@ def shared_holds(root, plan):
                 continue
             candidates = current or {key: origin(plan, key)}
             for name, item in candidates.items():
-                if signature(prior) == signature(item):
-                    blocked.setdefault(name, []).append(row["编号"])
+                if (signature(prior) == signature(item) or duplicate(prior, item) or
+                        ("原始记录" in prior and same_observation(root, prior["原始记录"], original_record(name, item)))):
+                    ids = blocked.setdefault(name, [])
+                    if row["编号"] not in ids:
+                        ids.append(row["编号"])
     return blocked
 
 
@@ -329,7 +408,7 @@ def advance(root, previous, initial, change):
     valid_id(plan["任务"])
     text(plan["原问"])
     allowed = {"撤回","恢复","更新","补证","补查","界定","成果","决定","说明","修订","反馈","委托变更",
-               "交接","预约","取消","实况","履行","补救完成","依据轮次","成果处置","已使用","成果补救"}
+               "交接","预约","取消","实况","履行","补救完成","依据轮次","成果处置","已使用","成果补救","仅撤转录"}
     if not isinstance(change, dict) or set(change) - allowed:
         raise ValueError("接续仅支持" + "、".join(sorted(allowed)) + "。更改原问应另立任务")
     if "依据轮次" in change and change["依据轮次"] != previous.get("轮次"):
@@ -362,15 +441,18 @@ def advance(root, previous, initial, change):
         mark = digest(local(root, proof["原件"]))
         restored[key] = text(proof["依据"]) + " / " + proof["原件"] + " / " + mark
     suspended = (known | set(withdrawn)) - set(restored)
-    frozen = {key: previous.get("撤回来源", {}).get(key) or origin(previous["任务书"], key)
-              for key in suspended}
+    copy_only = change.get("仅撤转录", [])
+    if not isinstance(copy_only, list) or set(copy_only) - set(withdrawn):
+        raise ValueError("仅撤转录须指明本轮确有抄录错误的撤回项")
+    frozen = {k: frozen_origin(previous, k, k in copy_only) for k in suspended}
     external = shared_holds(root,plan)
     if set(restored).intersection(external):
         raise ValueError("同源证据仍有撤回，请先由原任务核实")
     blocked = suspended | set(external)
     goal = plan["目标"]
     if goal in ("区分解释", "研究"):
-        kind = methods.LINEAR if plan.get("模型") else methods.INTERVAL
+        kind = (methods.HISTORY if "历程" in plan.get("模型", {}) else
+                methods.LINEAR if plan.get("模型") else methods.INTERVAL)
         method = methods.status(store, kind, plan.get("对象"), plan=plan)
         if plan.get("模型") or not plan.get("判据"):
             report = inquiry.study(root, plan, blocked, previous, change, method)
@@ -384,13 +466,15 @@ def advance(root, previous, initial, change):
             report = discriminate(root, plan, blocked)
         report["方法"] = method
         if plan.get("判据") and not plan.get("模型"):
+            inquiry.contribution(plan, report)
             inquiry.extend(root, plan, blocked, report)
             if (plan.get("知识库") and report.get("依赖") and report["判断"] == []
                     and "修订" not in change):
                 interim = dict(核读=deepcopy(report), 轮次=previous.get("轮次", 0)+1)
                 notes.extend(inquiry.prepare(root, plan, interim, {}, after_test=True))
                 if plan.get("模型"):
-                    method = methods.status(store, methods.LINEAR, plan.get("对象"), plan=plan)
+                    kind = methods.HISTORY if "历程" in plan["模型"] else methods.LINEAR
+                    method = methods.status(store, kind, plan.get("对象"), plan=plan)
                     notes += report["取证经过"]
                     external = shared_holds(root, plan)
                     blocked = suspended | set(external)
@@ -410,6 +494,9 @@ def advance(root, previous, initial, change):
         basis = facts[key]["依据"]
         source = basis.get("原件") or plan.get("资料") or basis.get("来源")
         proof_file = change["恢复"][key]["原件"]
+        original_ref = (previous.get("撤回来源", {}).get(key) or {}).get("原始记录")
+        if original_ref and not same_observation(root, original_ref, basis.get("原始记录")):
+            raise ValueError("恢复必须回到原始观测位置，不能换一行或换一列")
         if key == SUMMARY or local(root, proof_file) != local(root, source):
             raise ValueError("须以本次核读的同一份原件恢复。相容解释应从原始观测重新判断")
         file = local(root, source)
@@ -443,6 +530,14 @@ def advance(root, previous, initial, change):
     if any(inactive.intersection(plan["成果"][p]["引用"]) for p in change.get("更新",[]) if p in plan.get("成果",{})):
         raise ValueError("所选位置尚有撤回的上游依据")
     review, stamps, issues = check_outputs(root, plan, report, previous, change, suspended, restored)
+    if plan.get("查找遗漏"):
+        missing = report["漏登候选"] = outputs.omissions(root, plan, report)
+        for item in missing:
+            tag = item["文件"] + " " + item["主张"] + " " + str(item.get("行", ""))
+            issues[tag] = item.get("待核", "回读同义表述")
+            for p, ref in plan.get("成果", {}).items():
+                if item["文件"] == ref.get("文件") and item["主张"] in ref["引用"]:
+                    issues[p] = "该成果仍含待查引用"
     if review and external:
         for place, keys in list(review["可沿用"].items()):
             for key in inactive.intersection(keys):
@@ -471,11 +566,31 @@ def advance(root, previous, initial, change):
         report["待补证"].append("核对撤回项及恢复依据 " + "、".join(sorted(suspended)))
     if not previous:
         changed = []
-    calendar = [entry for other in tasks(root) if other["编号"] != plan["任务"]
-                for entry in (other.get("履约") or {}).get("预约", {}).values()]
+    report["判别达到"] = report["交付达到"]
+    outputs.require(plan, report)
+    if report["交付达到"] and plan.get("只求读数"):
+        report.pop("待设计", None)
+    calendar = []
+    for other in tasks(root):
+        if other["编号"] == plan["任务"]:
+            continue
+        for entry in (other.get("履约") or {}).get("预约", {}).values():
+            other_plan = other["任务书"]
+            name = entry.get("方法") or other["核读"].get("方法", {}).get("方法")
+            if name:
+                status = methods.status(store, name, other_plan.get("对象"), plan=other_plan)
+                if any(not status[part]["可用"] for part in methods.PARTS):
+                    continue
+            calendar.append(entry)
     actions.schedule(plan, book, calendar, change, report, set(changed) | inactive | held)
-    publication = actions.publication(plan, previous, change, approved, stamps, issues, set(changed) | inactive | held)
+    pending = {p: "实际内容尚待核实" for p, entries in report.get("成果核对", {}).items()
+               if any(s != "已核" for s in entries.values())}
+    publication = actions.publication(plan, previous, change, approved, stamps, pending | issues, set(changed) | inactive | held)
     inquiry.reflect(plan, report, previous, notes)
+    if plan.get("成果") or plan.get("应查成果") or plan.get("查找遗漏"):
+        report["成果复核完成"] = not (pending or issues)
+        for place in sorted(pending.keys() | issues.keys()):
+            report["后续任务"].append(dict(任务="核对实际成果", 位置=place, 原因=issues.get(place, pending.get(place))))
     return dict(任务书=plan, 履约=book, 成果处置=publication, 核读=report, 编号=plan["任务"], 有效撤回=sorted(suspended), 撤回来源=frozen, 撤回链=hold_links,
                 已知编号=sorted(set(previous.get("已知编号",[])) | set(facts)),
                 同源撤回=external, 恢复依据=restored, 决定=approved, 变更主张=changed, 失效主张=sorted(inactive),
@@ -518,7 +633,7 @@ def summary(row):
                 登记值可沿用=review.get("可沿用",{}), 成果待复核=row["成果待复核"],
                 可核读数={k:v for k,v in receipt["主张"].items() if k not in row["失效主张"]},
                 履约=row.get("履约"), 成果处置=row.get("成果处置", {}),
-                **{k:receipt[k] for k in ("方法","原预测","记录预测复核","反思","后续任务","保留条件","前提来源","初判","预测",
+                **{k:receipt[k] for k in ("回程推导","证据作用","判别达到","交付核对","成果核对","成果复核完成","漏登候选","文内定位","方法","原预测","记录预测复核","反思","后续任务","保留条件","前提来源","初判","预测",
                    "模型条件","模型版本","测法","预测检验","补问","检验性质","干预设计","预登记轮次","未归类","原工况判断","干预核查","相容状态示例","改判")
                    if k in receipt})
 

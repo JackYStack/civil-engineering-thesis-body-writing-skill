@@ -45,6 +45,18 @@
 | 有限元原始数值与场量图 | 求解器原生后处理。参照 [Abaqus 结果平均](https://docs.software.vt.edu/abaqusv2026/English/SIMACAECAERefMap/simacae-c-resconceptaverage.htm)、[变形显示](https://docs.software.vt.edu/abaqusv2025/English/SIMACAEGSARefMap/simagsa-t-vismoddefdisplay.htm)和 [OpenSees 的 opsvis](https://opsvis.readthedocs.io/en/latest/) | 批处理可用 [PyVista Plotter](https://docs.pyvista.org/api/plotting/_autosummary/pyvista.plotter) 或 [ParaView 状态与导出](https://docs.paraview.org/en/latest/UsersGuide/savingResults.html)。检查[传递函数与色域](https://docs.paraview.org/en/v5.13.1/ReferenceManual/colorMapping.html)。状态文件另配数据及相对路径 |
 | 场地、走廊与时空监测 | [QGIS 打印布局](https://docs.qgis.org/3.44/en/docs/user_manual/print_layout/overview_layout.html)，原始点层、底图、标注与图框分开 | 地理坐标转工程坐标时保留转换参数及控制点残差。里程剖面、时间及断面数据可回到曲线图。发布图按范围处理场址与敏感属性 |
 
+## 社区绘图技能的可用做法
+
+- [nature-figure](https://github.com/Yuan1z0825/nature-skills/blob/main/skills/nature-figure/static/core/contract.md#L39-L55) 与 [scientific-visualization](https://github.com/K-Dense-AI/scientific-agent-skills/blob/main/skills/scientific-visualization/SKILL.md) 给出按论证选择面板、区分数据状态和终尺寸检查的做法。工程对照先保留共同尺度和原始几何。
+- [3coding-visual](https://github.com/jihe520/MathModelAgent/blob/main/skills/3coding-visual/SKILL.md#L65-L83)、[drawio-academic-skills](https://github.com/bahayonghang/drawio-skills/blob/main/skills/drawio-academic-skills/SKILL.md#L111-L121) 与 [Figures4Papers](https://github.com/ChenLiu-1996/figures4papers/blob/main/scientific-figure-making/references/common-patterns.md#L17-L26) 可借鉴题注分工、先精简文字、预留图例位置。字号、图宽与颜色跟随实际稿件。
+- [paper-figure](https://github.com/wanshuiyin/Auto-claude-code-research-in-sleep/blob/main/skills/paper-figure/SKILL.md#L237-L264) 与 [SciPilot](https://github.com/haojae/scipilot-figure-skill/blob/main/SKILL.md#L115-L126) 可借鉴数据核实、导出检查和实际试读的分工。安装热度用于发现案例，不作制图依据。
+- [diagram-design](https://github.com/cathrynlavery/diagram-design/blob/main/skills/diagram-design/SKILL.md#L144-L156) 适合处理框图连线。[Anthropic 数据可视化](https://github.com/anthropics/knowledge-work-plugins/blob/main/data/skills/data-visualization/SKILL.md#L245-L280) 与[分图分类](https://github.com/TingxiYu/academic-figure-skill/blob/main/SKILL.md#L89-L98) 有助于决定同尺度对照、重点标注和局部放大的位置。汇报页的解释性标题留在图外。
+- [AntV](https://github.com/antvis/chart-visualization-skills/blob/master/skills/chart-visualization/SKILL.md#L16-L26) 和 [spirit-sh](https://github.com/spirit-sh/superpowers/blob/main/guides/design/data-visualization/SKILL.md#L19-L28) 对双轴有不同建议。量纲不同时先试对齐分图，保留具有明确物理意义的荷载–挠度坐标。选用 [SciencePlots](https://github.com/garrettj403/SciencePlots/blob/master/src/scienceplots/styles/science.mplstyle) 等样式后，按[导出说明](https://github.com/K-Dense-AI/scientific-agent-skills/blob/main/skills/matplotlib/SKILL.md#L250-L264)复测裁切后的幅面和字号。
+
+- [Figures4Papers 总说明](https://github.com/ChenLiu-1996/figures4papers/blob/main/scientific-figure-making/SKILL.md)和上面的分图示例合读。按最终刊印尺寸分配每个独立分图的图例、绘图区与刻度空间。[seaborn](https://github.com/K-Dense-AI/scientific-agent-skills/blob/main/skills/seaborn/SKILL.md)用于检查统计汇总是否改变了观测单位，保留同一试件的配对，交代区间定义。
+- [drawio](https://github.com/bahayonghang/drawio-skills/blob/main/skills/drawio/SKILL.md)与[成图复查](https://github.com/bahayonghang/drawio-skills/blob/main/skills/drawio/references/workflows/visual-review.md)用于检查箭头指向、分支归属和文字遮挡。回到源文件调整再导出，复看缩至版心的图。
+- [scientific-schematics](https://github.com/K-Dense-AI/scientific-agent-skills/blob/main/skills/scientific-schematics/SKILL.md)与[baoyu-infographic](https://github.com/JimLiu/baoyu-skills/blob/main/skills/baoyu-infographic/SKILL.md)可用于组织示意和研读说明。按原始坐标画实际布置，分栏释义放到独立的[元素名称图](figure-panels.md)。
+
 ## Skill、MCP 和本地调用
 
 优先使用提供的原生工程或可复现的本地脚本。需要交互编辑或持续接入宿主时再选 MCP。先核实宿主实际提供的能力和数据去向。不要因工具出现在目录就声称调用过。

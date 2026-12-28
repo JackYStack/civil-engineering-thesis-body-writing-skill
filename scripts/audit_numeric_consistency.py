@@ -110,9 +110,54 @@ def compare(computed: Decimal, reported: object, check: dict) -> dict:
             'absolute_difference': str(difference), 'tolerance': str(tolerance)}
 
 
+def event_reading(ids, abscissa, response, spec):
+    """Use the recorded order. Row IDs are labels, never sort keys."""
+    if not ids or len(ids) != len(abscissa) or len(ids) != len(response) or len(set(ids)) != len(ids):
+        raise AuditError("One series with unique row IDs is required")
+    if not all(name(k, 'row ID') for k in ids):
+        raise AuditError("Blank row ID")
+    x, y = [number(v) for v in abscissa], [number(v) for v in response]
+    kind = spec['operation']
+    base = {'records': len(ids)}
+    if kind == 'peak':
+        fields(spec, {'operation','range'}, {'operation'}, 'peak')
+        window = spec.get('range', [ids[0], ids[-1]])
+        if not isinstance(window, list) or len(window)!=2 or any(k not in ids for k in window):
+            raise AuditError("Peak range must name its two included rows")
+        i, j = [ids.index(k) for k in window]
+        if i>j:
+            raise AuditError("Reversed peak range")
+        maximum = max(y[i:j+1])
+        hits = [r for r in range(i,j+1) if y[r]==maximum]
+        return dict(base, value=str(maximum), rows=[ids[k] for k in hits], range=window,
+                    coordinates=[str(x[k]) for k in hits], full_max=str(max(y)),
+                    higher_outside=max(y)>maximum)
+    if kind not in ('first_reached','first_interpolation'):
+        raise AuditError("Unknown event operation")
+    fields(spec, {'operation','target','bracket'}, {'operation','target'}, 'crossing')
+    target = number(spec['target'])
+    if x[0]>=target:
+        raise AuditError("The series starts at or above the requested level")
+    hits = [i for i in range(1,len(ids)) if x[i-1]<target<=x[i]]
+    if not hits:
+        raise AuditError("No upward crossing in this record")
+    j = hits[0]
+    pair = ids[j-1:j+1]
+    if spec.get('bracket',pair)!=pair:
+        raise AuditError("Selected rows do not bracket the first upward crossing")
+    first = y[j]
+    value = first
+    if kind == 'first_interpolation':
+        value = y[j-1]+(first-y[j-1])*(target-x[j-1])/(x[j]-x[j-1])
+    return dict(base, value=str(value), rows=pair, coordinates=list(map(str,x[j-1:j+1])),
+                first_reading=str(first), crossings=len(hits))
+
+
 def check_one(check: object, data: Data) -> dict:
     common = {'id', 'kind', 'abs_tol', 'rel_tol'}
+    series = {'dataset','row_key','x','y','event','reported'}
     variants = {
+        'event_reading': series,
         'aggregate': {'dataset', 'column', 'operation', 'reported', 'missing'},
         'relative_change': {'baseline', 'current', 'reported', 'scale'},
         'regression_metrics': {'dataset', 'actual', 'predicted', 'reported'},
@@ -122,6 +167,7 @@ def check_one(check: object, data: Data) -> dict:
         raise AuditError('Unknown check kind')
     kind = check['kind']
     required = {
+        'event_reading': series,
         'aggregate': {'dataset', 'column', 'operation', 'reported'},
         'relative_change': {'baseline', 'current', 'reported'},
         'regression_metrics': {'dataset', 'actual', 'predicted', 'reported'},
@@ -132,6 +178,11 @@ def check_one(check: object, data: Data) -> dict:
     for field in ('abs_tol', 'rel_tol'):
         if field in check and number(check[field]) < 0:
             raise AuditError('Tolerances must be nonnegative')
+
+    if kind == 'event_reading':
+        rows = [data.column(check['dataset'],check[col]) for col in ('row_key','x','y')]
+        info = event_reading(*rows, check['event'])
+        return {**info, **compare(number(info['value']), check['reported'], check)}
 
     if kind == 'aggregate':
         policy = check.get('missing', 'error')

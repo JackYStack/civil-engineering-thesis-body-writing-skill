@@ -1,0 +1,674 @@
+[
+  {
+    "skill": "yuan1z0825/nature-skills/nature-figure",
+    "survey": "原调研",
+    "files": [
+      {
+        "url": "https://github.com/yuan1z0825/nature-skills/blob/main/skills/nature-figure/static/core/contract.md",
+        "sha256": "a2b6523a48192cf1dff0d194264c5662c832f4d1da6e9e4763ccd98cc0664d4c",
+        "lines": [
+          "3"
+        ]
+      },
+      {
+        "url": "https://github.com/Yuan1z0825/nature-skills/blob/main/skills/nature-figure/references/qa-contract.md",
+        "sha256": "10f251d463f83d7bbe6165f3e0a49a34fbbfb7416d2f3dd0448dbcc7a5527761",
+        "lines": [
+          "48-54"
+        ]
+      }
+    ],
+    "terms": [
+      "图例",
+      "直接标签",
+      "字号",
+      "成稿占幅"
+    ],
+    "observation": "重视成图尺寸下的可读性，提出直接标识或共用图例。",
+    "choice": "取前者并检验线端归属。独立子图保留本图解释，不套该刊字号。"
+  },
+  {
+    "skill": "k-dense-ai/scientific-agent-skills/scientific-visualization",
+    "survey": "原调研",
+    "files": [
+      {
+        "url": "https://github.com/K-Dense-AI/scientific-agent-skills/blob/main/skills/scientific-visualization/SKILL.md",
+        "sha256": "8cbde7cdc10d959cf72cfd08335cc8ce996247eee6ebdb900eb64a4cb0ff34a3",
+        "lines": [
+          "19",
+          "178"
+        ]
+      },
+      {
+        "url": "https://github.com/K-Dense-AI/scientific-agent-skills/blob/main/skills/scientific-visualization/references/publication_guidelines.md",
+        "sha256": "5f70c6b22dbb5e0fae18b0f1197b8794896bf7afc059874bcf7afbd5aa86bbe5",
+        "lines": [
+          "30",
+          "60"
+        ]
+      }
+    ],
+    "terms": [
+      "图像比例尺",
+      "对数尺度",
+      "轴域",
+      "图例"
+    ],
+    "observation": "数据真实优先，复查标尺及裁剪，说明对数域对非正值的处理。",
+    "choice": "保留记录和缺口，明确哪些量可按图换算。"
+  },
+  {
+    "skill": "jihe520/mathmodelagent/3coding-visual",
+    "survey": "原调研",
+    "files": [
+      {
+        "url": "https://github.com/jihe520/MathModelAgent/blob/main/skills/3coding-visual/SKILL.md",
+        "sha256": "0181dae2bf11dc9b0f2040973fd782ad18bff68ae678cefbb8a31ee948073212",
+        "lines": [
+          "80"
+        ]
+      }
+    ],
+    "terms": [
+      "轴名",
+      "图例文字"
+    ],
+    "observation": "论文语言与坐标、图例的语言一致。",
+    "choice": "保持试件号、量符号和单位稳定，翻译后重测文字长度。"
+  },
+  {
+    "skill": "haojae/scipilot-figure-skill/scipilot-figure-skill",
+    "survey": "原调研",
+    "files": [
+      {
+        "url": "https://github.com/haojae/scipilot-figure-skill/blob/main/SKILL.md",
+        "sha256": "79e7438109306d40638728ba8adaadf7312d486215189b320e157ab2e382adcc",
+        "lines": [
+          "123",
+          "206"
+        ]
+      }
+    ],
+    "terms": [
+      "连续色标",
+      "色标标题",
+      "图例",
+      "子图编号"
+    ],
+    "observation": "连续颜色需有读数依据，目检图例、子图标记和灰度。",
+    "choice": "色标对回场量、范围和单位，图例另查遮挡。"
+  },
+  {
+    "skill": "wanshuiyin/auto-claude-code-research-in-sleep/paper-figure",
+    "survey": "原调研",
+    "files": [
+      {
+        "url": "https://github.com/wanshuiyin/Auto-claude-code-research-in-sleep/blob/main/skills/paper-figure/SKILL.md",
+        "sha256": "7d115c37bc7de777a12ccc0211d44305d513a017d6a07e8ac8dd7d2e99dab21f",
+        "lines": [
+          "195",
+          "262"
+        ]
+      }
+    ],
+    "terms": [
+      "图例",
+      "文字包围框",
+      "成稿占幅"
+    ],
+    "observation": "最终输出仍须核文字裁切、图例遮挡和实际可读性。",
+    "choice": "从源图、嵌入尺寸和导出件各查受影响的对象。"
+  },
+  {
+    "skill": "chenliu-1996/figures4papers/scientific-figure-making",
+    "survey": "原调研",
+    "files": [
+      {
+        "url": "https://github.com/ChenLiu-1996/figures4papers/blob/main/scientific-figure-making/SKILL.md",
+        "sha256": "952300b4d0bd8fbd0c55aaa732a47a0abb8e9707bc80965c8e70221ef13f0292",
+        "lines": [
+          "36"
+        ]
+      },
+      {
+        "url": "https://github.com/ChenLiu-1996/figures4papers/blob/main/scientific-figure-making/references/common-patterns.md",
+        "sha256": "1456736819f17c5a8bef0daaa58107355dd3212e1594afae5fb49279af2d6d67",
+        "lines": [
+          "17-24"
+        ]
+      }
+    ],
+    "terms": [
+      "图例",
+      "图例项",
+      "子图网格"
+    ],
+    "observation": "项目示例为拥挤图例分配单独空间。",
+    "choice": "只借鉴预留图例带。独立子图优先用本图边缘空位。"
+  },
+  {
+    "skill": "anthropics/knowledge-work-plugins/data-visualization",
+    "survey": "原调研",
+    "files": [
+      {
+        "url": "https://github.com/anthropics/knowledge-work-plugins/blob/main/data/skills/data-visualization/SKILL.md",
+        "sha256": "5811e8b3547cda6bc8af118aaf0d7589e8861cdc9facce6372dc78aea99ab87d",
+        "lines": [
+          "17",
+          "21",
+          "35"
+        ]
+      }
+    ],
+    "terms": [
+      "折线图",
+      "面积图",
+      "第二坐标轴"
+    ],
+    "observation": "区分时间趋势和组成，警惕双轴带来的虚假相关。",
+    "choice": "独立量纲优先分图保留共同横轴。"
+  },
+  {
+    "skill": "antvis/chart-visualization-skills/chart-visualization",
+    "survey": "原调研",
+    "files": [
+      {
+        "url": "https://github.com/antvis/chart-visualization-skills/blob/master/skills/chart-visualization/SKILL.md",
+        "sha256": "9991e9b969c7a31b4bac34dca1106aaa294c7770bdfb348d16c80f9769eefdcd",
+        "lines": [
+          "18-22"
+        ]
+      }
+    ],
+    "terms": [
+      "柱状图",
+      "直方图",
+      "矩形树图",
+      "散点图"
+    ],
+    "observation": "按比较、分布、组成或关系选择形式。",
+    "choice": "再查几何位置和量纲，跨量纲不自动采用双轴。"
+  },
+  {
+    "skill": "spirit-sh/superpowers/data-visualization",
+    "survey": "原调研",
+    "files": [
+      {
+        "url": "https://github.com/spirit-sh/superpowers/blob/main/guides/design/data-visualization/SKILL.md",
+        "sha256": "6e0d92404b249c7ccd4cbb7d6607417f0bceef6115a62aec6286a913fde82d71",
+        "lines": [
+          "21",
+          "45"
+        ]
+      }
+    ],
+    "terms": [
+      "基线",
+      "轴域",
+      "网格线",
+      "文字标注"
+    ],
+    "observation": "区分柱长与曲线的起点，减少无信息的网格。",
+    "choice": "保留限值、零线和关键读数。"
+  },
+  {
+    "skill": "k-dense-ai/scientific-agent-skills/matplotlib",
+    "survey": "原调研",
+    "files": [
+      {
+        "url": "https://github.com/K-Dense-AI/scientific-agent-skills/blob/main/skills/matplotlib/SKILL.md",
+        "sha256": "60b80aaa802e1a88db30729611789bf5ee92b3f2a7bb695502bac10dd255ee86",
+        "lines": [
+          "66-69"
+        ]
+      }
+    ],
+    "terms": [
+      "画布",
+      "绘图区",
+      "坐标轴",
+      "刻度线",
+      "刻度标签"
+    ],
+    "observation": "分开识别 Figure、Axes、Axis 和可见对象。",
+    "choice": "以源对象定修改范围，移动整格与移动轴名分开。"
+  },
+  {
+    "skill": "k-dense-ai/scientific-agent-skills/seaborn",
+    "survey": "原调研",
+    "files": [
+      {
+        "url": "https://github.com/K-Dense-AI/scientific-agent-skills/blob/main/skills/seaborn/SKILL.md",
+        "sha256": "d1500d1e3d9db1db4c72cd272861378d1b98b0b5a5a98e8a3fca5a45bc0c6b2e",
+        "lines": [
+          "49",
+          "65"
+        ]
+      }
+    ],
+    "terms": [
+      "数据映射",
+      "数据系列",
+      "色相",
+      "点标记"
+    ],
+    "observation": "按变量把数据映成颜色、点形和大小。",
+    "choice": "系列更名时联查源值和图例，保持跨图身份。"
+  },
+  {
+    "skill": "cathrynlavery/diagram-design/diagram-design",
+    "survey": "原调研",
+    "files": [
+      {
+        "url": "https://github.com/cathrynlavery/diagram-design/blob/main/skills/diagram-design/SKILL.md",
+        "sha256": "c5e94d433537e76f84a38e465fd499732e1e96e3841a7434995479b0e744ab87",
+        "lines": [
+          "45"
+        ]
+      },
+      {
+        "url": "https://github.com/cathrynlavery/diagram-design/blob/main/skills/diagram-design/references/drawing-checklist.md",
+        "sha256": "0081a5c44d94831b9f2301fb6ee3bbff469d450e082f2d7e361b4cd646f75cbe",
+        "lines": [
+          "9-11"
+        ]
+      }
+    ],
+    "terms": [
+      "流程节点",
+      "边标签",
+      "图例"
+    ],
+    "observation": "每个节点承载独立含义，处理图例与边标签的干扰。",
+    "choice": "先重排位置或绕线，保留关系，不用遮盖消除冲突。"
+  },
+  {
+    "skill": "bahayonghang/drawio-skills/drawio",
+    "survey": "原调研",
+    "files": [
+      {
+        "url": "https://github.com/bahayonghang/drawio-skills/blob/main/skills/drawio/SKILL.md",
+        "sha256": "8f81c64e5bfe96166c8923984713b0e3ccc19d10e3e503d02bc0836d798a5976",
+        "lines": [
+          "66"
+        ]
+      },
+      {
+        "url": "https://github.com/bahayonghang/drawio-skills/blob/main/skills/drawio/references/workflows/visual-review.md",
+        "sha256": "e85e2527514116b9d15c5c97c5eb033fb3628bdef1bd55376db7742cc8e97040",
+        "lines": [
+          "28-33"
+        ]
+      }
+    ],
+    "terms": [
+      "连接边",
+      "边标签",
+      "有向连线"
+    ],
+    "observation": "依据边对象定位导出图上的重叠。",
+    "choice": "回到源对象修订路径，复查渲染结果。"
+  },
+  {
+    "skill": "bahayonghang/drawio-skills/drawio-academic-skills",
+    "survey": "原调研",
+    "files": [
+      {
+        "url": "https://github.com/bahayonghang/drawio-skills/blob/main/skills/drawio-academic-skills/SKILL.md",
+        "sha256": "2db0a034d034a174c3c3582b49ebb401a21d1ad0eb6a9a3aeea70cb5ad93126d",
+        "lines": [
+          "54"
+        ]
+      },
+      {
+        "url": "https://github.com/bahayonghang/drawio-skills/blob/main/skills/drawio-academic-skills/references/docs/publication-overlay.md",
+        "sha256": "17f869d7fedf98e3388db9036db07d16eeac3fc8360c02a7d825e6e60e29653b",
+        "lines": [
+          "38",
+          "106"
+        ]
+      }
+    ],
+    "terms": [
+      "流程节点",
+      "分支条件",
+      "有向连线"
+    ],
+    "observation": "区分容器、节点和箭头的角色，使用有含义的边文字。",
+    "choice": "条件放在对应出口旁，复查条件与终点。"
+  },
+  {
+    "skill": "k-dense-ai/scientific-agent-skills/scientific-schematics",
+    "survey": "原调研",
+    "files": [
+      {
+        "url": "https://github.com/K-Dense-AI/scientific-agent-skills/blob/main/skills/scientific-schematics/SKILL.md",
+        "sha256": "e15d761ef88013c98fd5b19cc144aba7336e20dbadf340db17bd1ba2227d1d69",
+        "lines": [
+          "46"
+        ]
+      }
+    ],
+    "terms": [
+      "文字标注",
+      "连接边",
+      "试件轮廓"
+    ],
+    "observation": "逐项核验导出示意的文字与关系。",
+    "choice": "试件和测点由原始坐标绘制，按实际对象核位置。"
+  },
+  {
+    "skill": "jimliu/baoyu-skills/baoyu-infographic",
+    "survey": "原调研",
+    "files": [
+      {
+        "url": "https://github.com/JimLiu/baoyu-skills/blob/main/skills/baoyu-infographic/SKILL.md",
+        "sha256": "c65cb4a14cb3b91390606808555887a32bfbae3137b37e44c05247bbd432ba40",
+        "lines": [
+          "12"
+        ]
+      }
+    ],
+    "terms": [
+      "组图",
+      "图层",
+      "主题"
+    ],
+    "observation": "分别处理信息组织与外观。",
+    "choice": "先定比较与阅读顺序，图外保留选图说明。"
+  },
+  {
+    "skill": "k-dense-ai/scientific-agent-skills/markdown-mermaid-writing",
+    "survey": "补充调研",
+    "files": [
+      {
+        "url": "https://github.com/k-dense-ai/scientific-agent-skills/blob/main/skills/markdown-mermaid-writing/SKILL.md",
+        "sha256": "c28a9d602fc5b55e9fa80cff493b045bb70d3cec47e2288e38051744337214c4",
+        "lines": [
+          "95-96"
+        ]
+      }
+    ],
+    "terms": [
+      "流程图",
+      "有向连线",
+      "数据标记"
+    ],
+    "observation": "结构关系和量化数据分别按源关系和数据复核。",
+    "choice": "流程查边端，实测曲线查记录，不互相代替。"
+  },
+  {
+    "skill": "orchestra-research/ai-research-skills/academic-plotting",
+    "survey": "补充调研",
+    "files": [
+      {
+        "url": "https://github.com/orchestra-research/ai-research-skills/blob/main/20-ml-paper-writing/academic-plotting/SKILL.md",
+        "sha256": "6613653d8109dcae36596b37d7414d5ae394a18f81543365222286d04485fd83",
+        "lines": [
+          "16",
+          "24-26",
+          "63"
+        ]
+      }
+    ],
+    "terms": [
+      "热图",
+      "折线图",
+      "图例文字"
+    ],
+    "observation": "量化图依赖可复现数据，图中文字要回对原术语。",
+    "choice": "核数据与量纲，术语按本研究对象取舍。"
+  },
+  {
+    "skill": "holtzy/dataviz-skills/ggplot2",
+    "survey": "补充调研",
+    "files": [
+      {
+        "url": "https://github.com/holtzy/dataviz-skills/blob/main/ggplot2/SKILL.md",
+        "sha256": "7f4b6a860d48f79a30b32e6b794fdbdc186948dcf2f004a908acfbf6b30b7e1b",
+        "lines": [
+          "23",
+          "29-31"
+        ]
+      }
+    ],
+    "terms": [
+      "轴域",
+      "刻度格式器",
+      "图层裁剪"
+    ],
+    "observation": "区分坐标缩放与过滤数据，刻度可统一格式。",
+    "choice": "放大前后核统计样本是否被改变。"
+  },
+  {
+    "skill": "holtzy/dataviz-skills/roast-my-chart",
+    "survey": "补充调研",
+    "files": [
+      {
+        "url": "https://github.com/holtzy/dataviz-skills/blob/main/roast-my-chart/SKILL.md",
+        "sha256": "05a7c0b4e9193af29887cc89d4472cce8020c37e7ce6b25ff64bede87cbdb1cb",
+        "lines": [
+          "29",
+          "85"
+        ]
+      }
+    ],
+    "terms": [
+      "视觉变量",
+      "数据映射"
+    ],
+    "observation": "先查各通道代表的信息，按误导后果排序。",
+    "choice": "优先修正错量、错指和遗漏，再调留白。"
+  },
+  {
+    "skill": "yzlnew/infra-skills/tikz-flowchart",
+    "survey": "补充调研",
+    "files": [
+      {
+        "url": "https://github.com/yzlnew/infra-skills/blob/main/tikz-flowchart/SKILL.md",
+        "sha256": "7262cd3ee636b3eb0df8499d1c81673c595bffdf52ef274f5392f13c2ced853d",
+        "lines": [
+          "37-39"
+        ]
+      }
+    ],
+    "terms": [
+      "连接端口",
+      "流程节点",
+      "有向连线"
+    ],
+    "observation": "先排节点，再按锚点连接。",
+    "choice": "横纵流程均查起终点与中途穿框。"
+  },
+  {
+    "skill": "0xe1337/thesis-figure-skill/thesis-figure-skill",
+    "survey": "补充调研",
+    "files": [
+      {
+        "url": "https://github.com/0xe1337/thesis-figure-skill/blob/main/skills/thesis-figure-skill/SKILL.md",
+        "sha256": "4cb83e06c0404fa34b46de88e8d5f2c17102dc10ec28a7149fe03ad8876a4e37",
+        "lines": [
+          "43-46"
+        ]
+      }
+    ],
+    "terms": [
+      "子图间距",
+      "连接边",
+      "箭头尖端"
+    ],
+    "observation": "集中管理间距与绕线，保留既有拓扑。",
+    "choice": "复用时按本图边界重算端点，舍去固定样式。"
+  },
+  {
+    "skill": "Azhi-ss/academic-figure-skills/fig-draw",
+    "survey": "补充调研",
+    "files": [
+      {
+        "url": "https://github.com/Azhi-ss/academic-figure-skills/blob/main/fig-draw/SKILL.md",
+        "sha256": "c5ceef7ef66b091bebd09a0b86e61f10ed9ed78be9483a7d2de66e9e4aa6d6d7",
+        "lines": [
+          "21"
+        ]
+      },
+      {
+        "url": "https://github.com/Azhi-ss/academic-figure-skills/blob/main/fig-draw/references/palettes.md",
+        "sha256": "d4f3ac64b36b3e6fbec7c81c813a09c573639a5ce0174f097a222dfa455f9c3a",
+        "lines": [
+          "9-21"
+        ]
+      }
+    ],
+    "terms": [
+      "冗余编码",
+      "定性色组",
+      "主题",
+      "成稿占幅"
+    ],
+    "observation": "把色彩绑定到语义角色，考虑灰度和对比度。",
+    "choice": "题材或期刊名不决定固定色板，逐幅检验辨识。"
+  },
+  {
+    "skill": "jsperger/llm-r-skills/ggplot2",
+    "survey": "补充调研",
+    "files": [
+      {
+        "url": "https://github.com/jsperger/llm-r-skills/blob/main/skills/ggplot2/SKILL.md",
+        "sha256": "8be6d5da50af15bd15aee0bdf514a99bb7e5ee6274b3076607e0a3305838649a",
+        "lines": [
+          "15-19"
+        ]
+      }
+    ],
+    "terms": [
+      "数据映射",
+      "几何对象",
+      "图层"
+    ],
+    "observation": "图层由数据和映射等组成。",
+    "choice": "区分数据变量与固定外观参数。"
+  },
+  {
+    "skill": "igbuend/grimbard/tikz",
+    "survey": "补充调研",
+    "files": [
+      {
+        "url": "https://github.com/igbuend/grimbard/blob/main/skills/tikz/SKILL.md",
+        "sha256": "72a554a783e952b502221cdd9fb12c49aaa9c03ad74a972411369443ac6c98d9",
+        "lines": [
+          "57-61",
+          "69-72"
+        ]
+      }
+    ],
+    "terms": [
+      "路径",
+      "线宽",
+      "虚线节距"
+    ],
+    "observation": "路径、节点和线型参数分别可控。",
+    "choice": "图例短线须露出足够节律，节点位置与路径分开修改。"
+  },
+  {
+    "skill": "k-dense-ai/scientific-agent-skills/geopandas",
+    "survey": "补充调研",
+    "files": [
+      {
+        "url": "https://github.com/k-dense-ai/scientific-agent-skills/blob/main/skills/geopandas/SKILL.md",
+        "sha256": "c03a46f911535326802af476208a1e04de13ea385f4d5309b022ad931826b222",
+        "lines": [
+          "46-50",
+          "78"
+        ]
+      }
+    ],
+    "terms": [
+      "地图投影",
+      "坐标变换",
+      "地图比例尺"
+    ],
+    "observation": "核空间参考、计量单位和派生数据的处理过程。",
+    "choice": "地图量距先核投影，不把屏幕长度直接当距离。"
+  },
+  {
+    "skill": "k-dense-ai/scientific-agent-skills/networkx",
+    "survey": "补充调研",
+    "files": [
+      {
+        "url": "https://github.com/k-dense-ai/scientific-agent-skills/blob/main/skills/networkx/SKILL.md",
+        "sha256": "981a213f33ddca21ec327ecee13e8ef8b85b7986274b84a10268ee73310df5be",
+        "lines": [
+          "218-223"
+        ]
+      }
+    ],
+    "terms": [
+      "网络图",
+      "流程节点",
+      "连接边"
+    ],
+    "observation": "布局坐标和节点外观可独立指定。",
+    "choice": "保留布局输入和有向关系，便于复验。"
+  },
+  {
+    "skill": "k-dense-ai/scientific-agent-skills/infographics",
+    "survey": "补充调研",
+    "files": [
+      {
+        "url": "https://github.com/k-dense-ai/scientific-agent-skills/blob/main/skills/infographics/SKILL.md",
+        "sha256": "dcd4ac5b46ac7f88ce8bd4ddf3efc8aa99a3f4bc6cc9ce2067c7d469758f0a8f",
+        "lines": [
+          "208-212"
+        ]
+      }
+    ],
+    "terms": [
+      "定性色组",
+      "冗余编码"
+    ],
+    "observation": "提供考虑辨色能力的配色方案。",
+    "choice": "以本图的线、点、字及灰度复验，配色名称不构成通过依据。"
+  },
+  {
+    "skill": "k-dense-ai/scientific-agent-skills/matlab",
+    "survey": "补充调研",
+    "files": [
+      {
+        "url": "https://github.com/k-dense-ai/scientific-agent-skills/blob/main/skills/matlab/SKILL.md",
+        "sha256": "91afa6ec0f0b3797f51da62b79d44d00a32fcdf3690b9505e5987982a8e6d0e2",
+        "lines": [
+          "163-165"
+        ]
+      }
+    ],
+    "terms": [
+      "绘图区",
+      "轴域",
+      "连续色标",
+      "成稿占幅"
+    ],
+    "observation": "显式引用图轴、单位、范围和色表，重视输出设置。",
+    "choice": "检查色标与实际绘图区的绑定和最终尺寸。"
+  },
+  {
+    "skill": "k-dense-ai/scientific-agent-skills/latex-posters",
+    "survey": "补充调研",
+    "files": [
+      {
+        "url": "https://github.com/k-dense-ai/scientific-agent-skills/blob/main/skills/latex-posters/SKILL.md",
+        "sha256": "4350dc80280fea210f9682991103445e97c58504ddd14e7a26f3d84e2fee5837",
+        "lines": [
+          "76-78",
+          "96"
+        ]
+      }
+    ],
+    "terms": [
+      "字号",
+      "成稿占幅",
+      "单位符号"
+    ],
+    "observation": "组合前逐图查标识和单位，实际字号由最终输出确定。",
+    "choice": "海报尺寸不直接搬入论文，按有效字高试读。"
+  }
+]

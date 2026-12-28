@@ -101,6 +101,13 @@ Supported checks and required fields:
 
 For numeric comparisons supply justified nonnegative `abs_tol`/`rel_tol` (defaults `1e-9`/`0`). Tolerances are a reporting choice, not uncertainty estimates. The report includes actual CSV hashes. Overall `PASS` covers declared checks only; failed checks or empty/unusable specs cannot pass. A failed check is a finding, not permission to rewrite the author's data.
 
+### Reading an event from an ordered series
+
+Use `event_reading` in the same numeric helper for a single declared series. Set `dataset`, `row_key`, `x`, `y`, `event` and `reported`. Preserve the recorder order. Check the recorded variable, reference, units and included loading window before calculating.
+
+- `{"operation":"first_interpolation","target":0.1,"bracket":["41","42"]}` checks the two adjacent rows around the first upward crossing. Omit the bracket to discover the pair. The report retains the first reading and the count of upward crossings. Use `first_reached` for the recorded value at that frame. A target outside the selected pair is an extrapolation. A later bracket may represent a different event.
+- `{"operation":"peak","range":["1","500"]}` keeps the selected maximum, all ties, the full-record maximum and whether a larger value lies outside the window. Omit the range for the whole series. Trace the reason for a cutoff before adopting either value. A numeric match inside a window cannot establish its physical relevance.
+
 ## Delivery status
 
 Report only performed layers: scientific/source review, numeric checks, native-object checks, and visual checks. Link actual artifacts or say not generated/not checked/unavailable. Follow [manuscript-consistency-and-delivery.md](manuscript-consistency-and-delivery.md) for downstream updates. Never substitute a structural validator's pass for source verification or science correctness.

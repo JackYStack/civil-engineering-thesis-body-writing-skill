@@ -3,10 +3,13 @@ from fractions import Fraction
 from itertools import combinations
 import math
 
+import research_history as history
 from research_io import SUMMARY, interval, text
 
 
 def number(x):
+    if isinstance(x, Fraction):
+        return x
     if type(x) not in (int, float) or not math.isfinite(x):
         raise ValueError("系数、控制量与误差须为有限数")
     return Fraction(str(x))
@@ -39,6 +42,15 @@ def validate(model):
     states, sensors = model["量"], model["通道"]
     if not states or not sensors or set(states) & set(sensors) or SUMMARY in set(states) | set(sensors):
         raise ValueError("分别命名待求量和原始通道，不得重名")
+    if "历程" in model:
+        spec = model["历程"]
+        history.validate(spec)
+        target = spec["响应量"]
+        if ("控制" in model or target not in states or any("预测" in s for s in states.values())):
+            raise ValueError("历程响应须单独定义一个已有量，预测由路径推导")
+        pred = predictions(model)
+        states = dict(states)
+        states[target] = dict(states[target], 预测=pred[target])
     control = model.get("控制")
     if control:
         text(control["名称"])
@@ -93,6 +105,10 @@ def validate(model):
 
 
 def predictions(model, level=None):
+    if "历程" in model:
+        spec = model["历程"]
+        path = spec["基准"] if level is None else level
+        return {spec["响应量"]: history.predict(spec, path, expose)}
     control = model.get("控制")
     delta = Fraction()
     if level is not None:
@@ -192,6 +208,62 @@ def compatible(model, observations, limits, *, witness=None):
                 rhs[k] -= factor * rhs[i]
         basis[i], free[j] = free[j], basis[i]
     return None  # 计算预算耗尽，不能据此剔除任何解释。
+
+
+def endpoints(bounds):
+    if isinstance(bounds, dict):
+        return bounds.get("下界"), bounds.get("上界")
+    return bounds
+
+
+def observable_pairs(model, expected, allowed, contenders):
+    """两解释可产生同一读数 iff 存在 Δx∈X_h−X_j，逐通道 |AΔx|≤2ε。
+
+    仅适用于已声明的独立区间界。未预测的干扰分量保持自由。
+    从全组删点，找到一个极小分离组后仅分支排除组内点，覆盖其余极小解。
+    """
+    sensors = model["通道"]
+    for h, j in combinations(contenders, 2):
+        limits = {}
+        for key, pred in expected.items():
+            a, b = endpoints(pred[h]), endpoints(pred[j])
+            bounds = {}
+            for end, x, y in (("下界", a[0], b[1]), ("上界", a[1], b[0])):
+                if x is not None and y is not None:
+                    bounds[end] = number(x)-number(y)
+            if bounds:
+                limits[key] = bounds
+        noise = {k: 2*number(sensors[k].get("误差", 0)) for k in allowed}
+        cache = {}
+
+        def separated(group):
+            if not group:
+                return False
+            if group not in cache:
+                obs = {k: {"下界": -noise[k], "上界": noise[k]} for k in sorted(group)}
+                match = compatible(model, obs, limits)
+                if match is None or len(cache) >= 4096:
+                    raise ValueError("联合判别计算超限，须拆分测区后再设计")
+                cache[group] = not match
+            return cache[group]
+
+        if not limits:
+            continue
+        queue = [frozenset(allowed)]
+        seen, found = set(), set()
+        while queue:
+            group = queue.pop()
+            if group in seen or not separated(group):
+                continue
+            seen.add(group)
+            small = group
+            for k in sorted(group):
+                if separated(small - {k}):
+                    small = small - {k}
+            if small not in found:
+                found.add(small)
+                yield small, [h, j]
+            queue.extend(group - {k} for k in sorted(small))
 
 
 def intervention_ranges(model, paths, contenders):

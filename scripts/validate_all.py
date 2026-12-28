@@ -7,11 +7,14 @@ import sys
 
 TESTS = (
     "test_civil_visuals.py",
+    "test_figure_print.py",
+    "test_figure_terms.py",
     "test_numeric_consistency.py",
     "test_research_claims.py",
     "test_pcsp.py",
     "test_research_agent.py",
     "test_research_inquiry.py",
+    "test_research_development.py",
     "test_research_methods.py",
     "test_agent_install.py",
     "test_validate_distribution.py",

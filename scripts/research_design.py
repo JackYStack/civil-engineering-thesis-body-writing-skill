@@ -3,7 +3,7 @@ from copy import deepcopy
 from itertools import combinations
 
 from research_io import interval, text
-from research_model import number, expose, predictions, intervention_ranges
+from research_model import number, expose, predictions, intervention_ranges, observable_pairs, endpoints
 
 
 def amount(x):
@@ -53,11 +53,7 @@ def distinguish(path, expected, contenders):
     error = number(path["最坏误差半宽"])
     gaps = []
     for h, j in combinations(contenders, 2):
-        def ends(interval):
-            if isinstance(interval, dict):
-                return interval.get("下界"), interval.get("上界")
-            return interval
-        a, b = ends(y[h]), ends(y[j])
+        a, b = endpoints(y[h]), endpoints(y[j])
         distances = [number(right[0]) - number(left[1]) for left, right in ((a, b), (b, a))
                      if left[1] is not None and right[0] is not None]
         if not distances:
@@ -107,6 +103,18 @@ def choose(plan, paths, contenders, book, calendar):
         candidates = [(p, distinguish(p, pred, contenders)) for p in paths]
         usable = [(p, d) for p, d in candidates if d and set(p["权重"]) <= set(allowed)]
         row["受阻测法"] = [p["权重"] for p, d in candidates if d and set(p["权重"]) - set(allowed)]
+        # 可区别模型并不要求能反演单个状态。优先保留已有的显式测量方程。
+        for group, pair in observable_pairs(model, pred, allowed, contenders):
+            if any(set(p["权重"]) <= group and any(g["解释"] == pair for g in gaps)
+                   for p, gaps in usable if "权重" in p):
+                continue
+            forward = dict(观测方程={k: sensors[k]["组合"] for k in sorted(group)},
+                           误差={k: sensors[k].get("误差") for k in sorted(group)})
+            usable.append((forward, [dict(解释=pair, 联合读数无交集=sorted(group))]))
+
+        def channels(path):
+            return path.get("权重") or path["观测方程"]
+
         reasons = []
         if not usable:
             reasons.append("可用测点无法消除共同分量" if row["受阻测法"] else "预测经误差扩展后缺少严格间隔")
@@ -120,12 +128,12 @@ def choose(plan, paths, contenders, book, calendar):
         # 只枚举有效测法的并集。保留同成本但布置不同的解。
         sets = {frozenset()}
         for p, _ in usable:
-            sets |= {s.union(p["权重"]) for s in sets}
+            sets |= {s.union(channels(p)) for s in sets}
             if len(sets) > 4096:
                 raise ValueError("候选测法组合过多，按问题拆分")
         results = []
         for group in sorted(sets - {frozenset()}, key=lambda s: (len(s), sorted(s))):
-            selected = [(p, d) for p, d in usable if group.issuperset(p["权重"])]
+            selected = [(p, d) for p, d in usable if group.issuperset(channels(p))]
             gaps = [g for _, d in selected for g in d]
             covered = {tuple(g["解释"]) for g in gaps}
             if any(other < group and covered <= pairs for other, pairs in results):
@@ -230,16 +238,20 @@ def schedule(plan, book, calendar, change, report, impact):
             report["干预设计"] = choose(plan, paths, contenders, None, calendar)
         return
     # 原证据失效、方法改变或许可撤销后不再沿用未执行安排。
+    method = report.get("方法", {})
+    disabled = any(not method.get(p, {}).get("可用", True) for p in ("知识", "工具"))
     for key, item in list(book["预约"].items()):
-        if (item["行动"] not in book["条件"]["许可"] or item["时段"][1] > book["条件"]["期限"]
+        replaced = item.get("方法", method.get("方法")) != method.get("方法")
+        if (disabled or replaced or item["行动"] not in book["条件"]["许可"] or item["时段"][1] > book["条件"]["期限"]
                 or set(item["资源"]) - set(book["条件"]["资源"]) or book["余额"] < 0
                 or set(item["依据"]).intersection(impact) or "修订" in change
                 or item["行动"] in change.get("反馈", {})):
+            item["原因"] = ("原测法暂停或更换" if disabled or replaced else "执行条件、依据或许可改变")
             book["取消"].append(book["预约"].pop(key))
             balances(book)
     for item in book["实况"]:
         source = item["当时安排"]
-        if source and set(source["依据"]).intersection(impact):
+        if source and (set(source["依据"]).intersection(impact) or disabled):
             book["待补救"][item["编号"]] = "已执行，追查依据变动对现有结果的影响"
     calendar.extend(book["预约"].values())
     if report.get("待设计"):
@@ -255,7 +267,7 @@ def schedule(plan, book, calendar, change, report, impact):
         if len(match) != 1 or not match[0]["可分对数"]:
             raise ValueError("条件已变或缺少可执行的判别方案，请先重查")
         book["预约"][key] = dict(match[0], 编号=key, 任务=plan["任务"], 经手=book["条件"]["负责人"],
-                                依据=list(report["主张"]), 授权依据=text(req["授权依据"]))
+                                依据=list(report["主张"]), 方法=method.get("方法"), 授权依据=text(req["授权依据"]))
         balances(book)
         report["干预设计"]["可预约"] = None
     book["未履行"] = [v for v in book["条件"]["承诺"] if v not in book["已履行"]]

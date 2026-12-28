@@ -5,6 +5,7 @@ from decimal import Decimal, InvalidOperation
 from hashlib import sha256
 import json
 
+from audit_numeric_consistency import event_reading
 import research_claims as claims
 import research_model as m
 from research_io import SUMMARY, apart, digest, interval, local, text
@@ -175,6 +176,17 @@ def original(root, link, bounds):
         fields = reader.fieldnames or []
         if len(set(fields)) != len(fields) or (set(match) | {column}) - set(fields):
             return None
+        if "取数" in link:
+            query = link["取数"]
+            if set(query) != {"帧列", "横轴", "事件"} or {query["帧列"],query["横轴"]}-set(fields):
+                raise ValueError("按原序给出帧列、横轴及事件")
+            rows = [row for row in reader if all(row[k]==text(v) for k,v in match.items())]
+            data = [[row[c] for row in rows] for c in (query["帧列"],query["横轴"],column)]
+            proof = event_reading(*data, query["事件"])
+            sample = Decimal(proof["value"])
+            if digest(path) != link["摘要"] or not Decimal(str(bounds[0])) <= sample <= Decimal(str(bounds[1])):
+                return None
+            return dict(result, 列=column, 筛选=match, 取数=query, 读数依据=proof, 原值=proof["value"])
         values = []
         for row in reader:
             if all(row[k] == text(v) for k, v in match.items()):
@@ -191,6 +203,29 @@ def original(root, link, bounds):
     except (InvalidOperation, TypeError):
         return None
     return dict(result, 列=column, 筛选=match, 末行=line, 原值=value)
+
+
+def sync_conflict(facts, keys, plan):
+    """同一状态的观测必须可联立。仪器批次不等时允许有原件支持的同步映射。"""
+    if len(keys) < 2:
+        return None
+    meta = {k: facts[k]["依据"] for k in keys}
+    for tag in ("试件编号", "加载事件", "批次"):
+        values = {k: v.get(tag) for k, v in meta.items()}
+        if all(v is None for v in values.values()):
+            continue
+        if all(isinstance(v, str) and v.strip() for v in values.values()):
+            if len(set(values.values())) == 1:
+                continue
+            if tag == "批次" and any(
+                    link.get("同步批次") == values and link.get("同步事件")
+                    and plan["对象"] == link.get("对象") and plan["工况"] == link.get("工况")
+                    and all(v["窗口"] == link.get("窗口") and v.get("加载事件") == link["同步事件"]
+                            for v in meta.values())
+                    for link in plan.get("模型", {}).get("依据", [])):
+                continue
+        return tag + "不一致或缺项，需核对同次观测 " + str(values)
+    return None
 
 
 def read(root, plan, files, specs, blocked):
@@ -222,7 +257,7 @@ def read(root, plan, files, specs, blocked):
             continue
         meta = basis(plan, dict(指标=key))
         spec = specs.get(key, {})
-        for tag in ("单位", "窗口", "等级", "参考系", "尺度", "批次", "方向", "位置", "零点"):
+        for tag in ("单位", "窗口", "等级", "参考系", "尺度", "批次", "方向", "位置", "零点", "加载事件", "试件编号"):
             if tag in spec:
                 meta[tag] = spec[tag]
             elif tag in ("单位", "窗口", "等级") or tag in item:
@@ -230,7 +265,8 @@ def read(root, plan, files, specs, blocked):
         interval(meta["窗口"])
         text(meta["等级"])
         text(meta["单位"])
-        control = plan.get("模型", {}).get("控制")
+        definition = plan.get("模型", {})
+        control = definition.get("历程") or definition.get("控制")
         if control and key in specs:
             meta["控制"] = dict(名称=control["名称"], 单位=control["单位"], 水平=plan.get("复核水平", control["基准"]))
         diff = [k for k, v in meta.items() if not claims.same(v, item.get(k))]
@@ -243,12 +279,12 @@ def read(root, plan, files, specs, blocked):
         if "原始记录" in item:
             link = item["原始记录"]
             ref = original(root, link, bounds)
-            if not ref or any(k in spec and not claims.same(spec[k], ref.get(k)) for k in ("列", "筛选")):
+            if not ref or any(k in spec and not claims.same(spec[k], ref.get(k)) for k in ("列", "筛选", "取数")):
                 info["结果"] = "源记录缺失或已变"
                 pending.append(key + " 重新核对来源与摘录")
                 continue
             meta["原始记录"] = ref
-        elif "列" in spec or "筛选" in spec:
+        elif {"列","筛选","取数"}.intersection(spec):
             info["结果"] = "待核原始列"
             pending.append(key + " 缺指定列的原始记录")
             continue
@@ -256,6 +292,11 @@ def read(root, plan, files, specs, blocked):
         if key in specs:
             obs[key] = bounds
         info.update(结果="核得读数" if key in specs else "新增观测，须核实关系", 区间=bounds)
+    conflict = sync_conflict(facts, obs, plan)
+    if conflict:
+        trace.append(dict(任务="核对同次观测", 结果=conflict))
+        pending.append(conflict)
+        obs = {}
     return facts, obs, trace, pending
 
 
@@ -268,6 +309,12 @@ def anchors(root, plan, blocked, facts, pending, old, revised):
         key = "关系依据" + str(i)
         keys.append(key)
         file = local(root, src["原件"])
+        scope = {field: plan.get(field) for field in ("对象","工况","研究量")}
+        scope["窗口"] = next(iter(plan["模型"]["通道"].values()))["窗口"]
+        wrong = [k for k, v in scope.items() if k in src and not claims.same(src[k], v)]
+        if wrong:
+            pending.append(key + " 关系适用条件不符 " + "、".join(wrong))
+            continue
         before = old.get(key, {}).get("依据", {})
         stamp = src.get("摘要") or (None if revised else before.get("摘要"))
         if key in blocked or not file.is_file():
@@ -334,6 +381,57 @@ def extend(root, plan, blocked, report):
     report["未归类"] = list(extra)
     report["交付达到"] = False
     report["待补证"].append("核实新增量与原研究对象的关系，现有预测保持原判")
+
+
+def contribution(plan, report, measured=None):
+    """整组撤去同源观测后重判，区分改判、定量约束和重复印证。只检验原工况。"""
+    if SUMMARY not in report.get("主张", {}) or not isinstance(report["判断"], list):
+        return
+    facts = report["主张"]
+    model = plan.get("模型")
+    if model:
+        pred = report["预测"]
+        labels = list(next(iter(pred.values())))
+        keys = list(measured)
+        target = plan.get("研究量") or next(iter(pred))
+    else:
+        rules = {r["指标"]: r["预测"] for r in plan["判据"] if r["指标"] in facts}
+        labels = list(next(iter(rules.values())))
+        keys = list(rules)
+        target = plan.get("研究量")
+    groups = {}
+    for k in keys:
+        basis = facts[k]["依据"]
+        origin = basis.get("原始记录", {}).get("摘要", basis["摘要"])
+        groups.setdefault(origin, []).append(k)
+    answer = report["判断"]
+    details = []
+    for group in groups.values():
+        other = sorted(set(keys)-set(group))
+        quantitative = None
+        if model:
+            left = {k: measured[k] for k in other}
+            possible = {h: m.compatible(model, left, {k:v[h] for k,v in pred.items()}) for h in labels}
+            if None in possible.values():
+                details.append(dict(同源组=group, 作用="重算超限"))
+                continue
+            remaining = [h for h in labels if possible[h]]
+            if target in facts:
+                estimates = m.domains(model, report["测法"], left).get(target, [])
+                if not estimates:
+                    quantitative = "失去该量的独立反演"
+                else:
+                    bounds = [max(v["区间"][0] for v in estimates), min(v["区间"][1] for v in estimates)]
+                    if bounds != json.loads(facts[target]["数值"]):
+                        quantitative = {"区间放宽至": bounds}
+        else:
+            remaining = [h for h in labels if all(not apart(json.loads(facts[k]["数值"]), rules[k][h])
+                                                   for k in other)]
+        revived = [h for h in remaining if h not in answer]
+        effect = "解释取舍改变" if revived else "量值约束改变" if quantitative else "本次判断不变"
+        details.append(dict(同源组=group, 作用=effect, 去组后相容=remaining, 重新相容=revived,
+                            量值变化=quantitative, 剩余观测=other))
+    report["证据作用"] = dict(工况=plan["工况"], 对应量=target, 保留=answer, 逐组复算=details)
 
 
 def conclude(plan, report, model, paths, measured, anchors_used, first, prior):
@@ -435,8 +533,10 @@ def study(root, plan, blocked, previous, change, method):
     # 没有列为原件的通道是设计候选。已经承诺核查的材料不能因初判有利而略去。
     pending.extend(issue for issue in missing if not issue.startswith("补查") or issue[2:] in files)
     paths = list(m.formulas(model))
+    m.history.integrate(plan, report, paths)
     initial = bool("修订" in change or previous.get("已知编号"))
     conclude(plan, report, model, paths, obs, keys, initial, previous)
+    contribution(plan, report, obs)
     probe(root, plan, blocked, report, previous)
     if not obs:
         pending.append("按可识别的最小通道组合补查同一对象与工况")
@@ -510,8 +610,9 @@ def reflect(plan, report, previous, notes):
     if "模型" in plan:
         first = next(iter(plan["模型"]["通道"].values()))
         report["保留条件"].update({k: first[k] for k in ("窗口", "等级")})
-        if plan["模型"].get("控制"):
-            report["保留条件"]["控制"] = plan["模型"]["控制"]
+        for kind in ("控制", "历程"):
+            if plan["模型"].get(kind):
+                report["保留条件"][kind] = plan["模型"][kind]
 
 def intervention_files(plan):
     return {text(name) + "/" + text(key): path for name, detail in plan.get("干预", {}).items()
@@ -523,7 +624,7 @@ def probe(root, plan, blocked, report, previous):
     if not intervention_files(plan) or "模型版本" not in report:
         return
     model = plan["模型"]
-    control = model.get("控制")
+    control = model.get("历程") or model.get("控制")
     if not control:
         raise ValueError("条件复核须明确控制量、范围和响应关系")
     labels = list(next(iter(report["预测"].values())))
@@ -541,6 +642,8 @@ def probe(root, plan, blocked, report, previous):
     paths = report["测法"]
     used = set(f["依据"].get("摘要") for f in facts.values())
     baseline = report["判断"]
+    if SUMMARY in facts:
+        report["原工况判断"] = baseline
     for name, detail in plan["干预"].items():
         if not detail.get("记录"):
             continue

@@ -17,6 +17,10 @@ Apply [equation-figure-table-integrity.md](equation-figure-table-integrity.md) t
 
 ## Figure brief
 
+Carry the [civil figure exclusions](civil-visuals.md) into the brief. Exclude dumbbell and point-interval plots in either orientation, including drafts and individual panels. Check the returned panels before reuse.
+
+Specify [independent panel files and the element key](figure-panels.md) at the actual placement size. Each panel carries its own scales, units and edge legend. Retain separate manuscript subcaptions centered below the images. If a journal needs a composite, assemble it from the checked panels and distinguish the journal file from the editable manuscript and its annotated key.
+
 Before invoking a plotting backend, create the following manuscript-facing brief:
 
 ```text

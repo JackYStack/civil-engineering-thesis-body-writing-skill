@@ -32,6 +32,8 @@ Start with the [research question](references/architecture/civil-research-writin
 
 From the skill root run `python -B -X utf8 scripts/civil_visuals.py spec.json out-01` with a fresh output directory. XY plots use Matplotlib. Diagrams retain DOT source and render with Graphviz when available. Plotly makes offline surface previews. Native FE extraction is separate. Use `nature-figure` for selected publication workflows.
 
+The [figure terminology and lookup guide](references/figures/README.md) covers 355 bilingual entries in 23 subject areas, with sources and checks for edits. Run `python -B -X utf8 scripts/figure_terms.py Axes --context Excel` to look up a term. To locate a label in a name diagram exported by this skill, run `python -B -X utf8 scripts/figure_terms.py "Load" --guide guide.html`. See the [panel workflow](references/workflows/figure-panels.md) for the scope of dimension, scale bar, colorbar and directed edge checks.
+
 ### Research Agent
 
 [Research workflows](references/architecture/research-agent.md) support follow-up observations, claim review after evidence changes and method revalidation. [Observation models](references/architecture/research-models.md) support additional variables, measurement design, conditional predictions and project handoffs. The local runner works without project-specific panel archives. The optional Codex project role uses the name `research_agent`. Installing the skill leaves host configuration unchanged.

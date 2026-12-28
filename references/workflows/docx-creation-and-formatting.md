@@ -85,6 +85,7 @@ Tool availability does not override the formatting contract. Record missing depe
 ### Figures and captions
 
 - Insert images through document relationships and preserve aspect ratio.
+- For [panel groups](figure-panels.md), place one self-contained inline image per cell. Center its editable subcaption directly beneath it in the next row of the same column. Repeat for each tier. Keep the group caption outside this borderless layout table and check the rendered page. Count the group once in the list of figures and exclude the layout from the data-table count.
 - Use caption paragraphs or `SEQ` fields when automatic numbering and cross-references are required.
 - Keep caption numbering, figure references, and the actual image set synchronized.
 - Verify image resolution and legibility after rendering, especially for formulas, axis labels, and Chinese text.

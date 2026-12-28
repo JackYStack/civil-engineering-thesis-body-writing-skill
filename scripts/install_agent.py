@@ -20,8 +20,10 @@ PCSP = {f'scripts/pcsp_research/{name}.py' for name in (
     'inclined', 'ledger', 'opening', 'pcsp_paths', 'proof', 'protocol', 'reproduce',
     'research', 'response', 'review', 'transfer',
 )}
-TOOLS = PCSP | {'scripts/research_io.py', 'scripts/research_model.py', 'scripts/research_inquiry.py', 'scripts/research_design.py',
-                'scripts/research_agent.py', 'scripts/research_methods.py', 'scripts/pcsp.py', 'scripts/research_claims.py', 'scripts/audit_numeric_consistency.py', 'scripts/civil_visuals.py', 'scripts/figure_quality.py'}
+FIGURE_DATA = {f'references/figures/{name}.json' for name in ('terms', 'sources', 'links', 'lessons')}
+TOOLS = PCSP | {'scripts/research_io.py', 'scripts/research_model.py', 'scripts/research_history.py', 'scripts/research_outputs.py', 'scripts/research_inquiry.py', 'scripts/research_design.py',
+                'scripts/research_agent.py', 'scripts/research_methods.py', 'scripts/pcsp.py', 'scripts/research_claims.py', 'scripts/audit_numeric_consistency.py', 'scripts/civil_visuals.py', 'scripts/figure_quality.py', 'scripts/figure_layout.py', 'scripts/figure_annotations.py', 'scripts/figure_composition.py', 'scripts/figure_print.py', 'scripts/figure_panels.py', 'scripts/figure_elements.py',
+                'scripts/figure_terms.py', 'scripts/figure_checks.py'}
 SUFFIXES = {'.md', '.yaml', '.yml', '.py', '.svg', '.png', '.jpg', '.jpeg', '.json', '.txt'}
 
 
@@ -54,7 +56,7 @@ def payload(source: Path, agent: str) -> dict[str, bytes]:
         if str(rel) not in ROOT_FILES and path.suffix.lower() not in SUFFIXES and not table:
             continue
         result[rel.as_posix()] = path.read_bytes()
-    for required in ('SKILL.md', 'references/index.md', 'references/workflows/agent-compatibility.md', *sorted(TOOLS)):
+    for required in ('SKILL.md', 'references/index.md', 'references/workflows/agent-compatibility.md', *sorted(TOOLS | FIGURE_DATA)):
         if required not in result:
             raise ValueError(f'Missing required resource: {required}')
     if agent == 'workbuddy':

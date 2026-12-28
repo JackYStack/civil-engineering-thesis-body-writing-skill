@@ -20,7 +20,7 @@
 | “这篇文献真能支持我这句话吗？” | [文献与规范核查](workflows/citation-workflow.md)定位原文、版本和适用条件，指出支持程度并给出有据的措辞 | 证据不足时缩小论断，或继续查找能区分说法的资料 |
 | “这个词怎么译？英文有没有说过头？” | [译读与中英核对](workflows/literature-translation-grounding.md)对照专业含义、否定、数值归属、条件和推断强度，分开译文与解释 | 忠实译读和改写供投稿的用途不同，可指定其中一项 |
 | “这些论文怎么整理，哪些值得细读？” | [获取原文](workflows/instsci-paper-retrieval-workflow.md)和[整理文库](workflows/instsci-to-zotero-import-workflow.md)先查可访问材料、去重、说明取舍，列出可读全文和待补原件 | 是否写入文库，以及目标集合和变更范围 |
-| “这组结果怎样画才看得清？” | [科研绘图](workflows/civil-visuals.md)围绕要判断的差别并排展示有实质差异的可行画法，标出各自能看清和会遗漏的内容 | 可多选。整图与子图按实际占幅精修，已有指定画法可直接做 |
+| “这组结果怎样画才看得清？” | [科研绘图](workflows/civil-visuals.md)围绕要判断的差别并排展示有实质差异的可行画法，标出各自能看清和会遗漏的内容 | 可多选或直接指定画法。独立子图按实际占幅排版，另附[元素名称图](workflows/figure-panels.md)，可指名修改图例、刻度、引线等 |
 | “导师批注和几版 Word 稿怎么合？” | [版本梳理](workflows/project-and-draft-management.md)先定位在编稿，再按[Word 修订](workflows/docx-ooxml-editing.md)处理副本、批注、公式和交叉引用 | 两份稿对同一结论有实质分歧时，给出差异和推荐依据 |
 | “准备送审，还缺什么？” | [送审核查](workflows/thesis-format-audit.md)按当前要求给出问题位置和修复建议。若也要审内容，另查结论、图表、引文和跨章一致性 | 哪一份是拟送审稿，是否只做检查或另做修改副本 |
 

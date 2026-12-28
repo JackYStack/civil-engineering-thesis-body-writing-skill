@@ -1,0 +1,1003 @@
+{
+  "GB": {
+    "kind": "题录",
+    "title": "国家标准全文公开系统 · GB/T 5271.13—2008",
+    "at": "信息技术 词汇 第13部分 计算机图形",
+    "scope": "核对现行版本与标准名称。此处未取得全文，不据此指定条号。",
+    "url": "https://openstd.samr.gov.cn/bzgk/std/newGbInfo?hcno=83232AF010E983334D48A02160731C07"
+  },
+  "HIS": {
+    "kind": "历史标准",
+    "title": "GB 5271.13—1988《数据处理词汇 计算机图形》历史扫描",
+    "at": "13.02.09 显示元素、图元、输出原语",
+    "scope": "核对中文历史词义。不能用旧条号代替现行标准。",
+    "url": "https://msckobe.com/links/graphics/gbt5271.pdf#page=2"
+  },
+  "ECK": {
+    "kind": "专著",
+    "title": "David J. Eck · Introduction to Computer Graphics",
+    "at": "§1.1 Painting and Drawing",
+    "scope": "图形原语、几何描述与像素的差异。",
+    "url": "https://math.hws.edu/graphicsbook/c1/s1.html"
+  },
+  "EGL": {
+    "kind": "专著",
+    "title": "David J. Eck · Introduction to Computer Graphics",
+    "at": "Glossary",
+    "scope": "几何变换、纹理、观察、投影和栅格术语。",
+    "url": "https://math.hws.edu/graphicsbook/glossary.html"
+  },
+  "SVG": {
+    "kind": "规范",
+    "title": "W3C · SVG 2",
+    "at": "Basic Shapes",
+    "scope": "矩形、圆、椭圆、线、折线和多边形。",
+    "url": "https://www.w3.org/TR/SVG2/shapes.html"
+  },
+  "PATH": {
+    "kind": "规范",
+    "title": "W3C · SVG 2",
+    "at": "Paths",
+    "scope": "路径、子路径、曲线、圆弧和闭合。",
+    "url": "https://www.w3.org/TR/SVG2/paths.html"
+  },
+  "PAINT": {
+    "kind": "规范",
+    "title": "W3C · SVG 2",
+    "at": "Painting",
+    "scope": "描边、填充、端帽、节点连接与标记。",
+    "url": "https://www.w3.org/TR/SVG2/painting.html"
+  },
+  "STRUCT": {
+    "kind": "规范",
+    "title": "W3C · SVG 2",
+    "at": "Document Structure",
+    "scope": "分组、复用、描述和绘制层次。",
+    "url": "https://www.w3.org/TR/SVG2/struct.html"
+  },
+  "TEXT": {
+    "kind": "规范",
+    "title": "W3C · SVG 2",
+    "at": "Text",
+    "scope": "字形、基线、锚点与行内文字。",
+    "url": "https://www.w3.org/TR/SVG2/text.html"
+  },
+  "EMBED": {
+    "kind": "规范",
+    "title": "W3C · SVG 2",
+    "at": "Embedded Content",
+    "scope": "图像嵌入与纵横比。",
+    "url": "https://www.w3.org/TR/SVG2/embedded.html"
+  },
+  "TRANS": {
+    "kind": "规范",
+    "title": "W3C · SVG 2",
+    "at": "Coordinate Systems, Transformations and Units",
+    "scope": "视口、局部坐标、单位与变换。",
+    "url": "https://www.w3.org/TR/SVG2/coords.html"
+  },
+  "GRAD": {
+    "kind": "规范",
+    "title": "W3C · SVG 2",
+    "at": "Paint Servers",
+    "scope": "渐变、颜色停止点与图案。",
+    "url": "https://www.w3.org/TR/SVG2/pservers.html"
+  },
+  "MASK": {
+    "kind": "规范",
+    "title": "W3C · CSS Masking Module Level 1",
+    "at": "Clipping paths / masking",
+    "scope": "区分裁剪和透明度遮罩。",
+    "url": "https://www.w3.org/TR/css-masking-1/"
+  },
+  "WCAG": {
+    "kind": "规范",
+    "title": "W3C · WCAG 2.2",
+    "at": "1.4.1 Use of Color",
+    "scope": "借鉴辨识原则，网页指标和印刷标准分开处理。",
+    "url": "https://www.w3.org/TR/WCAG22/"
+  },
+  "ALT": {
+    "kind": "手册",
+    "title": "W3C WAI · Images Tutorial",
+    "at": "Complex Images",
+    "scope": "简短替代文字和详细描述。",
+    "url": "https://www.w3.org/WAI/tutorials/images/complex/"
+  },
+  "GRAM": {
+    "kind": "专著目录",
+    "title": "Leland Wilkinson · The Grammar of Graphics, 2nd ed.",
+    "at": "Springer 2005，ISBN 9780387245447，Geometry / Coordinates / Guides",
+    "scope": "用于核对学科框架，具体释义另据可读章节。",
+    "url": "https://books.google.com/books/about/The_Grammar_of_Graphics.html?id=_kRX4LoFfGQC"
+  },
+  "LAYER": {
+    "kind": "论文",
+    "title": "Hadley Wickham · A Layered Grammar of Graphics",
+    "at": "图层、统计变换、比例映射与坐标",
+    "scope": "数据、映射和几何对象各有所指。",
+    "url": "https://vita.had.co.nz/papers/layered-grammar.pdf#page=1"
+  },
+  "GGP": {
+    "kind": "专著",
+    "title": "Wickham、Navarro、Pedersen · ggplot2, 3e 在线稿",
+    "at": "Mastering the grammar",
+    "scope": "图形语法中的数据、尺度、图层、分面和主题。",
+    "url": "https://ggplot2-book.org/mastery.html"
+  },
+  "GEO": {
+    "kind": "专著",
+    "title": "ggplot2, 3e 在线稿",
+    "at": "Individual geoms",
+    "scope": "单个标记、几何对象与数据行的关系。",
+    "url": "https://ggplot2-book.org/individual-geoms.html"
+  },
+  "COLL": {
+    "kind": "专著",
+    "title": "ggplot2, 3e 在线稿",
+    "at": "Collective geoms",
+    "scope": "组、顺序、线和多边形的对应关系。",
+    "url": "https://ggplot2-book.org/collective-geoms.html"
+  },
+  "GUIDE": {
+    "kind": "专著",
+    "title": "ggplot2, 3e 在线稿",
+    "at": "Scales and guides",
+    "scope": "尺度训练与图例、坐标轴的解读。",
+    "url": "https://ggplot2-book.org/scales-guides.html"
+  },
+  "NOTE": {
+    "kind": "专著",
+    "title": "ggplot2, 3e 在线稿",
+    "at": "Annotations",
+    "scope": "标注、参考线和文字图层。",
+    "url": "https://ggplot2-book.org/annotations.html"
+  },
+  "COORD": {
+    "kind": "专著",
+    "title": "ggplot2, 3e 在线稿",
+    "at": "Coordinate systems",
+    "scope": "区分坐标变换与尺度变换。",
+    "url": "https://ggplot2-book.org/coord.html"
+  },
+  "LAY": {
+    "kind": "专著",
+    "title": "ggplot2, 3e 在线稿",
+    "at": "Arranging plots",
+    "scope": "图版、对齐及嵌套。",
+    "url": "https://ggplot2-book.org/arranging-plots.html"
+  },
+  "VAD": {
+    "kind": "专著",
+    "title": "Tamara Munzner · Visualization Analysis and Design",
+    "at": "第 5 章 Marks and Channels 及作者课件",
+    "scope": "标记与视觉通道，辨别属性的作用。",
+    "url": "https://www.cs.ubc.ca/~tmm/vadbook/"
+  },
+  "NET": {
+    "kind": "作者课件",
+    "title": "Tamara Munzner · Visualization Analysis and Design",
+    "at": "Arrange Networks and Trees",
+    "scope": "节点、连接、包含关系和矩阵表达。",
+    "url": "https://www.cs.ubc.ca/~tmm/talks/vad/VAD-networks-4x4.pdf#page=1"
+  },
+  "BERT": {
+    "kind": "专著节选",
+    "title": "Jacques Bertin · Semiology of Graphics",
+    "at": "Diagrams, Networks, Maps 出版社节选",
+    "scope": "平面定位与视觉变量，兼顾地图和图表。",
+    "url": "https://www.esri.com/content/dam/esrisites/en-us/esri-press/book-pages/sample-page/semiology-graphics-diagrams-networks-maps.pdf#page=3"
+  },
+  "AES": {
+    "kind": "专著",
+    "title": "Claus O. Wilke · Fundamentals of Data Visualization",
+    "at": "Visualizing data: Mapping data onto aesthetics",
+    "scope": "区分变量映射与固定外观。",
+    "url": "https://clauswilke.com/dataviz/aesthetic-mapping.html"
+  },
+  "AX": {
+    "kind": "专著",
+    "title": "Claus O. Wilke · Fundamentals of Data Visualization",
+    "at": "Coordinate systems and axes",
+    "scope": "线性、对数、坐标比例和投影。",
+    "url": "https://clauswilke.com/dataviz/coordinate-systems-axes.html"
+  },
+  "CAP": {
+    "kind": "专著",
+    "title": "Claus O. Wilke · Fundamentals of Data Visualization",
+    "at": "Figure titles, captions, and tables",
+    "scope": "题名、图说和表格分工。中文名称按所在文稿处理。",
+    "url": "https://clauswilke.com/dataviz/figure-titles-captions.html"
+  },
+  "PANEL": {
+    "kind": "专著",
+    "title": "Claus O. Wilke · Fundamentals of Data Visualization",
+    "at": "Multi-panel figures",
+    "scope": "小多图、复合图与跨幅比较。",
+    "url": "https://clauswilke.com/dataviz/multi-panel-figures.html"
+  },
+  "HIST": {
+    "kind": "专著",
+    "title": "Claus O. Wilke · Fundamentals of Data Visualization",
+    "at": "Histograms and density plots",
+    "scope": "区分组距、频数与概率密度。",
+    "url": "https://clauswilke.com/dataviz/histograms-density-plots.html"
+  },
+  "TYPES": {
+    "kind": "专著",
+    "title": "Claus O. Wilke · Fundamentals of Data Visualization",
+    "at": "Directory of visualizations",
+    "scope": "按读图任务分图类。该目录不直接决定项目选图。",
+    "url": "https://clauswilke.com/dataviz/directory-of-visualizations.html"
+  },
+  "OVER": {
+    "kind": "专著",
+    "title": "Claus O. Wilke · Fundamentals of Data Visualization",
+    "at": "Handling overlapping points",
+    "scope": "遮挡、透明度和位置扰动。",
+    "url": "https://clauswilke.com/dataviz/overlapping-points.html"
+  },
+  "UNC": {
+    "kind": "专著",
+    "title": "Claus O. Wilke · Fundamentals of Data Visualization",
+    "at": "Visualizing uncertainty",
+    "scope": "不确定性表示和预测范围。采用带状、分布或文字表达。",
+    "url": "https://clauswilke.com/dataviz/visualizing-uncertainty.html"
+  },
+  "RED": {
+    "kind": "专著",
+    "title": "Claus O. Wilke · Fundamentals of Data Visualization",
+    "at": "Redundant coding",
+    "scope": "用不同视觉通道表达同一身份。",
+    "url": "https://clauswilke.com/dataviz/redundant-coding.html"
+  },
+  "CLR": {
+    "kind": "专著",
+    "title": "Claus O. Wilke · Fundamentals of Data Visualization",
+    "at": "Color scales",
+    "scope": "定性、顺序和发散映射。",
+    "url": "https://clauswilke.com/dataviz/color-basics.html"
+  },
+  "BOX": {
+    "kind": "手册",
+    "title": "NIST/SEMATECH · e-Handbook of Statistical Methods",
+    "at": "§1.3.3.7 Box Plot",
+    "scope": "中位数、四分位与须线定义依算法而异。",
+    "url": "https://www.itl.nist.gov/div898/handbook/eda/section3/boxplot.htm"
+  },
+  "STAT": {
+    "kind": "手册",
+    "title": "NIST/SEMATECH · e-Handbook of Statistical Methods",
+    "at": "§1.3.3.14 Histogram",
+    "scope": "频数和归一化方式。",
+    "url": "https://www.itl.nist.gov/div898/handbook/eda/section3/histogra.htm"
+  },
+  "SCT": {
+    "kind": "手册",
+    "title": "NIST/SEMATECH · e-Handbook of Statistical Methods",
+    "at": "§1.3.3.26 Scatter Plot",
+    "scope": "响应、解释变量与散点结构。",
+    "url": "https://www.itl.nist.gov/div898/handbook/eda/section3/scatterp.htm"
+  },
+  "ART": {
+    "kind": "手册",
+    "title": "Matplotlib · Artist tutorial",
+    "at": "Primitives / Containers",
+    "scope": "图元、画布与容器在绘图库中的层级。",
+    "url": "https://matplotlib.org/stable/tutorials/artists.html"
+  },
+  "VEGA": {
+    "kind": "手册",
+    "title": "Vega · Marks",
+    "at": "Mark types / encoding",
+    "scope": "弧、线、面、规则线、字、符号及组。",
+    "url": "https://vega.github.io/vega/docs/marks/"
+  },
+  "AXES": {
+    "kind": "手册",
+    "title": "Matplotlib · Introduction to Axes",
+    "at": "Parts of an Axes",
+    "scope": "Axes 与 Axis，以及组成元素。",
+    "url": "https://matplotlib.org/stable/users/explain/axes/axes_intro.html"
+  },
+  "LEG": {
+    "kind": "手册",
+    "title": "Matplotlib · Legend guide",
+    "at": "Legend entry / key / label / handle",
+    "scope": "区分图例项、样符、标签与源对象。",
+    "url": "https://matplotlib.org/stable/users/explain/axes/legend_guide.html"
+  },
+  "ANN": {
+    "kind": "手册",
+    "title": "Matplotlib · Annotations",
+    "at": "xy / xytext / arrowprops",
+    "scope": "定位点、标注文字、箭头和坐标空间。",
+    "url": "https://matplotlib.org/stable/users/explain/text/annotations.html"
+  },
+  "ARR": {
+    "kind": "手册",
+    "title": "Matplotlib · Arranging multiple Axes",
+    "at": "GridSpec / layout",
+    "scope": "格子、子图和嵌套。",
+    "url": "https://matplotlib.org/stable/users/explain/axes/arranging_axes.html"
+  },
+  "INSET": {
+    "kind": "手册",
+    "title": "Matplotlib · indicate_inset_zoom",
+    "at": "Rectangle / connectors",
+    "scope": "放大视域和连接线。",
+    "url": "https://matplotlib.org/stable/api/_as_gen/matplotlib.axes.Axes.indicate_inset_zoom.html"
+  },
+  "TICK": {
+    "kind": "手册",
+    "title": "Matplotlib · ticker",
+    "at": "Locators / Formatters",
+    "scope": "刻度位置与显示文本分开。",
+    "url": "https://matplotlib.org/stable/api/ticker_api.html"
+  },
+  "MAPC": {
+    "kind": "手册",
+    "title": "Matplotlib · Choosing Colormaps",
+    "at": "类别和明度",
+    "scope": "色图选择与灰度可辨性。",
+    "url": "https://matplotlib.org/stable/users/explain/colors/colormaps.html"
+  },
+  "CB": {
+    "kind": "手册",
+    "title": "Matplotlib · colorbar",
+    "at": "Colorbar / mappable / orientation / extend",
+    "scope": "色标取得哪个图层的映射及越界。",
+    "url": "https://matplotlib.org/stable/api/colorbar_api.html"
+  },
+  "PV": {
+    "kind": "手册",
+    "title": "ParaView Guide",
+    "at": "§2 Color maps and transfer functions",
+    "scope": "范围重设、图例、缺值和预设。",
+    "url": "https://docs.paraview.org/en/v5.8/ReferenceManual/colorMapping.html"
+  },
+  "VTK": {
+    "kind": "专著",
+    "title": "The Visualization Toolkit · VTK Book",
+    "at": "第 6 章 Fundamental Algorithms",
+    "scope": "散标量、向量、张量、等值、符号和流线。",
+    "url": "https://examples.vtk.org/site/VTKBook/06Chapter6/"
+  },
+  "CN": {
+    "kind": "教材",
+    "title": "清华大学出版社《工程制图》试读",
+    "at": "第 1 章，图 1-10",
+    "scope": "一个尺寸的四类组成和各自作用。",
+    "url": "https://www.tup.tsinghua.edu.cn/upload/books/yz/051677-01.pdf#page=8"
+  },
+  "LINE": {
+    "kind": "教材",
+    "title": "清华大学出版社制图教材试读",
+    "at": "第 1 章，图线型式与主要用途表",
+    "scope": "线型、轮廓、中心线和断裂边界的关系。",
+    "url": "https://www.tup.tsinghua.edu.cn/upload/books/yz/084051-01.pdf#page=5"
+  },
+  "SEC": {
+    "kind": "教材",
+    "title": "清华大学出版社 CAD 建筑制图教材试读",
+    "at": "第 3 章，图 3-16、3-17",
+    "scope": "索引、剖切位置及观察方向。",
+    "url": "https://www.tup.tsinghua.edu.cn/upload/books/yz/074943-01.pdf#page=10"
+  },
+  "ISO": {
+    "kind": "标准术语",
+    "title": "ISO 129-1:2018",
+    "at": "公开术语与范围",
+    "scope": "技术产品尺寸标注术语。具体图样按所用专业标准。",
+    "url": "https://www.iso.org/obp/ui?_escaped_fragment_=iso%3Astd%3Aiso%3A129%3A-1%3Aed-2%3Av1%3Aen"
+  },
+  "BLD": {
+    "kind": "题录",
+    "title": "住房城乡建设部公告 · GB/T 50001—2017",
+    "at": "房屋建筑制图统一标准发布公告",
+    "scope": "用于查找对应标准，公告不作具体图线数值依据。",
+    "url": "https://www.mohurd.gov.cn/gongkai/zc/wjk/art/2018/art_17339_234638.html"
+  },
+  "DIM": {
+    "kind": "手册",
+    "title": "Autodesk · AutoCAD",
+    "at": "About the Parts of a Dimension",
+    "scope": "尺寸线、线端、尺寸文字、界线、中心标记。",
+    "url": "https://help.autodesk.com/cloudhelp/2025/ENU/AutoCAD-MAC-Core/files/GUID-EEC547BD-477F-4FA8-9831-A3AC3BE80F92.htm"
+  },
+  "CAD": {
+    "kind": "教材",
+    "title": "BCcampus · Introduction to Drafting and AutoCAD 2D",
+    "at": "Dimensioning — Part 1",
+    "scope": "尺寸标注、定位和量取。",
+    "url": "https://pressbooks.bccampus.ca/autocad/chapter/dimensioning-part-1/"
+  },
+  "VIEW": {
+    "kind": "教材",
+    "title": "BCcampus · Introduction to Drafting and AutoCAD 2D",
+    "at": "Module 27 Multiview Drawings",
+    "scope": "多面投影及视图间对齐。",
+    "url": "https://pressbooks.bccampus.ca/autocad/chapter/multiview-drawings/"
+  },
+  "FREE": {
+    "kind": "教材",
+    "title": "Engineering Statics: Open and Interactive",
+    "at": "Free-Body Diagrams",
+    "scope": "受力体、外力、支座与约束反力。",
+    "url": "https://engineeringstatics.org/Chapter_05-free-body-diagrams.html"
+  },
+  "LOAD": {
+    "kind": "教材",
+    "title": "Engineering Statics: Open and Interactive",
+    "at": "Distributed Loads",
+    "scope": "分布力与等效合力。",
+    "url": "https://engineeringstatics.org/distributed-loads.html"
+  },
+  "INT": {
+    "kind": "教材",
+    "title": "Engineering Statics: Open and Interactive",
+    "at": "Shear and Moment Diagrams",
+    "scope": "内力正号、截面位置和跳变。",
+    "url": "https://engineeringstatics.org/VM_diagrams.html"
+  },
+  "BEAM": {
+    "kind": "教材",
+    "title": "Engineering Statics: Open and Interactive",
+    "at": "Relations between Loading, Shear and Moment",
+    "scope": "斜率与面积的对应关系。",
+    "url": "https://engineeringstatics.org/VM_relations.html"
+  },
+  "BEND": {
+    "kind": "教材",
+    "title": "Strength of Materials",
+    "at": "第 9 章 Bending Loads",
+    "scope": "截面弯曲、挠曲和正应力分布。",
+    "url": "https://engineeringmechanicsoer.github.io/StrengthBook/Chapter%209.html"
+  },
+  "STR": {
+    "kind": "教材",
+    "title": "OpenStax · University Physics Volume 1",
+    "at": "§12.3 Stress, Strain, and Elastic Modulus",
+    "scope": "应力应变的量、方向和单位。",
+    "url": "https://openstax.org/books/university-physics-volume-1/pages/12-3-stress-strain-and-elastic-modulus"
+  },
+  "FE": {
+    "kind": "手册",
+    "title": "Abaqus · Results averaging",
+    "at": "Understanding result averaging",
+    "scope": "积分点到节点的外推与平均。",
+    "url": "https://docs.software.vt.edu/abaqusv2025/English/SIMACAECAERefMap/simacae-c-resconceptaverage.htm"
+  },
+  "SYM": {
+    "kind": "手册",
+    "title": "Abaqus · Symbol plots",
+    "at": "Symbol plots",
+    "scope": "矢量和张量的符号显示。",
+    "url": "https://docs.software.vt.edu/abaqusv2025/English/SIMACAEGSARefMap/simagsa-t-symbolplots.htm"
+  },
+  "DEFORM": {
+    "kind": "手册",
+    "title": "Abaqus · Visualization",
+    "at": "动态结果后处理，变形比例",
+    "scope": "显示倍数和真实位移。",
+    "url": "https://docs.software.vt.edu/abaqusv2025/English/SIMACAEGSARefMap/simagsa-c-ctmpostprocessdyn.htm"
+  },
+  "FN": {
+    "kind": "手册",
+    "title": "Abaqus · Node Definition",
+    "at": "节点的定义和坐标",
+    "scope": "节点号、局部定义与坐标。",
+    "url": "https://docs.software.vt.edu/abaqusv2025/English/SIMACAEMODRefMap/simamod-c-node.htm"
+  },
+  "FBC": {
+    "kind": "手册",
+    "title": "Abaqus/CAE · Prescribed conditions",
+    "at": "Symbols used to represent prescribed conditions",
+    "scope": "载荷、位移和约束符号。",
+    "url": "https://docs.software.vt.edu/abaqusv2026/English/SIMACAECAERefMap/simacae-c-appgraphicallbi.htm"
+  },
+  "FCT": {
+    "kind": "手册",
+    "title": "Abaqus · Surface Variables",
+    "at": "CPRESS / COPEN / CSLIP 等",
+    "scope": "接触面场量依变量定义解读。",
+    "url": "https://docs.software.vt.edu/abaqusv2026/English/SIMACAEOUTRefMap/simaout-c-exp-surfacevariables.htm"
+  },
+  "IMG": {
+    "kind": "论文",
+    "title": "Schmied 等 · Community-developed checklists for publishing images and image analyses",
+    "at": "图像标注、比例尺、显示设置与图说",
+    "scope": "借鉴成像发表方法，土木试验仍取自身标定。",
+    "url": "https://pmc.ncbi.nlm.nih.gov/articles/PMC10922596/"
+  },
+  "PIX": {
+    "kind": "手册",
+    "title": "ImageJ · Analyze",
+    "at": "Set Scale",
+    "scope": "已知距离、像素数及像素长宽比。",
+    "url": "https://imagej.net/ij/docs/menus/analyze"
+  },
+  "GIS": {
+    "kind": "手册",
+    "title": "Esri · ArcGIS Pro",
+    "at": "Layouts",
+    "scope": "地图框、图例、指北针、比例尺和格网。",
+    "url": "https://pro.arcgis.com/en/pro-app/3.6/help/layouts/layouts-in-arcgis-pro.htm"
+  },
+  "GS": {
+    "kind": "手册",
+    "title": "Esri · ArcGIS Pro",
+    "at": "Symbols",
+    "scope": "点、线、面符号和符号图层。",
+    "url": "https://pro.arcgis.com/en/pro-app/2.9/help/mapping/layer-properties/symbols.htm"
+  },
+  "FLOW": {
+    "kind": "题录",
+    "title": "ISO 5807:1985",
+    "at": "流程图与网络图符号的适用范围",
+    "scope": "只作标准检索入口，不从摘要推演标准图例。",
+    "url": "https://www.iso.org/standard/11955.html"
+  },
+  "MER": {
+    "kind": "手册",
+    "title": "Mermaid · Flowcharts",
+    "at": "Node shapes / links / subgraphs",
+    "scope": "流程节点、连接、分组与方向。",
+    "url": "https://mermaid.js.org/syntax/flowchart.html?id=flowcharts-basic-syntax"
+  },
+  "DIR": {
+    "kind": "手册",
+    "title": "Graphviz · dir",
+    "at": "forward / back / both / none",
+    "scope": "图中箭头方向可以和语句顺序不同。",
+    "url": "https://graphviz.org/docs/attrs/dir/"
+  },
+  "EDGE": {
+    "kind": "手册",
+    "title": "Graphviz · Edge Attributes",
+    "at": "head / tail / port / label",
+    "scope": "边、端口、边标签、线端属性。",
+    "url": "https://graphviz.org/docs/edges/"
+  },
+  "PUB": {
+    "kind": "出版指南",
+    "title": "Nature · Research Figures Guide",
+    "at": "Preparing figures: our specifications",
+    "scope": "参考成图、文本和印刷检查。刊物规格限该刊。",
+    "url": "https://research-figure-guide.nature.com/figures/preparing-figures-our-specifications/"
+  },
+  "SI": {
+    "kind": "计量手册",
+    "title": "BIPM · SI Brochure, 9th ed.",
+    "at": "第 5 章，量、数和单位的书写",
+    "scope": "量值、单位和量符号分开。",
+    "url": "https://www.bipm.org/documents/20126/41483022/SI-Brochure-9.pdf/fcf090b2-04e6-88cc-1149-c3e029ad8232?download=true&t=1780473476314&version=6.1#page=146"
+  },
+  "HATCH": {
+    "kind": "教材",
+    "title": "BCcampus · Introduction to Drafting and AutoCAD 2D",
+    "at": "Module 32 Hatching",
+    "scope": "区域边界、图案方向与缩放。",
+    "url": "https://pressbooks.bccampus.ca/autocad/chapter/hatching/"
+  },
+  "PLAN": {
+    "kind": "教材",
+    "title": "清华大学出版社《AutoCAD 2024 中文版园林景观设计》试读",
+    "at": "总平面与建筑平面制图步骤",
+    "scope": "定位轴线、标高、朝向和地形。",
+    "url": "https://www.tup.tsinghua.edu.cn/upload/books/yz/102816-01.pdf#page=24"
+  },
+  "NORM": {
+    "kind": "手册",
+    "title": "Matplotlib · Colormap normalization",
+    "at": "Normalize / LogNorm 等",
+    "scope": "颜色查找前的数据变换。",
+    "url": "https://matplotlib.org/stable/users/explain/colors/colormapnorms.html"
+  },
+  "XY": {
+    "kind": "手册",
+    "title": "Matplotlib · Transformations Tutorial",
+    "at": "data / axes / figure / display",
+    "scope": "数据坐标、轴框分数和显示坐标。",
+    "url": "https://matplotlib.org/stable/users/explain/artists/transforms_tutorial.html"
+  },
+  "REL": {
+    "kind": "专著",
+    "title": "Claus O. Wilke · Fundamentals of Data Visualization",
+    "at": "Visualizing associations",
+    "scope": "配对量、趋势和相关关系。",
+    "url": "https://clauswilke.com/dataviz/visualizing-associations.html"
+  },
+  "FAC": {
+    "kind": "专著",
+    "title": "ggplot2, 3e 在线稿",
+    "at": "Faceting",
+    "scope": "列分面、行分面与独立尺度。",
+    "url": "https://ggplot2-book.org/facet.html"
+  },
+  "GEL": {
+    "kind": "教材",
+    "title": "Flexible GIS Workbook",
+    "at": "§1.8 Add Map Elements",
+    "scope": "附属图件和地图框关系。",
+    "url": "https://mlpp.pressbooks.pub/flexiblegisworkbookpro/chapter/1-8-add-map-elements/"
+  },
+  "CART": {
+    "kind": "教材",
+    "title": "Geographic Information Science",
+    "at": "§3.3 Cartographic Principles",
+    "scope": "地图信息的组织与视觉层次。",
+    "url": "https://pressbooks.pub/gist/chapter/3-3/"
+  },
+  "GPR": {
+    "kind": "教材",
+    "title": "Flexible GIS Workbook",
+    "at": "§1.4 Change the Map Projection",
+    "scope": "地图投影与变形。",
+    "url": "https://mlpp.pressbooks.pub/flexiblegisworkbookpro/chapter/1-4-change-the-map-projection/"
+  },
+  "FACT": {
+    "kind": "手册",
+    "title": "Abaqus/CAE · Scaling deformations",
+    "at": "Deformation scale factor",
+    "scope": "变形倍数要与坐标和位移量区分。",
+    "url": "https://docs.software.vt.edu/abaqusv2026/English/SIMACAECAERefMap/simacae-t-customdeffactorframe.htm"
+  },
+  "CAM": {
+    "kind": "手册",
+    "title": "ParaView · Displaying data",
+    "at": "Render View / camera",
+    "scope": "观察方向与透视、平行投影。",
+    "url": "https://docs.paraview.org/en/v5.9.1/UsersGuide/displayingData.html"
+  },
+  "BOXG": {
+    "kind": "专著",
+    "title": "ggplot2, 3e 在线稿",
+    "at": "Statistical summaries",
+    "scope": "箱线、密度、小提琴、平滑和统计汇总。",
+    "url": "https://ggplot2-book.org/statistical-summaries.html"
+  },
+  "OBS": {
+    "kind": "手册",
+    "title": "Observable Plot",
+    "at": "Marks",
+    "scope": "栅格、矩形、链接、数据单元等标记。",
+    "url": "https://old.observablehq.com/plot/features/marks"
+  },
+  "RES": {
+    "kind": "手册",
+    "title": "NIST/SEMATECH · e-Handbook",
+    "at": "Graphical Residual Analysis",
+    "scope": "残差方向、模型诊断与图示。",
+    "url": "https://www.itl.nist.gov/div898/handbook/pmd/section6/pmd614.htm"
+  },
+  "WORD": {
+    "kind": "手册",
+    "title": "Microsoft Support · Word",
+    "at": "Add, format, or delete captions",
+    "scope": "题注编号与对象的关联。",
+    "url": "https://support.microsoft.com/en-us/word/add-format-or-delete-captions-in-word"
+  },
+  "CROSS": {
+    "kind": "手册",
+    "title": "Microsoft Support · Word",
+    "at": "Create a cross-reference",
+    "scope": "文中引用及其目标。",
+    "url": "https://support.microsoft.com/en-us/word/create-a-cross-reference?ad=us&rs=en-us&ui=en-us"
+  },
+  "BARC": {
+    "kind": "试验报告",
+    "title": "FHWA-HRT-20-005",
+    "at": "大型试件的应变和 LVDT 布置图",
+    "scope": "从工程实图抽取测点编号、位置和方向的对应关系。",
+    "url": "https://www.fhwa.dot.gov/publications/research/infrastructure/structures/bridge/20005/20005.pdf#page=48"
+  },
+  "INST": {
+    "kind": "试验报告",
+    "title": "FHWA-HRT-06-115",
+    "at": "第 4 章，仪器与加载",
+    "scope": "荷载传感器、应变计及位移计的测量对象。",
+    "url": "https://www.fhwa.dot.gov/publications/research/infrastructure/structures/06115/chapt4.cfm"
+  },
+  "CRACK": {
+    "kind": "专业规程",
+    "title": "FHWA · LTBP Protocol FLD-DC-VIC-005",
+    "at": "Concrete—Cracking",
+    "scope": "裂缝位置、方向、宽度和照片的记录。用于识图，不移用检测阈值。",
+    "url": "https://www.fhwa.dot.gov/publications/research/infrastructure/structures/ltbp/16007/049.cfm"
+  },
+  "DIC": {
+    "kind": "专业指南",
+    "title": "iDICs · A Good Practices Guide for Digital Image Correlation",
+    "at": "2018 版，相关计算基本原理",
+    "scope": "图像子区、步长和位移计算。",
+    "url": "https://www.idics.org/guide/DICGoodPracticesGuide_PrintVersion-V5h-181024.pdf#page=18"
+  },
+  "DICP": {
+    "kind": "专业指南",
+    "title": "iDICs · Good Practices Guide",
+    "at": "指南入口与版本",
+    "scope": "标定、成像与应变后处理可回查原指南。",
+    "url": "https://www.idics.org/guide/"
+  },
+  "SOIL": {
+    "kind": "专业指南",
+    "title": "FHWA · Geotechnical Aspects of Pavements",
+    "at": "现场勘察记录表",
+    "scope": "地下水位、观测日期与取样元数据。",
+    "url": "https://www.fhwa.dot.gov/engineering/geotech/pubs/05037/05037.pdf#page=535"
+  },
+  "LOG": {
+    "kind": "专业指南",
+    "title": "FHWA · Drilled Shafts: Construction Procedures and Design Methods",
+    "at": "钻孔柱状记录图例",
+    "scope": "深度、标高、材料图案与样本段。",
+    "url": "https://www.fhwa.dot.gov/engineering/geotech/nhi18024.pdf#page=586"
+  },
+  "ENG": {
+    "kind": "教材",
+    "title": "Open Oregon · Interpretation of Metal Fab Drawings",
+    "at": "图线和剖切示意",
+    "scope": "区分剖面、中心、虚线和尺寸等工程线条。",
+    "url": "https://openoregon.pressbooks.pub/weldsymbols/open/download?type=pdf#page=10"
+  },
+  "GANTT": {
+    "kind": "手册",
+    "title": "Mermaid · Gantt diagrams",
+    "at": "Tasks / milestones / dependencies",
+    "scope": "时间、事件和依赖关系。",
+    "url": "https://mermaid.js.org/syntax/gantt.html"
+  },
+  "STATE": {
+    "kind": "手册",
+    "title": "Mermaid · State diagrams",
+    "at": "States / transitions",
+    "scope": "状态与迁移的关系。",
+    "url": "https://mermaid.js.org/syntax/stateDiagram.html"
+  },
+  "CEL": {
+    "kind": "手册",
+    "title": "Matplotlib · Annotated heatmap",
+    "at": "Matrix and annotations",
+    "scope": "矩阵数据、标签、单元注记与色标。",
+    "url": "https://matplotlib.org/stable/gallery/images_contours_and_fields/image_annotated_heatmap.html?highlight=heatmap"
+  },
+  "PPI": {
+    "kind": "手册",
+    "title": "Adobe · Image resizing",
+    "at": "Image resolution and pixel dimensions",
+    "scope": "像素数、输出尺寸和重采样区别。",
+    "url": "https://helpx.adobe.com/photoshop/kb/advanced-cropping-resizing-resampling-photoshop.html"
+  },
+  "OUTPUT": {
+    "kind": "手册",
+    "title": "Abaqus/CAE · Selecting contact output",
+    "at": "CPRESS、COPEN、CSLIP",
+    "scope": "多接触对显示值的选择。",
+    "url": "https://docs.software.vt.edu/abaqusv2026/English/SIMACAECAERefMap/simacae-c-resvisvariablecontact.htm"
+  },
+  "MAPS": {
+    "kind": "专著",
+    "title": "Claus O. Wilke · Fundamentals of Data Visualization",
+    "at": "Geospatial data",
+    "scope": "地理定位、专题设色与底图。",
+    "url": "https://clauswilke.com/dataviz/geospatial-data.html"
+  },
+  "PROP": {
+    "kind": "专著",
+    "title": "Claus O. Wilke · Fundamentals of Data Visualization",
+    "at": "Visualizing proportions",
+    "scope": "部分与整体的表达。",
+    "url": "https://clauswilke.com/dataviz/visualizing-proportions.html"
+  },
+  "TREND": {
+    "kind": "专著",
+    "title": "Claus O. Wilke · Fundamentals of Data Visualization",
+    "at": "Visualizing trends",
+    "scope": "随时间或有序变量的趋势。",
+    "url": "https://clauswilke.com/dataviz/visualizing-trends.html"
+  },
+  "TREE": {
+    "kind": "专著",
+    "title": "Claus O. Wilke · Fundamentals of Data Visualization",
+    "at": "Visualizing nested proportions",
+    "scope": "层级分区、嵌套占比。",
+    "url": "https://clauswilke.com/dataviz/nested-proportions.html"
+  },
+  "USGS": {
+    "kind": "地质图例",
+    "title": "USGS · Geologic Map Symbols",
+    "at": "Contacts / faults / strike and dip",
+    "scope": "地质线与产状符号的读法以对应图例为准。",
+    "url": "https://pubs.usgs.gov/a/09/report.pdf#page=2"
+  },
+  "CHOR": {
+    "kind": "手册",
+    "title": "Esri · Graduated colors",
+    "at": "分类和归一化",
+    "scope": "设色单元、归一化和等级断点。",
+    "url": "https://pro.arcgis.com/en/pro-app/2.8/help/mapping/layer-properties/graduated-colors.htm"
+  },
+  "DOTS": {
+    "kind": "手册",
+    "title": "Esri · Dot density",
+    "at": "Dot value and placement",
+    "scope": "点密度图的点值和空间含义。",
+    "url": "https://pro.arcgis.com/en/pro-app/3.5/help/mapping/layer-properties/dot-density.htm"
+  },
+  "TIK": {
+    "kind": "手册",
+    "title": "PGF / TikZ Manual",
+    "at": "Arrows",
+    "scope": "线端、箭头形状和路径缩短。",
+    "url": "https://tikz.dev/tikz-arrows"
+  },
+  "CHAIN": {
+    "kind": "手册",
+    "title": "AutoCAD · Baseline and Continued Dimensions",
+    "at": "About Creating Baseline and Continued Dimensions",
+    "scope": "区分共基准与接续取尺寸。",
+    "url": "https://help.autodesk.com/cloudhelp/2026/ENU/AutoCAD-MAC-Core/files/GUID-A930ACED-271A-4B53-A800-280717C14F88.htm"
+  },
+  "DTYPE": {
+    "kind": "手册",
+    "title": "AutoCAD · Dimensions",
+    "at": "About the Types of Dimensions",
+    "scope": "线性、角度、径向及直径等尺寸对象。",
+    "url": "https://help.autodesk.com/view/ACD/2026/ENU/?guid=GUID-9A8AB1F2-4754-444C-B90D-CD3F2FC8A3E0"
+  },
+  "HYS": {
+    "kind": "手册",
+    "title": "OpenSees · Hysteretic Material",
+    "at": "正负包络、捏拢、损伤与卸载",
+    "scope": "借鉴符号与参数含义，具体试验的骨架提取另按试验规程。",
+    "url": "https://opensees.github.io/OpenSeesDocumentation/user/manual/material/uniaxialMaterials/Hysteretic.html"
+  },
+  "HYP": {
+    "kind": "手册",
+    "title": "OpenSees · HystereticSM Material",
+    "at": "backbone / pinching / degradation",
+    "scope": "区别模型输入和观测路径。",
+    "url": "https://opensees.github.io/OpenSeesDocumentation/user/manual/material/uniaxialMaterials/HystereticSM.html"
+  },
+  "LS": {
+    "kind": "试验报告",
+    "title": "FHWA-HRT-20-005",
+    "at": "小尺度剪力钉静载试验 load–slip 图",
+    "scope": "仅用于识别加载和滑移读数，材料不同，承载力不移用。",
+    "url": "https://www.fhwa.dot.gov/publications/research/infrastructure/structures/bridge/20005/20005.pdf#page=121"
+  },
+  "RB": {
+    "kind": "图纸",
+    "title": "FHWA · Guide for Bridge Curb/Rail and Approach Treatment",
+    "at": "桥面配筋布置的平面与尺寸",
+    "scope": "识别钢筋位置和间距，数值只适用原图。",
+    "url": "https://highways.fhwa.dot.gov/sites/fhwa.dot.gov/files/bridge-curb-railing-approach-treatment-final-guide.pdf#page=63"
+  },
+  "TABLE": {
+    "kind": "手册",
+    "title": "Microsoft Learn · Working with WordprocessingML tables",
+    "at": "表、行、单元格与属性",
+    "scope": "用于定位文稿中的图版部件，图名行的安排由项目决定。",
+    "url": "https://learn.microsoft.com/en-us/office/open-xml/word/working-with-wordprocessingml-tables"
+  },
+  "WRAP": {
+    "kind": "手册",
+    "title": "Microsoft Support · Wrap text around a picture",
+    "at": "文字环绕与行内定位",
+    "scope": "理解行内、浮动和锚定方式。",
+    "url": "https://support.microsoft.com/en-us/word/training/wrap-text-around-a-picture-in-word"
+  },
+  "GRID": {
+    "kind": "手册",
+    "title": "Microsoft Support · Gridlines for tables",
+    "at": "在文稿中显示或隐藏表格网格线",
+    "scope": "区分用于编辑定位的网格和实际打印框线。",
+    "url": "https://support.microsoft.com/en-au/word/show-or-hide-gridlines-for-all-tables-in-a-document"
+  },
+  "MARK": {
+    "kind": "手册",
+    "title": "Matplotlib · Marker reference",
+    "at": "Filled / unfilled markers",
+    "scope": "核对点形及填充方式，具体所指取自本图图例。",
+    "url": "https://matplotlib.org/stable/gallery/lines_bars_and_markers/marker_reference.html"
+  },
+  "EDGEQ": {
+    "kind": "工程实例",
+    "title": "FHWA · LRFD Design Example for Steel Girder Superstructure Bridge",
+    "at": "算例中螺栓中心至板边的距离",
+    "scope": "借鉴从中心至指定边的量法，夹心墙板取本图点位与边界，不套用螺栓间距限值。",
+    "url": "https://www.fhwa.dot.gov/bridge/lrfd/fhwanhi04041_steel.pdf#page=252"
+  },
+  "OPEN": {
+    "kind": "教材",
+    "title": "清华大学出版社建筑装饰制图试读",
+    "at": "平面图中门窗洞口的边界",
+    "scope": "视图决定洞边线出现的位置，不把顶棚镜像图的视向照搬到墙板图。",
+    "url": "https://www.tup.tsinghua.edu.cn/upload/books/yz/092325-01.pdf#page=19"
+  },
+  "XYD": {
+    "kind": "手册",
+    "title": "Abaqus · X–Y data",
+    "at": "What is an X–Y data object and what is an X–Y plot",
+    "scope": "按配对数据形成轨迹，再核实横坐标的实际含义。",
+    "url": "https://docs.software.vt.edu/abaqusv2025/English/SIMACAECAERefMap/simacae-c-xypconceptwhatisdata.htm"
+  },
+  "PAGE": {
+    "kind": "手册",
+    "title": "Microsoft Support · Create custom margins",
+    "at": "Word page margins",
+    "scope": "区分页边距、图幅边距和表格内部距离。",
+    "url": "https://support.microsoft.com/en-us/word/create-custom-margins"
+  },
+  "CELL": {
+    "kind": "手册",
+    "title": "Microsoft Support · Resize a table, column, or row",
+    "at": "Cell margins and cell spacing",
+    "scope": "单元格内容区及格间空间。",
+    "url": "https://support.microsoft.com/en-us/word/resize-a-table-column-or-row"
+  },
+  "SUBP": {
+    "kind": "手册",
+    "title": "Matplotlib · Figure.subplots_adjust",
+    "at": "left / right / top / bottom / wspace / hspace",
+    "scope": "画布边距和子图间距的不同参照。",
+    "url": "https://matplotlib.org/stable/api/_as_gen/matplotlib.figure.Figure.subplots_adjust.html"
+  },
+  "KEEP": {
+    "kind": "手册",
+    "title": "Microsoft Support · Keep text together in Word",
+    "at": "Keep with next",
+    "scope": "段落分页控制，图片行和名称行另核表格分页。",
+    "url": "https://support.microsoft.com/en-us/word/keep-text-together-in-word"
+  },
+  "EXCEL": {
+    "kind": "手册",
+    "title": "Microsoft Support · Format elements of a chart",
+    "at": "首段图表部件枚举",
+    "scope": "核对 Excel 图表区、绘图区、坐标轴和数据标签的称谓。",
+    "url": "https://support.microsoft.com/en-us/office/format-elements-of-a-chart"
+  },
+  "ENG2": {
+    "kind": "教材",
+    "title": "Engineering Drawing: Principles and Applications",
+    "at": "§2.2 表 2.1 与图 2.1，书页 15–16",
+    "scope": "图线的形态、用途与图上原名，按书中示例辨认。",
+    "url": "https://api.pageplace.de/preview/DT0400.9781009032292_A45552602/preview-9781009032292_A45552602.pdf#page=33"
+  },
+  "MAP2": {
+    "kind": "教材",
+    "title": "IGNOU · MGGL-004",
+    "at": "Layout，第 95 页附近，地图要素清单",
+    "scope": "从可检索节选核对英文名称，地图版面用法另查专业资料。",
+    "url": "https://egyankosh.ac.in/bitstream/123456789/115217/1/MGGL-004.pdf#page=95"
+  },
+  "CHART": {
+    "kind": "手册",
+    "title": "Microsoft Learn · ChartArea object",
+    "at": "Remarks，二维与三维图表的容器",
+    "scope": "按产品对象模型核对包含关系。图表区和绘图区分开处理。",
+    "url": "https://learn.microsoft.com/en-us/office/vba/api/excel.chartarea-graph-object"
+  },
+  "DATA": {
+    "kind": "手册",
+    "title": "Microsoft Support · Edit titles or data labels in a chart",
+    "at": "标题与数据标签的作用、关联单元格",
+    "scope": "区分整图、坐标轴与单个数据点的说明。",
+    "url": "https://support.microsoft.com/en-us/office/edit-titles-or-data-labels-in-a-chart"
+  },
+  "MPLATE": {
+    "kind": "教材",
+    "title": "The Flexible GIS Workbook for ArcGIS Pro",
+    "at": "§1.8 Add Map Elements",
+    "scope": "地图上的标题、图例、方向、比例与元数据。按用途取舍。",
+    "url": "https://mlpp.pressbooks.pub/flexiblegisworkbookpro/chapter/1-8-add-map-elements/"
+  },
+  "NEAT": {
+    "kind": "辞典",
+    "title": "Esri · GIS Dictionary",
+    "at": "neatline，map design 义项",
+    "scope": "界定地理数据范围的线。",
+    "url": "https://support.esri.com/en-us/gis-dictionary/neatline"
+  }
+}

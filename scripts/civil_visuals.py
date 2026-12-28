@@ -208,23 +208,37 @@ def xy(spec, root, out):
             }
             if kind == "point":
                 stats[key]["repeated_xy"] = len(valid) - len(set(valid))
-        if "group" in spec:
-            ax.legend(
-                frameon=False,
-                ncol=ncol,
-                loc="lower center",
-                columnspacing=1,
-                handletextpad=0.5,
-                handlelength=1.9,
-                borderaxespad=0.20,
-                bbox_to_anchor=(0.5, 1.01),
-                fontsize=8,
-            )
-        issues = geometry(fig)
-        if issues:
-            ax.xaxis.set_major_locator(MaxNLocator(nbins=3))
-            ax.yaxis.set_major_locator(MaxNLocator(nbins=3 if identity else 4))
+        legend_plan = None
+        for attempt in range(2):
+            if attempt:
+                ax.xaxis.set_major_locator(MaxNLocator(nbins=3))
+                ax.yaxis.set_major_locator(MaxNLocator(nbins=3 if identity else 4))
+            if "group" in spec:
+                from figure_layout import apply_legend, compare_legends
+
+                if ax.get_legend():
+                    ax.get_legend().remove()
+                style = dict(
+                    frameon=True, facecolor=ax.get_facecolor(), edgecolor="none",
+                    framealpha=1, fancybox=False, columnspacing=1, handletextpad=0.5,
+                    handlelength=1.9, borderpad=0.2, fontsize=8,
+                )
+                legend_plan = compare_legends(ax, **style)
+                key = legend_plan["proposed"]
+                if key:
+                    placed = apply_legend(ax, legend_plan, key, **style)
+                    legend_plan["chosen"] = placed
+                else:
+                    # Constrained layout reserves a strip above this panel on redraw.
+                    ax.legend(ncol=ncol, loc="lower left", bbox_to_anchor=(0,1.01),
+                              borderaxespad=0.20, **style)
+                    legend_plan["chosen"] = {"key": "outside top", "columns": ncol}
             issues = geometry(fig)
+            if not issues:
+                break
+        if legend_plan:
+            ncol = legend_plan["chosen"]["columns"]
+            lines = math.ceil(len(labels)/ncol) + sum(t.count("\n") for t in labels)
         require(
             not issues, "Increase width, shorten labels or split panels: " + ", ".join(issues[:3])
         )
@@ -250,7 +264,8 @@ def xy(spec, root, out):
         "order": "input",
         "overlaid_series": same,
         "layout": dict(
-            width_mm=width, height_mm=height, font=font, legend_columns=ncol, legend_lines=lines
+            width_mm=width, height_mm=height, font=font, legend_columns=ncol, legend_lines=lines,
+            legend_search=legend_plan
         ),
         "display": display,
     }
@@ -505,6 +520,12 @@ def choices(spec, root, out):
     note = escape(label(spec["note"])) if "note" in spec else ""
     items = spec["options"]
     require(isinstance(items, list) and items, "Provide at least one figure")
+    excluded = re.compile(
+        r"哑铃(?:形|式)?图|^哑铃$|配对点图|双端点连线图|点[线—–-]?区间图|点须图|"
+        r"\b(?:dumb[\s-]*bell|barbell)(?:[\s-]*(?:plot|chart|graph)\b|$)|"
+        r"\b(?:dot|point)[\s-]*(?:and[\s-]*)?(?:whisker|interval)s?\b|\bpointrange\b",
+        re.IGNORECASE,
+    )
     picked = spec.get("selected", [])
     require(isinstance(picked, list), "selected must be a list of existing IDs")
     picked = [label(x) for x in picked]
@@ -514,6 +535,10 @@ def choices(spec, root, out):
         code = label(item["id"])
         require(not any(ch in code for ch in "、,"), "Use a single ID per figure")
         require(code not in sources, f"Duplicate figure ID: {code}")
+        require(
+            not excluded.search(label(item["name"])),
+            f"{code}: 已排除这种画法，请改用能回答原问题的其他表达。",
+        )
         name, focus, limit = [escape(label(item[k])) for k in ("name", "focus", "limit")]
         path = Path(label(item["file"]))
         require(not path.is_absolute() and not path.drive, f"{code}: supply a relative preview path")

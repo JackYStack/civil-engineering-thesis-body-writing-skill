@@ -39,6 +39,8 @@ description: Use for civil engineering research, data checks, thesis and journal
 
 核对荷载与挠度、双通道先后或夹心墙板机理时，按[科研计算与验证](references/workflows/pcsp-calculation.md)调用本技能内置的 [pcsp.py](scripts/pcsp.py)。新材料直接核读，复做课题归档时指定项目目录。需要专业复核或独立首答时，把原问与可见证据交给项目中的 Research Agent（`research_agent`），按返回的条件、读数及未决分歧组织正文。跨处引用的定量判断用[引用复核](scripts/research_claims.py)逐项对照。不给常规修改增加代理或记录负担。
 
+解释、数值与稿件分别验收。先把原问中的测量对象、证据等级、目标量和交付位置落实到取数。跨采集系统先核对试件和事件。能区分解释的观测组合未必能解出每个分量。单调历程下预测重合时，从共同前提推导改变路径后的分歧。给出能改判的条件及在原授权下可行的方案。
+
 ## 选择任务
 
 查英汉术语，或起草、校对、审查受力、试验、计算与设计文字时，按[力学专业表达与检索](references/mechanics/language.md)用段落主题或原句查用语和适用条件。优先用项目库，缺项再查内置库。项目提供了对应的取数程序时，用当前工况核对影响判断的量。检索命中提供查证方向，判断依据来自当前图表和原始记录。仅改标点或排版时跳过检索。
@@ -51,7 +53,7 @@ description: Use for civil engineering research, data checks, thesis and journal
 | `citation-support` | [文献、标准与论断核查](references/workflows/citation-workflow.md) | 逐句给出来源、原文位置、支持程度和必要改写。 |
 | `translation-logic` | [文献译读与中英核对](references/workflows/literature-translation-grounding.md) | 对齐术语、否定、数值和限定条件，分开译文与解释。 |
 | `instsci-zotero` | [InstSci 获取](references/workflows/instsci-paper-retrieval-workflow.md)或 [Zotero 入库](references/workflows/instsci-to-zotero-import-workflow.md) | 写入前预览去重与变更范围，按已有授权执行，区分已获取、已入库和已读原文。 |
-| `figure-support` | [数据图、导图、流程、工程与模型图](references/workflows/civil-visuals.md) | 未限定画法时，首轮展示全部有实质差异的可行方案，现有材料能画的逐项给样图，编号并排供多选。推荐时仍展示其余选项。耗时渲染先给草图。已选、指定或要求直接交付时按要求执行。安排留白与标数，按成稿尺寸试读原色、灰度并复核数据。 |
+| `figure-support` | [数据图、导图、流程、工程与模型图](references/workflows/civil-visuals.md) | 永久排除同一刻度的双端点连线图（哑铃图）和以点加区间线为主体的点区间图，含变体、旧图复用和交给其他工具的任务。未限定画法时，首轮展示全部有实质差异的可行方案，现有材料能画的逐项给样图，编号并排供多选。推荐时仍展示其余选项。耗时渲染先给草图。已选、指定或要求直接交付时按要求执行。选样说明与正文净图分开。论文分图逐幅独立，图例靠本图边缘。改图时按名称和图类[定位图元](references/figures/README.md)，确认所指对象、应保留的数据关系和需联查的部件。先查既有修正与相似原图，缺证按需补查。按实际占幅比较各位置，记录冲突和取舍。线图按[图元逐类判断](references/workflows/figure-panels.md)联查点标记、坐标、图例、数值、引线、局部放大、组图和灰度。新方法先经原例、反例与异源验证再沿用。Word 一格一图，下一行同列居中写分图名，组下另列总图题。另附[图形元素名称图](references/workflows/figure-panels.md)供指认修改。按实际刊印尺寸对齐工程几何与跨图符号，核数、试读原色与灰度，复查导出件。 |
 | `docx-revision` | [新建或转换 Word](references/workflows/docx-creation-and-formatting.md)或[编辑已有文件](references/workflows/docx-ooxml-editing.md) | 保留原件，说明格式依据和修改范围。核对原生公式、域和批注，按受影响范围检查渲染页。 |
 | `thesis-audit` | [格式与送审核查](references/workflows/thesis-format-audit.md) | 按当期适用文件列出问题位置、依据、未查项和修复建议。仅审查内容时用下文的证据核对。 |
 
@@ -78,6 +80,8 @@ description: Use for civil engineering research, data checks, thesis and journal
 交稿前反读段尾、转折和小结。删去后不影响事实、解释与适用范围的自辩。若会掩盖反证或扩大推断，保留证据，修正相关结论，回查摘要、图注和后文是否仍沿用旧判断，再核对稿外定位。
 
 只纠错时，保留原句正确的部分和原来的比较问题。若多项指标错归同一对象，逐项核对，直接给出各指标对应的正确对象。忠实翻译保留原有语气和限定。
+
+取舍结果先试着去掉同一来源的证据，观察答案、可用范围或关键数值是否改变。用改变判断的对照组织段落，把精度信息留在最需要它的图表或方法处。成稿连读前后段，再反查同义表述和英文中的对象、方向、量纲与证据等级。给定滑移处的荷载和沿历程取到的峰值可能排出不同顺序。遇到这种分歧先查取数位置，再讨论受力过程。
 
 ## 研究判断
 

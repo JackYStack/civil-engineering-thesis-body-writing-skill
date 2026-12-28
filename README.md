@@ -32,6 +32,8 @@
 
 在技能根目录执行 `python -B -X utf8 scripts/civil_visuals.py spec.json out-01`，输出到新目录。XY 图用 Matplotlib，导图与流程图保留 DOT，可用 Graphviz 渲染，三角网格用 Plotly 生成离线预览。原生有限元结果需另行提取。专项投稿图可选 `nature-figure`。
 
+[科研图元与实图定位](references/figures/README.md)收录 23 个主题、355 个中英文词条，附专业出处和修改时需要核对的关系。用 `python -B -X utf8 scripts/figure_terms.py 标尺 --context 试验照片` 按用途查名。已有本技能生成的名称图时，用 `python -B -X utf8 scripts/figure_terms.py 比较条件 --guide 图形元素名称图.html` 查找原图位置。尺寸、标尺、连续色标和有向连线的检查范围见[分图与图元指南](references/workflows/figure-panels.md)。
+
 ### Research Agent
 
 [研究接续](references/architecture/research-agent.md)支持按研究目标补查原件、追踪变更影响和检验方法复用。项目角色名为 `research_agent`。可从原问和已有材料进入[观测模型与干预](references/architecture/research-models.md)，检验共同前提、推导测点组合、安排补证、重读成果并交接。区间判别和双通道记录可独立使用，夹心墙板归档为专项应用。安装技能不会修改宿主的角色配置。

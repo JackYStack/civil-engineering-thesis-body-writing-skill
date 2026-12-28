@@ -12,6 +12,7 @@ from tempfile import NamedTemporaryFile
 FIRST_PAIR = "first_pair@1"
 INTERVAL = "interval@1"
 LINEAR = "linear@1"
+HISTORY = "history@1"
 PARTS = ("知识", "工具")
 SCOPES = ("入口", "保护层", "新记录")
 
@@ -91,7 +92,7 @@ def _criterion(plan):
                     模型=state_version(plan["模型"]))
     if not plan.get("判据"):
         return {}
-    fields = ("指标", "单位", "窗口", "等级", "预测", "参考系", "方向", "零点", "批次", "位置", "尺度", "列", "筛选")
+    fields = ("指标", "单位", "窗口", "等级", "预测", "参考系", "方向", "零点", "批次", "位置", "尺度", "列", "筛选", "取数", "试件编号", "加载事件")
     rules = [{k: r[k] for k in fields if k in r} for r in plan["判据"]]
     return dict(对象=plan["对象"], 工况=plan["工况"], 判据=sorted(rules, key=lambda r: r["指标"]))
 
@@ -191,7 +192,7 @@ def _interval_cases(path, *, seen=None, versions=None, scopes=None, check=False,
         else:
             report = engine.discriminate(path.parent, plan, set())
             rules = plan["判据"]
-            if any(r["指标"] not in report["主张"] for r in rules):
+            if report["判断"] == "暂缓解释" or any(r["指标"] not in report["主张"] for r in rules):
                 raise ValueError(f"{key} 资料不全或观测条件与判据不符")
             bounds = {}
             for rule in rules:
