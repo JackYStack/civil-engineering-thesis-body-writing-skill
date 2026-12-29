@@ -325,6 +325,7 @@ def main():
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("name", nargs="?")
     mode = p.add_mutually_exclusive_group()
+    mode.add_argument("--discipline", "--专业", action="store_true", help="查土木和基础学科图元、场景与案例")
     mode.add_argument("--group", help="按主题列词条")
     mode.add_argument("--audit", action="store_true")
     mode.add_argument("--source", help="按来源编号查出处与关联对象")
@@ -333,6 +334,11 @@ def main():
     p.add_argument("--details", action="store_true", help="显示原始出处和技能经验")
     p.add_argument("--json", action="store_true")
     a = p.parse_args()
+    if a.discipline:
+        import figure_atlas
+
+        figure_atlas.run(a)
+        return
     terms, _, contexts, sources, _, _ = registry()
     if a.audit:
         data = audit()

@@ -9,6 +9,7 @@ TESTS = (
     "test_civil_visuals.py",
     "test_figure_print.py",
     "test_figure_terms.py",
+    "test_figure_atlas.py",
     "test_numeric_consistency.py",
     "test_research_claims.py",
     "test_pcsp.py",

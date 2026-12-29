@@ -32,6 +32,8 @@
 
 在技能根目录执行 `python -B -X utf8 scripts/civil_visuals.py spec.json out-01`，输出到新目录。XY 图用 Matplotlib，导图与流程图保留 DOT，可用 Graphviz 渲染，三角网格用 Plotly 生成离线预览。原生有限元结果需另行提取。专项投稿图可选 `nature-figure`。
 
+[土木工程与基础学科图元库](references/figures/atlas/README.md)按 21 个方向、405 个场景检索 4,213 条图元记录。用 `python -B -X utf8 scripts/figure_terms.py --专业 板间滑移` 查测量基准、关联图元和适用条件。下载后可离线打开[检索页](references/figures/atlas/index.html)，也可直接读 [46 页图文选例](references/figures/atlas/examples.pdf)。
+
 [科研图元与实图定位](references/figures/README.md)收录 23 个主题、355 个中英文词条，附专业出处和修改时需要核对的关系。用 `python -B -X utf8 scripts/figure_terms.py 标尺 --context 试验照片` 按用途查名。已有本技能生成的名称图时，用 `python -B -X utf8 scripts/figure_terms.py 比较条件 --guide 图形元素名称图.html` 查找原图位置。尺寸、标尺、连续色标和有向连线的检查范围见[分图与图元指南](references/workflows/figure-panels.md)。
 
 ### Research Agent

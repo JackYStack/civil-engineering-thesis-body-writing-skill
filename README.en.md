@@ -32,6 +32,8 @@ Start with the [research question](references/architecture/civil-research-writin
 
 From the skill root run `python -B -X utf8 scripts/civil_visuals.py spec.json out-01` with a fresh output directory. XY plots use Matplotlib. Diagrams retain DOT source and render with Graphviz when available. Plotly makes offline surface previews. Native FE extraction is separate. Use `nature-figure` for selected publication workflows.
 
+The [civil engineering and foundational sciences atlas](references/figures/atlas/README.md) indexes 4,213 context-specific entries across 405 scenarios and 21 fields. Run `python -B -X utf8 scripts/figure_terms.py --discipline 例.498` to check the alignment of shear and moment diagrams. The [offline search page](references/figures/atlas/index.html) and [46 illustrated pages](references/figures/atlas/examples.pdf) are in Chinese.
+
 The [figure terminology and lookup guide](references/figures/README.md) covers 355 bilingual entries in 23 subject areas, with sources and checks for edits. Run `python -B -X utf8 scripts/figure_terms.py Axes --context Excel` to look up a term. To locate a label in a name diagram exported by this skill, run `python -B -X utf8 scripts/figure_terms.py "Load" --guide guide.html`. See the [panel workflow](references/workflows/figure-panels.md) for the scope of dimension, scale bar, colorbar and directed edge checks.
 
 ### Research Agent

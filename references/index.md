@@ -24,6 +24,7 @@
 
 ## 绘图与交付
 
+- [土木与基础学科图元库](figures/atlas/README.md)按学科、读图问题和原表编号，查空间布置、联查对象、适用条件与失效案例。
 - [图元定义、辨认与迁移检查](figures/README.md)按中英文名称、实际图类和作用查部件，追溯专业资料，区分图例、量值、标尺及工程语义。
 
 - [科研配色](style/scientific-figure-color.md) · [工具与文献依据](workflows/visual-sources.md) · [选用 nature-figure 时的协作](workflows/nature-figure-cooperation.md)。
