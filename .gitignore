@@ -1,4 +1,5 @@
 .worktrees/
 .superpowers/
 .venv-validation/
+/project-rules/.local/
 /references/mechanics/.local/来源.tsv

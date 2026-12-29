@@ -6,6 +6,7 @@ import sys
 
 
 TESTS = (
+    "test_civil_feedback.py",
     "test_civil_visuals.py",
     "test_figure_print.py",
     "test_figure_terms.py",

@@ -100,11 +100,43 @@ def marker_positions(points, kind):
     ]
 
 
+def series_positions(ax, line, occupied):
+    """以成图间距选原始记录。缺测处重新起算，重合系列错开选点。"""
+    import numpy as np
+    xy = ax.transData.transform(line.get_xydata()) * (25.4 / ax.figure.dpi)
+    diameter = (line.get_markersize() + line.get_markeredgewidth()) * 25.4 / 72
+    valid = np.flatnonzero(np.isfinite(xy).all(axis=1))
+    chosen = []
+    for run in np.split(valid, np.flatnonzero(np.diff(valid) > 1) + 1):
+        if not len(run):
+            continue
+        if len(run) == 1:
+            chosen.append(int(run[0]))
+            occupied.append(xy[run[0]])
+            continue
+        arc = np.r_[0., np.cumsum(np.linalg.norm(np.diff(xy[run], axis=0), axis=1))]
+        n = max(2, min(len(run), round(arc[-1] / (4 * diameter))))
+        for part in np.unique(np.searchsorted(arc, np.linspace(0, arc[-1], n + 1))):
+            i = int(run[part])
+            pos = xy[i]
+            if all(math.dist(pos, other) > 1.4 * diameter for other in occupied):
+                chosen.append(i)
+                occupied.append(pos)
+            elif part + 1 < len(run):
+                # Seek a nearby real point along this branch. Do not move data.
+                mid = int(np.searchsorted(arc, arc[part] + arc[-1] / (2 * n)))
+                if mid < len(run) and all(math.dist(xy[run[mid]], p) > 1.4 * diameter for p in occupied):
+                    chosen.append(int(run[mid]))
+                    occupied.append(xy[run[mid]])
+    return sorted(set(chosen))
+
+
 def xy(spec, root, out):
     raw = (root / spec["csv"]).read_bytes()
     groups = series(spec, raw)
-    kind = spec.get("mark", "line")
-    require(kind in ("line", "point"), "mark must be line or point")
+    repeat = spec.get("mark") == "series"
+    kind = "line" if repeat else spec.get("mark", "line")
+    require(kind in ("line", "point"), "mark must be line, series or point")
     require(
         len(groups) <= len(COLORS),
         "Split this overview into panels or use a custom plotting script",
@@ -183,7 +215,7 @@ def xy(spec, root, out):
         for i, (key, points) in enumerate(groups.items()):
             valid = [p for p in points if None not in p]
             x, y = zip(*points)
-            marks = marker_positions(points, kind)
+            marks = None if repeat else marker_positions(points, kind)
             line = ["-", "--", "-.", ":", (0, (8, 2.5)), (0, (5, 1.5, 1, 1.5, 1, 1.5))][i]
             if marks == [] and any(key in pair for pair in same):
                 marks = list(range(i * 2, len(points), max(11, len(points) // 8)))
@@ -208,6 +240,15 @@ def xy(spec, root, out):
             }
             if kind == "point":
                 stats[key]["repeated_xy"] = len(valid) - len(set(valid))
+        if repeat:
+            fig.canvas.draw()
+            occupied = []
+            for key, trace in traces.items():
+                ids = series_positions(ax, trace, occupied)
+                require(len(ids) >= min(2, stats[key]["valid"]),
+                        "Insufficient space for repeated symbols. Split panels or distinguish series by line style.")
+                trace.set_markevery(ids)
+                stats[key]["marker_indices"] = ids
         legend_plan = None
         for attempt in range(2):
             if attempt:

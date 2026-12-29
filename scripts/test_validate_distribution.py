@@ -98,6 +98,13 @@ class DistributionMutationTests(unittest.TestCase):
 
         self.assert_mutation_rejected(add_catalog, "private/disallowed token")
 
+    def test_local_project_data_is_rejected_even_if_binary(self) -> None:
+        def mutate(root):
+            local = root / "project-rules" / ".local"
+            local.mkdir(parents=True, exist_ok=True)
+            (local / "rules.sqlite3").write_bytes(b"private")
+        self.assert_mutation_rejected(mutate, "Private project rules")
+
     def test_unmodified_distribution_passes(self) -> None:
         temporary, root = self.fixture()
         self.addCleanup(temporary.cleanup)

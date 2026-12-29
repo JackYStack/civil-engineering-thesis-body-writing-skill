@@ -210,6 +210,19 @@ class VisualChecks(unittest.TestCase):
         self.assertEqual(groups["a"], [(0, 0), (1, 2), (0, 1), (0, None), (-1, -2)])
         self.assertEqual(groups["b"], [(1, 1)])
 
+    @unittest.skipUnless(importlib.util.find_spec("matplotlib"), "Matplotlib needed")
+    def test_explicit_series_preserves_input_rows_and_both_sides_of_peak(self):
+        rows = [f"{i/10},{120-abs(i-120)},bar" if i != 170 else ",,bar" for i in range(231)]
+        (self.root / "a.csv").write_text("x,y,g\n" + "\n".join(rows), encoding="utf-8")
+        result = self.run_spec(dict(kind="xy", csv="a.csv", group="g", x="x", y="y",
+                                    x_unit="mm", y_unit="N", width_mm=89, mark="series"))
+        ids = result["series"]["bar"]["marker_indices"]
+        self.assertEqual(ids, sorted(set(ids)))
+        self.assertNotIn(170, ids)
+        self.assertTrue(any(i < 120 for i in ids) and any(i > 170 for i in ids))
+        self.assertEqual(result["series"]["bar"]["valid"], 230)
+        self.assertLess(len(ids), 230)
+
     def test_dense_series_keeps_isolated_values(self):
         points = [(1, 1)] * 31 + [(None, 0), (9, 9), (0, None), (2, 3)]
         self.assertEqual(cv.marker_positions(points, "line"), [32, 34])

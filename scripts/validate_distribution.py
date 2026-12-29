@@ -328,6 +328,9 @@ def iter_scanned_files(root: Path):
     for path in sorted(root.rglob("*")):
         if not path.is_file():
             continue
+        if path.is_relative_to(root / "project-rules" / ".local"):
+            # This whole tree has a stricter, format-independent check below.
+            continue
         # Only an untracked, explicitly ignored local catalog may stay in the
         # worktree. A tracked copy or a copy in a distribution is scanned.
         if (path.relative_to(root).as_posix() == "references/mechanics/.local/来源.tsv"
@@ -785,6 +788,19 @@ def main() -> int:
     config_path = root / config_rel
     if config_path.exists():
         validate_issue_config(config_path, config_rel, errors)
+
+    private = root / "project-rules" / ".local"
+    if gitignore.exists() and "/project-rules/.local/" not in read(gitignore).splitlines():
+        errors.append(".gitignore must ignore local project rules")
+    if private.is_symlink():
+        errors.append("Private project rules must not be linked into a distribution")
+    elif private.exists():
+        for f in private.rglob("*"):
+            if f.is_symlink() or (f.is_file() and (
+                    not (root / ".git").exists() or
+                    subprocess.run(["git", "check-ignore", "-q", "--", str(f)], cwd=root).returncode)):
+                errors.append("Private project rules in distribution or tracked files")
+                break
 
     for path in iter_scanned_files(root):
         text = read(path)
