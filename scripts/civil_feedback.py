@@ -17,10 +17,12 @@ from correction_checks import verify
 from research_io import digest, local, text, valid_id
 
 HOME = Path(__file__).resolve().parents[1] / "project-rules" / ".local"
-TOPICS = ("figures", "writing", "format", "data", "sources", "research", "all")
+FUNCTIONS = {"figures": "科研绘图", "writing": "正文写作与修改", "format": "稿件排版",
+             "data": "取数与核算", "sources": "文献与引证", "research": "研究与验证"}
+TOPICS = (*FUNCTIONS, "all")
 ERRORS = (ValueError, TypeError, KeyError, IndexError, OSError, AttributeError, OverflowError)
 SCHEMA = """
-CREATE TABLE IF NOT EXISTS projects(id TEXT PRIMARY KEY, root TEXT, files TEXT);
+CREATE TABLE IF NOT EXISTS projects(id TEXT PRIMARY KEY, root TEXT);
 CREATE TABLE IF NOT EXISTS versions(
   n INTEGER PRIMARY KEY, target TEXT, name TEXT, owner TEXT,
   state TEXT, item TEXT, checks TEXT, hashes TEXT, note TEXT,
@@ -77,15 +79,25 @@ def publish(path, body):
         tmp.unlink(missing_ok=True)
 
 
-def register(db, root, files):
-    refs = list(dict.fromkeys(files))
-    if not refs:
-        raise ValueError("请指定本项目的规则原件")
-    for ref in refs:
-        p = local(root, ref)
-        if p.suffix.lower() != ".md" or not p.read_text(encoding="utf-8-sig").strip():
-            raise ValueError("只登记已经确认的 Markdown 规则文件")
-    db.execute("INSERT OR REPLACE INTO projects VALUES(?,?,?)", (identify(root), str(root), encode(refs)))
+def register(db, root, choices=()):
+    """只接受按功能指定的作者取舍，不解析或镜像项目文件。"""
+    pid = identify(root)
+    # Explicit column names also clear the obsolete file list on legacy databases.
+    db.execute("INSERT OR REPLACE INTO projects(id,root) VALUES(?,?)", (pid, str(root)))
+    seen = set()
+    for choice in choices:
+        if not isinstance(choice, dict) or set(choice) != {"key", "topic", "when", "rule"}:
+            raise ValueError("项目约定逐条填写 key、topic、when、rule")
+        key = valid_id(choice["key"])
+        if key in seen or choice["topic"] not in FUNCTIONS:
+            raise ValueError("每条约定需明确对应一项技能功能，编号不可重复")
+        seen.add(key)
+        for k in ("when", "rule"):
+            field(choice[k], 240)
+        if db.execute("SELECT 1 FROM versions WHERE target=? AND name=? AND state NOT IN ('preference','retired')",
+                      (pid, key)).fetchone():
+            raise ValueError("不能用作者约定替代已登记的纠正，请沿用 learn 复验")
+        store(db, pid, pid, "preference", dict(choice, scope="project"))
 
 
 def project(db, root):
@@ -124,9 +136,7 @@ def learn(db, root, item):
     validate_item(item)
     pid = identify(root)
     if not project(db, root):
-        # An explicitly submitted correction can start a profile without a rule file.
-        # Do not treat arbitrary files discovered in the new workspace as instructions.
-        db.execute("INSERT INTO projects VALUES(?,?,?)", (pid, str(root), "[]"))
+        register(db, root)
     target = "*" if item["scope"] == "global" else pid
     try:
         checks, hashes = verify(root, item)
@@ -150,6 +160,10 @@ def withdraw(db, root, version, note, restore=False):
     if current["owner"] != pid:
         raise ValueError("此方法已在另一项目修订，请先核对最新依据")
     if restore:
+        if row["state"] == "preference":
+            register(db, root, [{k: item[k] for k in ("key", "topic", "when", "rule")}])
+            n = db.execute("SELECT n FROM latest WHERE target=? AND name=?", (pid, item["key"])).fetchone()["n"]
+            return {"version": n, "status": "preference"}
         if row["state"] != "active":
             raise ValueError("只能选用曾经验证通过的版本")
         # A previously measured result cannot be rebound to a different source.
@@ -176,7 +190,9 @@ def current(db, root):
     data, pending, cache = {}, {}, {}
     for row in rows:
         item = json.loads(row["item"])
-        if row["state"] == "active":
+        if row["state"] == "preference" and row["target"] == pid:
+            data[pid, item["key"]] = dict(item, version=row["n"], basis="author")
+        elif row["state"] == "active":
             origin = Path(row["root"])
             try:
                 for name, expected in json.loads(row["hashes"]).items():
@@ -191,59 +207,38 @@ def current(db, root):
                     pending[row["name"]] = item["topic"]
                 continue
             data[row["target"], item["key"]] = {
-                "version": row["n"], **{key: item[key] for key in ("scope", "key", "topic", "when", "rule")}
+                "version": row["n"], "basis": "verified", **{key: item[key] for key in ("scope", "key", "topic", "when", "rule")}
             }
         elif row["owner"] == pid and row["state"] in ("stale", "pending"):
             pending[item["key"]] = item["topic"]
     return list(data.values()), pending
 
 
-def linked_copy(raw, origin, root):
-    """把原件内的相对文件链接指回项目。命令示例和外部链接保持原意。"""
-    def rewrite(m):
-        ref = m[1].strip("<>")
-        name, mark, anchor = ref.partition("#")
-        if not name or re.match(r"^(?:[a-zA-Z][a-zA-Z0-9+.-]*:|[/\\])", name):
-            return m[0]
-        dest = (origin.parent / name).resolve()
-        if dest.is_relative_to(root) and dest.exists():
-            return "](<" + dest.as_posix() + mark + anchor + ">)"
-        return m[0]
-    parts = raw.split("```")
-    for i in range(0, len(parts), 2):
-        section = re.sub(r"(?m)^(#{1,5}) ", r"#\1 ", parts[i])
-        parts[i] = re.sub(r"\]\((<[^>\n]+>|[^)\n]+)\)", rewrite, section)
-    return "```".join(parts)
-
-
 def render(db, root, home, snapshot=None):
-    p = project(db, root)
+    """阅读页只从已分项的作者约定和有效复验结果生成。"""
     rules, pending = snapshot if snapshot is not None else current(db, root)
     common = [r for r in rules if r["scope"] == "global"]
-    def entries(chosen):
-        return [f'- {r["when"]}，{r["rule"]}　（记录 {r["version"]}）' for r in chosen]
-    publish(home / "通用方法.md", "\n".join(["# 已验证的通用方法", "", *entries(common), ""]))
+    global_page = ["# 已验证的通用方法", ""]
+    global_page.extend(f'- {r["when"]}，{r["rule"]}　（记录 {r["version"]}）' for r in common)
+    publish(home / "通用方法.md", "\n".join([*global_page, ""]))
+    p = project(db, root)
     if not p:
         return {}
-    page = ["# " + root.name + " · 项目规则", "", "仅用于本项目。规则与所列原件同步。", "",
-            "## 本项目验证通过的纠正", "", *entries([r for r in rules if r["scope"] == "project"]), ""]
-    missing = []
-    refs = json.loads(p["files"])
-    for name in refs:
-        try:
-            origin = local(root, name)
-            raw = origin.read_bytes()
-            body = linked_copy(raw.decode("utf-8-sig").strip(), origin, root)
-            if not body:
-                raise ValueError("规则文件为空")
-            page.extend(["---", "", f"原件 [{origin.name}](<{origin.as_posix()}>)", "",
-                         f"<!-- SHA-256 {sha256(raw).hexdigest()} -->", "", body, ""])
-        except ERRORS:
-            missing.append(name)
-            page.extend(["", f"原件待复核，已暂停引用 `{name}`", ""])
+    page = [f"# {root.name} · 科研写作技能的项目约定", ""]
+    local_rules = [r for r in rules if r["scope"] == "project"]
+    for topic, heading in [*FUNCTIONS.items(), ("all", "跨功能复验")]:
+        selected = [r for r in local_rules if r["topic"] == topic]
+        if not selected:
+            continue
+        page.extend(["## " + heading, ""])
+        for rule in selected:
+            label = "作者约定" if rule["basis"] == "author" else "项目复验"
+            page.append(f'- {rule["when"]}，{rule["rule"]}　（{label} {rule["version"]}）')
+        page.append("")
     dest = home / p["id"] / "项目规则.md"
     publish(dest, "\n".join(page))
-    return {"snapshot": str(dest), "sources": refs, "missing": missing, "pending": list(pending)}
+    return {"snapshot": str(dest), "pending": list(pending)}
+
 
 def context(db, root, home, topic):
     rows, pending = current(db, root)
@@ -287,7 +282,18 @@ def command(args, home=HOME):
         if cmd == "context":
             return context(db, root, home, args.topic)
         if cmd == "register":
-            register(db, root, args.files)
+            choices = []
+            if args.choices:
+                if args.choices == "-":
+                    choices = json.load(sys.stdin)
+                else:
+                    path = local(root, args.choices)
+                    if path.suffix.lower() != ".json":
+                        raise ValueError("只登记按技能功能整理的 JSON 条目，不导入项目文档")
+                    choices = json.loads(path.read_text(encoding="utf-8-sig"))
+                if not isinstance(choices, list):
+                    raise ValueError("请用数组逐条列出功能约定")
+            register(db, root, choices)
             return render(db, root, home)
         if cmd == "history":
             return [dict(v) for v in db.execute(
@@ -320,7 +326,7 @@ def cli(argv=None):
     p = argparse.ArgumentParser(description=__doc__)
     p.add_argument("--root", default=Path.cwd(), type=Path)
     sub = p.add_subparsers(dest="command", required=True)
-    sub.add_parser("register").add_argument("files", nargs="+")
+    sub.add_parser("register").add_argument("choices", nargs="?", help="功能约定 JSON 数组或 -，省略仅登记项目")
     sub.add_parser("context").add_argument("--topic", choices=TOPICS, default="all")
     for verb in ("hook", "inbox", "history"):
         sub.add_parser(verb)

@@ -1,8 +1,10 @@
 """以全新目录和进程验证作用域、撤回、复验与接续。"""
+from contextlib import closing
 from copy import deepcopy
 import json
 from pathlib import Path
 import shutil
+import sqlite3
 import subprocess
 import sys
 from tempfile import TemporaryDirectory
@@ -24,7 +26,7 @@ class Loop(unittest.TestCase):
             folder.mkdir(parents=True)
             (folder / ".git").mkdir()
             (folder / "AGENTS.md").write_text("仅本课题使用双栏", encoding="utf-8")
-        self.run_cli("register", "AGENTS.md")
+        self.run_cli("register")
         (self.root / "甲.txt").write_text("原始材料甲", encoding="utf-8")
         (self.root / "乙.txt").write_text("独立材料乙", encoding="utf-8")
         self.data = {
@@ -53,32 +55,69 @@ class Loop(unittest.TestCase):
         return respond(dict(session_id="s", turn_id="t", cwd=str(root or self.root),
                             prompt=prompt, hook_event_name=event, **kw), self.home)
 
-    def test_project_copy_and_nested_repository_boundary(self):
-        view = self.run_cli("context")
-        p = Path(view["snapshot"])
-        self.assertIn("双栏", p.read_text(encoding="utf-8"))
-        (self.root / "AGENTS.md").write_text("单栏", encoding="utf-8")
-        self.run_cli("context")
-        self.assertNotIn("双栏", p.read_text(encoding="utf-8"))
-        (self.root / "AGENTS.md").unlink()
-        self.assertTrue(self.run_cli("context")["missing"])
-        self.assertNotIn("单栏", p.read_text(encoding="utf-8"))
+    def preferences(self, *items):
+        (self.root/"prefs.json").write_text(f.encode(items), encoding="utf-8")
+        return self.run_cli("register", "prefs.json")
+
+    def test_functional_scope_and_nested_repository_boundary(self):
+        a = dict(key="panels", topic="figures", when="本章绘图时", rule="按可用图宽分栏")
+        b = dict(key="vocabulary", topic="writing", when="讨论材料时", rule="使用试验原表的材料名称")
+        p = Path(self.preferences(a, b)["snapshot"])
+        for s in ("双栏", "AGENTS.md", "自动提交"):
+            self.assertNotIn(s, p.read_text(encoding="utf-8"))
+        self.assertIn(a["rule"],p.read_text(encoding="utf-8"))
+        self.assertEqual([x["key"] for x in self.run_cli("context","--topic","figures")["active"]],["panels"])
+        self.assertNotIn(b["rule"], f.encode(self.hook("修改图例位置")))
+        self.assertIn(b["rule"], f.encode(self.hook("正文与图例如何配合")))
+        self.assertFalse(self.hook("以后工作区的配置改成这个"))
+        self.assertFalse(self.run_cli("inbox"))
+        self.assertNotIn("snapshot", self.run_cli("context",root=self.other))
+        self.assertFalse(self.run_cli("context",root=self.other)["active"])
         sub = self.root / "chapter"
         sub.mkdir()
         self.assertIn("snapshot", self.run_cli("context", root=sub))
         (sub / ".git").mkdir()
         self.assertNotIn("snapshot", self.run_cli("context", root=sub))
-        self.assertNotIn("snapshot", self.run_cli("context", root=self.other))
 
-    def test_project_copy_opens_the_original_reference(self):
-        guide = self.root / "AGENTS.md"
-        note = self.root / "一 章.md"
-        note.write_text("证据", encoding="utf-8")
-        guide.write_text("[章节](<一 章.md#起点>)。外部[网页](https://example.org)。",encoding="utf-8")
-        text = Path(self.run_cli("context")["snapshot"]).read_text(encoding="utf-8")
-        self.assertIn(note.as_posix()+"#起点", text)
-        self.assertIn("https://example.org", text)
-        self.assertNotIn(self.root.as_posix(),f.encode(self.run_cli("context",root=self.other)))
+    def test_no_mirroring_from_legacy_registration(self):
+        p = Path(self.run_cli("context")["snapshot"])
+        p.write_text("过期副本",encoding="utf-8")
+        with closing(sqlite3.connect(self.home/"rules.sqlite3")) as db, db:
+            db.execute("ALTER TABLE projects ADD COLUMN files TEXT")
+            db.execute("UPDATE projects SET files=?", (f.encode(["AGENTS.md"]),))
+        doc = self.root/"AGENTS.md"
+        doc.write_text("与技能无关的工作区命令",encoding="utf-8")
+        self.run_cli("context")
+        first = p.read_bytes()
+        self.assertNotIn("命令",first.decode())
+        self.assertNotIn("过期副本",first.decode())
+        doc.unlink()
+        self.run_cli("context")
+        self.assertEqual(p.read_bytes(),first)
+        self.run_cli("register")
+        with closing(sqlite3.connect(self.home/"rules.sqlite3")) as db:
+            self.assertIsNone(db.execute("SELECT files FROM projects").fetchone()[0])
+
+    def test_registration_is_scoped_and_cannot_override_evidence(self):
+        a = dict(key="panel",topic="format",when="排组图时",rule="每格一张图")
+        with self.assertRaises(ValueError):
+            self.run_cli("register", "AGENTS.md")
+        for bad in (dict(a,topic="all"),dict(a,topic="git"),dict(a,scope="global"),dict(a,rule="a\nb")):
+            with self.assertRaises(ValueError):
+                self.preferences(bad)
+        self.preferences(a)
+        self.preferences(a)
+        self.assertEqual(len(self.run_cli("history")),1)
+        self.assertEqual(self.run_cli("context")["active"][0]["basis"],"author")
+        self.run_cli("retire","1","版式改变")
+        self.assertFalse(self.run_cli("context")["active"])
+        self.run_cli("restore","1")
+        self.assertEqual(self.run_cli("context")["active"][0]["rule"],a["rule"])
+        self.learn(dict(self.item, key="panel",scope="project",topic="format",cases={}))
+        with self.assertRaises(ValueError):
+            self.preferences(a)
+        self.assertEqual(self.run_cli("context")["pending"],["panel"])
+        self.assertFalse(self.run_cli("context")["active"])
 
     def test_author_preference_is_local(self):
         item = dict(self.item, scope="project", topic="format", check="text",
@@ -223,7 +262,7 @@ class Loop(unittest.TestCase):
         (self.other/"spec.json").write_text(f.encode(item),encoding="utf-8")
         result = self.run_cli("learn","spec.json",root=self.other)
         self.assertEqual("active",result[0]["status"])
-        self.assertEqual(self.run_cli("context",root=self.other)["sources"],[])
+        self.assertNotIn("sources",self.run_cli("context",root=self.other))
         self.assertFalse(self.run_cli("context")["active"])
 
     def test_marker_roles_and_dimension_placement(self):

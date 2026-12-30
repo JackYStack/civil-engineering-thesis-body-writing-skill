@@ -14,9 +14,9 @@ FEEDBACK = re.compile(
     r"\b(?:incorrect|wrong|instead|from now on|please fix)\b", re.I)
 TOPIC_HINTS = {
     "figures": "图|点线|曲线|图例|标注|尺寸|箭头|制图|绘制|画法|figure|plot",
-    "format": "格式|页码|排版|版心|字体|Word",
+    "format": "格式|页码|排版|版心|字体|单栏|双栏|Word|表格|题注",
     "sources": "引用|文献|出处|参考",
-    "writing": "表述|写作|段落|正文|语句|翻译|撰写|防御性",
+    "writing": "表述|写作|段落|正文|语句|翻译|撰写|防御性|改稿|论文|措辞",
     "data": "取数|误差|单位|读数|原始|数据",
     "research": "研究|理论|试验|推导|机理|模型",
 }
@@ -48,22 +48,22 @@ def respond(payload, home):
         prompt = payload.get("prompt", "")
         if re.search(r"盲评|盲测|独立首答|^(?:停止|暂停|别再做了|取消任务|stop\b)", prompt.strip(), re.I):
             return {}
-        topic = next((k for k, v in TOPIC_HINTS.items() if re.search(v, prompt, re.I)), None)
+        topics = {k for k, v in TOPIC_HINTS.items() if re.search(v, prompt, re.I)}
+        if not topics:
+            return {}
         suspected = FEEDBACK.search(prompt)
         if re.search(r"应该(?:怎么|放在哪里|如何|用哪个)|只问用法", prompt):
             suspected = None
-        if not (topic or suspected):
-            return {}
-        packet = context(db, root, home, topic or "all")
+        packet = context(db, root, home, next(iter(topics)) if len(topics) == 1 else "all")
         lines = ["civil-thesis-body-writing · 项目规则。按本轮语义核查纠正，仅在适用条件内采用已验证的判断。"]
         if suspected:
             db.execute("INSERT OR IGNORE INTO events(project,id,state) VALUES(?,?,'open')", (pid, uid))
             lines.append(f"本轮疑似纠正 {uid}。按项目规则指南复验后用 learn --event {uid} 更新。"
                          "若仅本次或并非纠正，用 close --event 给出缘由。")
-        if packet.get("missing"):
-            lines.append("有规则原件缺失，先查看 context，暂停用旧副本。")
         if packet["pending"]:
             lines.append("有待复核的判断。用 context 查看，不用旧结论。")
         for r in packet["active"]:
-            lines.append(f'· {r["when"]}，{r["rule"]}')
+            if r["topic"] in topics or r["topic"] == "all":
+                basis = "本项目约定" if r["basis"] == "author" else "复验结果"
+                lines.append(f'· {basis}　{r["when"]}，{r["rule"]}')
         return {"hookSpecificOutput": {"hookEventName": kind, "additionalContext": "\n".join(lines)[:1750]}}
