@@ -66,6 +66,27 @@ Inspect final inserted/printed size: readable labels and math, no clipping/colli
 - Explain abbreviations, uncertainty, exclusions, markers and source in caption/notes. Best/second-best emphasis must match the supplied values and metric direction; respect the controlling template, including black-only text where required.
 - Use native editable tables for final Word data, correct bilingual captions/numbering when required, legible widths, meaningful repeated headers and continuation handling. Check merged cells, split rows and page boundaries in rendered pages. A screenshot is not a native table.
 
+## 同条件对照
+
+先确定读者要做的决定。把对象、保持不变的条件、改变项、可用输入及判据落实到原件。若只是比较两群的总体水平，按群报告即可。要判断同一对象改变条件后的表现时，先查共同对象和缺侧。仅有均值、同名编号却条件不同、缺另一侧记录时，保留能回答的层级，不补造对应关系。
+
+- 报告两侧原值或基准、带符号的差、单位和分母。均值差可能掩盖个体反向。分开对象数、时刻数和训练重复数。换时段、窗口、样本域或目标后重查受影响的数值、图文和决定。
+- 预测问题分别核单案误差、同一对象两案之差的误差、预测差与参考差是否异号。相同绝对误差既可能放大原差，也可能颠倒顺序。未核实分辨率只解释数值符号。已知参考量的诊断单列，训练监督与推理可用信息分开。用量最少和尽快获得通过方案的停止条件可能不同。
+- 保留能让读者核对决定的对照。若图中需要多个视角，联合分布和边缘计数取自同一批有效行，曲线共用实际观测键，切片从原矩阵提取。核对交换轴、重复键和缺格。空白只放能改变读法的标注，按最终尺寸避开证据。只改图例时复查其余图元与数据未变。
+
+已有可靠项目程序时先复用。需逐项核对两侧记录时，助手从原索引建立清单，再按标识整理观测，调用 [paired_contrasts.compare](../../scripts/paired_contrasts.py)。每次传同一定义、量纲和适用范围的一个量。对象键包含需保持的条件，侧别键须全局唯一。示例用假设数值。
+
+```python
+from paired_contrasts import compare  # scripts/ on the Python path
+
+check = compare(
+    [("g", "a", "r", 10, 10), ("g", "b", "r", 11, 9)],
+    {"g": ("a", "b")}, ["r"])
+# check["pairs"][0] has delta=1, predicted=-1, error=-2, status="opposite"
+```
+
+记录依次为对象、观测编号、重复编号、参考值、可选预测值。纯观测对照省略末列。清单按 A、B 排列，差取 B−A。已知缺一侧的编号填 `None`，查看 `missing`。漏行、重号或跨重复参考改变时回查原件。只有工程依据明确时才传同单位的 `tolerance`。参考在带内为 `undecided`，带外遇预测并列为 `tie`。物理可比性、分辨率和是否能外推由研究证据决定。
+
 ## Bounded numeric helper
 
 `scripts/audit_numeric_consistency.py` is a read-only standard-library helper for declared CSV aggregations, relative changes, regression error metrics and disjoint split/group IDs. It does not parse a manuscript, infer scientific definitions, validate arbitrary formulas, prove leakage freedom or check plotting/rendering.

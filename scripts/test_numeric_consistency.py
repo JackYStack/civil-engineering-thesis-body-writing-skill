@@ -13,6 +13,7 @@ import tempfile
 import unittest
 
 from audit_numeric_consistency import audit
+from paired_contrasts import compare as contrasts
 
 
 class NumericChecks(unittest.TestCase):
@@ -215,6 +216,39 @@ class NumericChecks(unittest.TestCase):
         self.assertEqual(sorted(p.name for p in self.base.iterdir()), ['checks.json', 'data.csv'])
         self.spec['checks'][0]['reported'] = 999
         self.assertEqual(self.cli(json.dumps(self.spec)).returncode, 1)
+
+
+class PairedContrasts(unittest.TestCase):
+    def setUp(self):
+        self.keys = {"g": ("a", "b"), "h": ("c", None)}
+        self.rows = [("g", "a", "r", 10, 10), ("g", "b", "r", 11, 9),
+                     ("h", "c", "r", 12, 8)]
+
+    def test_equal_absolute_errors_need_opposite_decisions(self):
+        data = self.rows + [(u, s, "s", v, 13 if s=="b" else p)
+                            for u, s, _, v, p in self.rows]
+        out = contrasts(reversed(data), self.keys, ["r", "s"])
+        self.assertEqual((out["complete"], out["repeats"], out["missing"]), (1, 2, {"h": "B"}))
+        self.assertEqual([(x["error"], x["status"]) for x in out["pairs"]],
+                         [(-2, "opposite"), (2, "same")])
+
+    def test_incomplete_unplanned_duplicate_and_nonfinite(self):
+        for rows in [self.rows[:-1], self.rows + self.rows[:1],
+                     [("h", "a", "r", 10, 10)] + self.rows[1:],
+                     [("g", "a", "r", "nan", 10)] + self.rows[1:]]:
+            with self.assertRaises(ValueError):
+                contrasts(rows, self.keys, ["r"])
+        with self.assertRaises(ValueError):
+            contrasts(self.rows + [(u,s,"s",v+1,p) for u,s,_,v,p in self.rows], self.keys, ["r","s"])
+
+    def test_observation_and_resolution(self):
+        bare = contrasts([row[:4] for row in self.rows], self.keys, ["r"])["pairs"][0]
+        self.assertEqual(bare["delta"], 1)
+        self.assertNotIn("predicted", bare)
+        at_limit = contrasts(self.rows, self.keys, ["r"], tolerance=1)
+        self.assertEqual(at_limit["pairs"][0]["status"], "undecided")
+        self.rows[1] = ("g", "b", "r", 11, 10)
+        self.assertEqual(contrasts(self.rows, self.keys, ["r"])["pairs"][0]["status"], "tie")
 
 
 if __name__ == '__main__':
