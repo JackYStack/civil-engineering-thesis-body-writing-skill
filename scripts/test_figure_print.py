@@ -79,6 +79,17 @@ class Draw(unittest.TestCase):
         self.assertEqual(r["status"], "placed")
         self.assertNotEqual(calls[0], calls[1])
 
+    def test_symbol_selection_after_closing_a_zoom_window(self):
+        from figure_print import marker_candidates
+        from figure_layout import curve_frame
+        a = self.fresh()
+        a.set(xlim=(1, 10), ylim=(0, 4))
+        curve_frame(a)
+        a.figure.canvas.draw()
+        self.assertEqual(marker_candidates(a, a.lines[0]).tolist(), [False, True, False])
+        self.assertEqual(list(a.lines[0].get_ydata()), [2, 3, 4])
+        self.assertEqual(tuple(a.get_ylim()), (0, 4))
+
     def test_marker_clearance_and_locked_range(self):
         a = self.fresh()
         a.set_xlim(1, 8)

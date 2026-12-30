@@ -71,7 +71,49 @@ def dimensions(data):
     return "ok"
 
 
+def rect(values):
+    x0, y0, x1, y1 = numbers(values)
+    if not (x0 < x1 and y0 < y1):
+        raise ValueError("图框边界无效")
+    return x0, y0, x1, y1
+
+
+def curve_frame(data):
+    """Match printed spine strokes to the plot rectangle in SVG points, either direction."""
+    x, y, u, v = rect(data["rect"])
+    sides = [(x, y, x, v), (x, v, u, v), (u, v, u, y), (u, y, x, y)]
+    for stroke in data["strokes"]:
+        a, b, c, d = numbers(stroke)
+        for side in sides:
+            if any(max(abs(i - j) for i, j in zip(side, pair)) <= .02
+                   for pair in [(a, b, c, d), (c, d, a, b)]):
+                sides.remove(side)
+                break
+    return "open-frame" if sides else "ok"
+
+
+def legend_position(data):
+    """All rectangles in print mm from the bottom left. Compare against measured trials."""
+    x, y, u, v = rect(data["edges"])
+    left, bottom, right, top = rect(data["legend"])
+    inset, = numbers([data["edge_mm"]])
+    trials = [c["blocked_by"] for c in data["candidates"] if c["key"].startswith("lower right/")]
+    if (inset < 0 or not trials or not isinstance(data["conflicts"], list)
+            or not all(isinstance(hit, list) for hit in trials)):
+        raise ValueError("缺少图例试排记录或边距无效")
+    if data["conflicts"]:
+        return "collision"
+    if any(not hit for hit in trials):
+        if (left < x or top > v or abs(u - right - inset) > .05 or abs(bottom - y - inset) > .05):
+            return "preference"
+    return "ok"
+
+
 def check(kind, data, options):
+    if kind == "curve_frame":
+        return curve_frame(data)
+    if kind == "legend_position":
+        return legend_position(data)
     if kind == "series":
         return series(data)
     if kind == "dimensions":

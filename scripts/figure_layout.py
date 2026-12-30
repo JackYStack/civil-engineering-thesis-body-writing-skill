@@ -219,12 +219,22 @@ def _shape(ax, columns, style):
     return trial.get_window_extent(ax.figure.canvas.get_renderer())
 
 
+def curve_frame(ax):
+    """Close a rectangular curve panel without mirroring ticks or changing data limits."""
+    if ax.name != "rectilinear" or not ax.axison:
+        raise ValueError("Use a visible rectangular curve panel.")
+    ax.set_frame_on(True)
+    for side in ("left", "bottom", "right", "top"):
+        ax.spines[side].set_visible(True)
+
+
 def _score(choice):
-    # Favour spare room up to a small safety cushion, then keep labels close to a corner.
-    return (choice["clearance_mm"], choice["corner"], -choice["mm"][2] * choice["mm"][3])
+    # Only unblocked candidates are ranked. A default never overrides evidence.
+    return (choice.get("preferred", False), choice["clearance_mm"], choice["corner"],
+            -choice["mm"][2] * choice["mm"][3])
 
 
-def compare_legends(ax, *, gap_mm=0.6, edge_mm=1.0, columns=None, **style):
+def compare_legends(ax, *, gap_mm=0.6, edge_mm=1.0, columns=None, prefer="lower right", **style):
     """Measure options without touching the existing legend. Log failures too."""
     from matplotlib.transforms import Bbox
 
@@ -261,6 +271,7 @@ def compare_legends(ax, *, gap_mm=0.6, edge_mm=1.0, columns=None, **style):
             return dict(
                 key=f"{loc}/{n}",
                 position=loc,
+                preferred=loc == prefer,
                 columns=n,
                 corner=fx in (0, 1) and fy in (0, 1),
                 blocked_by=blocked,
@@ -313,6 +324,7 @@ def compare_legends(ax, *, gap_mm=0.6, edge_mm=1.0, columns=None, **style):
         gap_mm=gap_mm,
         edge_mm=edge_mm,
         labels=labels,
+        preferred=prefer,
         candidates=options,
         edge_scan=scans,
         feasible=[v["key"] for v in good],

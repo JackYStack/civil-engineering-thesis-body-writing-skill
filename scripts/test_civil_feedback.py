@@ -59,6 +59,26 @@ class Loop(unittest.TestCase):
         (self.root/"prefs.json").write_text(f.encode(items), encoding="utf-8")
         return self.run_cli("register", "prefs.json")
 
+    def test_frame_matches_the_plot_not_the_page(self):
+        strokes = [[1, 2, 1, 8], [1, 2, 7, 2], [7, 8, 1, 8], [7, 8, 7, 2]]
+        for lines, expected in [(strokes, "ok"), (strokes[:3], "open-frame"),
+                                (strokes[:3] + [[8, 9, 8, 1]], "open-frame")]:
+            self.assertEqual(check("curve_frame", dict(rect=[1, 2, 7, 8], strokes=lines), {}), expected)
+
+    def test_legend_position_uses_actual_bounds_and_clearance(self):
+        data = dict(edges=[7, 11, 66, 56], legend=[44, 12, 65, 19], edge_mm=1,
+                    candidates=[dict(key="lower right/1", blocked_by=[]),
+                                dict(key="lower right/2", blocked_by=["threshold"])], conflicts=[])
+        self.assertEqual(check("legend_position", data, {}), "ok")
+        data["legend"] = [8, 45, 29, 55]
+        self.assertEqual(check("legend_position", data, {}), "preference")
+        data["candidates"][0]["blocked_by"].append("peak")
+        self.assertEqual(check("legend_position", data, {}), "ok")
+        data["conflicts"].append("plateau")
+        self.assertEqual(check("legend_position", data, {}), "collision")
+        with self.assertRaises(ValueError):
+            check("legend_position", dict(data, candidates=[]), {})
+
     def test_functional_scope_and_nested_repository_boundary(self):
         a = dict(key="panels", topic="figures", when="本章绘图时", rule="按可用图宽分栏")
         b = dict(key="vocabulary", topic="writing", when="讨论材料时", rule="使用试验原表的材料名称")

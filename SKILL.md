@@ -69,6 +69,8 @@ description: Use for civil engineering research, data checks, thesis and journal
 
 从读者要判断的问题出发。先核对可比的对象和条件，再用最能改变判断的证据推进论证。从读数到评价，补出决定结论的换算、对照或判据。从相关到因果，查清受力关系与能区分解释的观测。只问读数时，比较清楚即可收句。
 
+选题、设计对照、接手结果或处理异议时，从[当前材料接续研究](references/architecture/civil-research-writing.md#从当前材料接续研究)。多图共用原始记录时按[同源图核查](references/workflows/figure-panels.md#同源图核查)。曲线图四边闭合，图例优先放本幅右下角，遮挡时另选。
+
 当总体均值、预测精度或综合评分被用来替具体对象选方案、定时段或判断可否替代时，主动查[同条件对照](references/workflows/equation-figure-table-integrity.md#同条件对照)。优先呈现会改变选择的结果。只润色或只要总体统计时沿用原范围。
 
 每接一句，辨明它在回答上句留下的什么问题。条件不变时沿用上文，换对象、基准或尺度时点明变化。若现有证据只能回答一部分，先写清已确定的结果，再说明具体哪一步分不开及原因。不要用较易回答的问题替换原问。

@@ -35,6 +35,6 @@
 
 - key 在同一判断后续修订时不变。scope 选 project 或 global。when 给适用条件和例外，rule 写可执行做法。cause 只在来源项目保存。题名、私有数字、姓名、路径和原话不得写入通用条目。项目事实、学校模板、局部图宽和当次配色留在本项目。watch 可列还需追踪的项目内文件名，格式为路径数组。从外部文件提取观察量时，将当时的源文件和成图摘要写入 measured_from 对象，键为项目相对路径，值为对应文件的 SHA-256。原件变化时重新提取，不用旧观察量改绑。
 - 项目规则已有明确授权时，用 fixed 复核实际落点。推广到 global 同时要求 before、fixed、counter、transfer 四组不同观察量。同一原例的 before 与 fixed 使用相同 source 原件，transfer 换独立原件。四组均给 file 和 source。JSON 数据用 at 数组逐级定位到字段或序号。before 和 counter 的 fails 填预期失效原因。可用受控扰动构造反例，明确说明其来由。异源材料要改变影响判断的条件，换文件名、改变排版或同源随机切片均不算。内容摘要检查只能筛除明显重复，来源独立性仍由承接者查证。
-- 可用核查见[检查器](../scripts/correction_checks.py)。text 只核查 require 和 avoid 的字面约定。value 比较 actual、expected 与 tolerance。paired 用 left、right 的对象编号重算 common。series 核对从原始记录和成图取回的帧号、图例与阶段。dimensions 校核建筑直线尺寸的顺序、比例、界线位置与斜短线。遇到新问题，先登记具体问题和已有材料，缺样本的 cases 保留空对象，再针对原错增加小范围的检查和测试。不得从用户文件动态执行脚本。
+- 可用核查见[检查器](../scripts/correction_checks.py)。text 只核查 require 和 avoid 的字面约定。value 比较 actual、expected 与 tolerance。paired 用 left、right 的对象编号重算 common。series 核对从原始记录和成图取回的帧号、图例与阶段。dimensions 校核建筑直线尺寸的顺序、比例、界线位置与斜短线。curve_frame 按实际绘图区和导出线段核对四边。legend_position 核对图例实测边距、右下角的各次试排和最终遮挡。遇到新问题，先登记具体问题和已有材料，缺样本的 cases 保留空对象，再针对原错增加小范围的检查和测试。不得从用户文件动态执行脚本。
 - 失败或证据变化会停用受影响的方法。用 `反馈 history` 查本项目版本，`反馈 retire 版本号 "撤回缘由"` 撤回，`反馈 restore 版本号` 恢复作者约定，或在依据未变化时复验曾通过的方法。缺证时保留待核状态。相同输入不重复增加版本。脚本退出码非零须查看原因。
 - 可在已登记项目的 Codex 生命周期中挂接 `python -I -B -X utf8 "<本技能目录>/scripts/civil_feedback.py" hook`。UserPromptSubmit 给出本轮编号和相关方法，Stop 对尚未处理的疑似纠正只提醒一次。仅在宿主已信任这两项时运行。未启用时由技能按以上步骤主动执行。提醒只保存回合摘要标识，不保存提问原文或查看对话历史。规则、核查记录均为本机私有数据，安装和公开分发不携带。

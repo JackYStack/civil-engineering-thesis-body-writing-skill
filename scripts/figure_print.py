@@ -3,6 +3,32 @@ from math import isfinite
 from figure_composition import _curve
 
 
+def _marker_radii(artist):
+    import numpy as np
+    from matplotlib.markers import MarkerStyle
+
+    shape = MarkerStyle(artist.get_marker())
+    x, y, u, v = shape.get_path().get_extents(shape.get_transform()).extents
+    return (np.array([-x, u, -y, v]) * artist.get_markersize()
+            + artist.get_markeredgewidth() / 2) * (25.4 / 72)
+
+
+def marker_candidates(ax, artist, gap_mm=0.4):
+    """Return a mask for repeatable line keys, never for measured events or point clouds."""
+    import numpy as np
+
+    if (artist.axes is not ax or ax.name != "rectilinear" or artist.get_marker() == "None"
+            or not isfinite(gap_mm) or gap_mm < 0):
+        raise ValueError("Use a marked series and a non-negative print gap.")
+    sides = ("left", "right", "bottom", "top")
+    xy = artist.get_transform().transform(artist.get_xydata())
+    x, y, u, v = ax.bbox.extents
+    d = np.column_stack((xy[:, 0]-x, u-xy[:, 0], xy[:, 1]-y, v-xy[:, 1])) * (25.4 / ax.figure.dpi)
+    edges = [ax.spines[s].get_linewidth() * 25.4 / 144 if ax.spines[s].get_visible() else 0
+             for s in sides]
+    return np.all(d - _marker_radii(artist) - edges >= gap_mm, axis=1)
+
+
 def marker_edges(ax, series, *, gap_mm=0.4, locked=("left", "right", "bottom", "top")):
     """Check all markers of named Line2D series. Only open unlocked margins.
 
@@ -10,8 +36,6 @@ def marker_edges(ax, series, *, gap_mm=0.4, locked=("left", "right", "bottom", "
     a reflow request without mutation for clipped data or a locked conflict.
     """
     import numpy as np
-    from matplotlib.markers import MarkerStyle
-
     sides = ("left", "right", "bottom", "top")
     if set(locked) - set(sides) or not series or not isfinite(gap_mm) or gap_mm < 0:
         raise ValueError("Supply series, locked sides and a non-negative print gap.")
@@ -38,11 +62,7 @@ def marker_edges(ax, series, *, gap_mm=0.4, locked=("left", "right", "bottom", "
             or artist.get_markersize() <= 0
         ):
             raise ValueError("Use series with explicit markers at each finite sample.")
-        shape = MarkerStyle(artist.get_marker())
-        x, y, u, v = shape.get_path().get_extents(shape.get_transform()).extents
-        radii = (
-            np.array([-x, u, -y, v]) * artist.get_markersize() + artist.get_markeredgewidth() / 2
-        ) * mm
+        radii = _marker_radii(artist)
         xy = artist.get_xydata()
         valid = xy[np.isfinite(xy).all(1)]
         if not len(valid):
@@ -107,7 +127,7 @@ def arrange_lines(
     """
     from figure_annotations import place_readings, verify_readings
     from figure_composition import linear_ticks, check_line_keys
-    from figure_layout import compare_legends, apply_legend
+    from figure_layout import compare_legends, apply_legend, curve_frame
     from figure_quality import geometry
 
     sides = ("left", "right", "bottom", "top")
@@ -120,6 +140,7 @@ def arrange_lines(
         or ax.get_legend() is not None
     ):
         raise ValueError("Use a fresh panel, distinct series, two units and valid axes or sides.")
+    curve_frame(ax)
     report = dict(status="reflow", ticks=[], attempts=[])
     marked = [name for name in series if _curve(ax, name).get_marker() != "None"]
     if marked:

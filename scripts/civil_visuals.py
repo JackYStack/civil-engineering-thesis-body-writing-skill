@@ -44,12 +44,14 @@ def digest(data):
     return hashlib.sha256(data).hexdigest()
 
 
-def styles(font):
+def styles(font, *, curve=True):
     return {
         "font.family": [font, "DejaVu Sans"] if font else "DejaVu Sans",
         "font.size": 9,
-        "axes.spines.top": False,
-        "axes.spines.right": False,
+        "axes.spines.left": True,
+        "axes.spines.bottom": True,
+        "axes.spines.top": curve,
+        "axes.spines.right": curve,
         "axes.linewidth": 0.8,
         "axes.unicode_minus": False,
         "svg.fonttype": "none",
@@ -105,7 +107,8 @@ def series_positions(ax, line, occupied):
     import numpy as np
     xy = ax.transData.transform(line.get_xydata()) * (25.4 / ax.figure.dpi)
     diameter = (line.get_markersize() + line.get_markeredgewidth()) * 25.4 / 72
-    valid = np.flatnonzero(np.isfinite(xy).all(axis=1))
+    from figure_print import marker_candidates
+    valid = np.flatnonzero(marker_candidates(ax, line))
     chosen = []
     for run in np.split(valid, np.flatnonzero(np.diff(valid) > 1) + 1):
         if not len(run):
@@ -175,7 +178,8 @@ def xy(spec, root, out):
     font = choose_font(
         "".join(axes + list(groups)), label(spec["font"]) if spec.get("font") else None
     )
-    with mpl.rc_context(styles(font)), warnings.catch_warnings():
+    rc = styles(font, curve=kind == "line")
+    with mpl.rc_context(rc), warnings.catch_warnings():
         warnings.filterwarnings("error", message="Glyph .* missing.*")
         warnings.filterwarnings("error", message="constrained_layout not applied.*")
         fig = Figure(figsize=(width / 25.4, width / 25.4), dpi=144, layout="constrained")

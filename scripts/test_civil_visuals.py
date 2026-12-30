@@ -81,6 +81,86 @@ class VisualChecks(unittest.TestCase):
         with self.assertRaises(FileExistsError):
             write_guide(self.source, self.dest)
 
+    def test_channels_preserve_path_and_identity(self):
+        from figure_data import aligned_tracks
+        records = [dict(id="A", step=i, pos=x, force=2*x, slip=x/2)
+                   for i, x in enumerate([0, 4, 1, 4])]
+        args = dict(key=["id", "step"], position="pos", channels={"force": "kN", "slip": "mm"})
+        path = aligned_tracks(records, **args)
+        self.assertEqual(path["x"], [0, 4, 1, 4])
+        self.assertEqual(path["tracks"]["force"], [0, 8, 2, 8])
+        self.assertEqual(path["units"]["slip"], "mm")
+        time = aligned_tracks(records, key="step", position="step", channels={"force": "kN"})
+        self.assertEqual(time["x"], [0, 1, 2, 3])
+        with self.assertRaises(ValueError):
+            aligned_tracks(records, key="pos", position="pos", channels={"force": "kN"})
+        for bad in [records + records[:1], [dict(records[0], force=None)],
+                    [dict(records[0], slip=float("nan"))], [dict(records[0], step=True)], []]:
+            with self.assertRaises(ValueError):
+                aligned_tracks(bad, **args)
+        with self.assertRaises(ValueError):
+            aligned_tracks(records, key="step", position="pos", channels={"pos": "mm"})
+
+    def test_slice_uses_explicit_axes(self):
+        from figure_data import matrix_slices
+        records = [dict(u=i, v=j, z=i*10+j) for i in [1, 2] for j in [7, 8]]
+        args = dict(row="u", column="v", value="z", row_order=[2, 1],
+                    column_order=[7, 8], at={"u": 2., "v": 8})
+        out = matrix_slices(records[::-1], **args)
+        self.assertEqual((out["row"], out["column"], out["shared"]), ([27, 28], [28, 18], 28))
+        for fields in [dict(row_order=[2, "1"]), dict(column_order=[8, 8.]),
+                       dict(at={"u": 8, "v": 2}), dict(row="v", column="u")]:
+            with self.assertRaises(ValueError):
+                matrix_slices(records, **dict(args, **fields))
+        for bad in [records[1:], records + records[:1]]:
+            with self.assertRaises(ValueError):
+                matrix_slices(bad, **args)
+
+    @unittest.skipUnless(importlib.util.find_spec("numpy"), "NumPy needed")
+    def test_joint_requires_one_population(self):
+        from figure_data import joint_marginals
+        records = [dict(id=i, x=i, y=2-i) for i in range(3)]
+        args = dict(key="id", x="x", y="y", x_edges=[0, 1, 2], y_edges=[0, 2])
+        result = joint_marginals(records, **args)
+        self.assertEqual(result["counts"].tolist(), [[1], [2]])
+        self.assertEqual(result["nx"].tolist(), [1, 2])
+        self.assertEqual(result["ny"].tolist(), [3])
+        for fields in [dict(x_edges=[0, 1]), dict(y_edges=[2, 1, 0]), dict(y="x")]:
+            with self.assertRaises(ValueError):
+                joint_marginals(records, **dict(args, **fields))
+        with self.assertRaises(ValueError):
+            joint_marginals(records + [dict(id=4, x=1)], **args)
+
+    @unittest.skipUnless(importlib.util.find_spec("matplotlib"), "Matplotlib needed")
+    def test_curve_frame_and_feasible_preference(self):
+        from matplotlib.backends.backend_agg import FigureCanvasAgg
+        from matplotlib.figure import Figure
+        from figure_layout import compare_legends, apply_legend, curve_frame, legend_conflicts
+
+        fig = Figure(figsize=(4, 3), dpi=150)
+        FigureCanvasAgg(fig)
+        ax = fig.subplots()
+        ax.set(xlim=(0, 1), ylim=(0, 1))
+        ax.spines["top"].set_visible(False)
+        ax.spines["right"].set_visible(False)
+        ax.plot([0, 1], [.28, .59], label="A")
+        ax.plot([0, .4, 1], [.78, .5, .6], label="B")
+        curve_frame(ax)
+        self.assertTrue(all(s.get_visible() for s in ax.spines.values()))
+        self.assertEqual(ax.get_ylim(), (0, 1))
+        self.assertFalse(ax.xaxis.get_major_ticks()[0].label2.get_visible())
+        plan = compare_legends(ax)
+        self.assertTrue(plan["proposed"].startswith("lower right/"))
+        apply_legend(ax, plan, plan["proposed"])
+        self.assertFalse(legend_conflicts(ax))
+        self.assertTrue(compare_legends(ax, prefer="upper left")["proposed"].startswith("upper left/"))
+        ax.axvline(.96, color="red", gid="limit")
+        changed = compare_legends(ax)
+        self.assertFalse(changed["proposed"].startswith("lower right/"))
+        self.assertTrue(all("limit" in c["blocked_by"] for c in changed["candidates"] if c["preferred"]))
+        apply_legend(ax, changed, changed["proposed"])
+        self.assertFalse(legend_conflicts(ax))
+
     @unittest.skipUnless(importlib.util.find_spec("matplotlib"), "Matplotlib needed")
     def test_legend_looks_at_visible_ink_and_restores_rejected_edits(self):
         from matplotlib.backends.backend_agg import FigureCanvasAgg
