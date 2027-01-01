@@ -278,8 +278,10 @@ class VisualChecks(unittest.TestCase):
         with self.assertRaises(ValueError):
             place_limit_text(ax,note,slant,reserved=reserve)
         horizontal=ax.axhline(8)
-        tag=ax.text(6.5,8.3,"8 kN")
-        result=place_limit_text(ax,tag,horizontal,reserved=(.6,0,.4,.19))
+        # Keep the clearance to the line independent of the renderer's font descent.
+        tag = ax.text(6.5, 8.3, "8 kN", va="bottom")
+        result = place_limit_text(ax, tag, horizontal, reserved=(.6, 0, .4, .19))
+        self.assertIn("reserved-legend", result["candidates"][0]["blocked_by"])
         self.assertEqual(result["chosen"],"opposite")
         self.assertLess(tag.get_position()[1],8)
         self.assertEqual(list(horizontal.get_ydata()),[8,8])
