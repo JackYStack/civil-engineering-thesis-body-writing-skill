@@ -591,6 +591,7 @@ def advance(root, previous, initial, change):
         report["成果复核完成"] = not (pending or issues)
         for place in sorted(pending.keys() | issues.keys()):
             report["后续任务"].append(dict(任务="核对实际成果", 位置=place, 原因=issues.get(place, pending.get(place))))
+    report["工作取舍"] = actions.next_step(plan, previous, report, book, publication, approved, pending | issues)
     return dict(任务书=plan, 履约=book, 成果处置=publication, 核读=report, 编号=plan["任务"], 有效撤回=sorted(suspended), 撤回来源=frozen, 撤回链=hold_links,
                 已知编号=sorted(set(previous.get("已知编号",[])) | set(facts)),
                 同源撤回=external, 恢复依据=restored, 决定=approved, 变更主张=changed, 失效主张=sorted(inactive),
@@ -633,7 +634,7 @@ def summary(row):
                 登记值可沿用=review.get("可沿用",{}), 成果待复核=row["成果待复核"],
                 可核读数={k:v for k,v in receipt["主张"].items() if k not in row["失效主张"]},
                 履约=row.get("履约"), 成果处置=row.get("成果处置", {}),
-                **{k:receipt[k] for k in ("回程推导","证据作用","判别达到","交付核对","成果核对","成果复核完成","漏登候选","文内定位","方法","原预测","记录预测复核","反思","后续任务","保留条件","前提来源","初判","预测",
+                **{k:receipt[k] for k in ("工作取舍","回程推导","证据作用","判别达到","交付核对","成果核对","成果复核完成","漏登候选","文内定位","方法","原预测","记录预测复核","反思","后续任务","保留条件","前提来源","初判","预测",
                    "模型条件","模型版本","测法","预测检验","补问","检验性质","干预设计","预登记轮次","未归类","原工况判断","干预核查","相容状态示例","改判")
                    if k in receipt})
 
@@ -657,14 +658,15 @@ def transaction(root):
 def main(argv=None):
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("--project", type=Path, default=methods.default_path().parent.parent)
-    actions = parser.add_subparsers(dest="action", required=True)
-    actions.add_parser("run", help="按原问和判据新建本地任务").add_argument("plan",type=Path)
-    actions.add_parser("status", help="只查上次记录，不作本轮复核").add_argument("case")
-    resume = actions.add_parser("resume", help="重读原件，补查后重新判断")
+    commands = parser.add_subparsers(dest="action", required=True)
+    commands.add_parser("compare", help="只读比较同一交付方案的必要性和投入，不登记或执行").add_argument("options")
+    commands.add_parser("run", help="按原问和判据新建本地任务").add_argument("plan",type=Path)
+    commands.add_parser("status", help="只查上次记录，不作本轮复核").add_argument("case")
+    resume = commands.add_parser("resume", help="重读原件，补查后重新判断")
     resume.add_argument("case")
     resume.add_argument("--change", type=Path)
-    actions.add_parser("audit", help="重读本项目已登记任务和成果，不写入")
-    sub = actions.add_parser("method", help="项目方法的修订、迁移和复用")
+    commands.add_parser("audit", help="重读本项目已登记任务和成果，不写入")
+    sub = commands.add_parser("method", help="项目方法的修订、迁移和复用")
     sub.add_argument("--method", dest="method")
     sub.add_argument("args", nargs=argparse.REMAINDER)
     # 让方法子命令自己处理 --method 等选项。
@@ -678,6 +680,10 @@ def main(argv=None):
             options.extend(["--method",args.method])
         return methods.main([*options, *args.args])
     try:
+        if args.action == "compare":
+            choice = actions.work_choice(claims.load(args.options))
+            print(json.dumps(choice, ensure_ascii=False, indent=2))
+            return 0
         if args.action == "audit":
             results = list(audit(root))
             print(json.dumps(results, ensure_ascii=False, indent=2))

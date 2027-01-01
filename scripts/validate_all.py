@@ -17,6 +17,7 @@ TESTS = (
     "test_research_agent.py",
     "test_research_inquiry.py",
     "test_research_development.py",
+    "test_research_choices.py",
     "test_research_methods.py",
     "test_agent_install.py",
     "test_validate_distribution.py",

@@ -27,6 +27,7 @@ TASKS = {
 # Preserve reachable capabilities independently of editorial wording.
 REQUIRED_GUIDES = (
     "architecture/research-decisions.md",
+    "architecture/research-agent.md",
     "workflows/pcsp-calculation.md",
     "mechanics/language.md",
     "workflows/docx-creation-and-formatting.md",
@@ -89,6 +90,12 @@ def check_guides(root: Path, docs: dict[str, str]) -> list[str]:
     overview = "references/starting-points.md"
     if overview not in graph["SKILL.md"]:
         errors.append("Link the user guide directly from SKILL.md")
+    for section in ("research-decisions", "research-agent"):
+        path = "references/architecture/" + section + ".md"
+        anchors = re.findall(r"\(" + re.escape(path) + r"#([^)]*)\)", docs["SKILL.md"])
+        headings = set(re.findall(r"^## (.+)$", docs.get(path, ""), re.M))
+        if not anchors or not set(anchors).issubset(headings):
+            errors.append(f"Missing or stale decision entry: {path}")
     entry_points = set(TASKS.values()) | {
         "architecture/research-decisions.md", "architecture/research-agent.md", "workflows/pcsp-calculation.md",
         "mechanics/language.md", "workflows/project-and-draft-management.md",

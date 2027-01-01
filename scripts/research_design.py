@@ -1,6 +1,8 @@
 """从预测、可布置通道和履约条件选干预。计划、预约、实况分别保存。"""
 from copy import deepcopy
+from decimal import Decimal
 from itertools import combinations
+from math import isfinite
 
 from research_io import interval, text
 from research_model import number, expose, predictions, intervention_ranges, observable_pairs, endpoints
@@ -23,6 +25,133 @@ def window(item):
     if lo == hi:
         raise ValueError("资源占用须有起止时段")
     return lo, hi
+
+
+def work_choice(spec):
+    """对已知交付和可比的总成本作条件比较。仅作取舍，不授权、不安排、不删除。"""
+    def keys(item, allowed):
+        if not isinstance(item, dict) or item.keys() - allowed:
+            raise ValueError("请核对方案字段和成本单位")
+
+    def evidence(item):
+        if not isinstance(item, dict):
+            raise ValueError("每项结果要有可复核的依据")
+        return {text(k): text(v) for k, v in item.items()}
+
+    def cost(value):
+        if type(value) not in (float, int) or value < 0 or not isfinite(value):
+            raise ValueError("费用、时间或用量须同单位、有限且非负")
+        return Decimal(str(value))
+
+    keys(spec, {"应交", "已核", "次数", "单位", "方案"})
+    required = names(spec["应交"])
+    if not required:
+        raise ValueError("先明确要完成的判断或成果")
+    existing = evidence(spec.get("已核", {}))
+    if existing.keys() - set(required):
+        raise ValueError("已核结果不在本次应交范围内")
+    left = [k for k in required if k not in existing]
+    result = dict(沿用=existing, 尚缺=left, 建议=[], 比较={}, 有同口径比较=False)
+    if not left:
+        return dict(result, 处置="复用已核成果")
+    options = spec.get("方案", {})
+    if not isinstance(options, dict):
+        raise ValueError("各方案须分别列明")
+    n = spec.get("次数")
+    if n is not None and (type(n) is not int or n < 1):
+        raise ValueError("预计发生次数应为正整数")
+    unit = text(spec["单位"]) if "单位" in spec else None
+    totals = {}
+    for label, item in options.items():
+        keys(item, {"方式", "覆盖", "限制", "投入", "新增核查", "简化", "试用", "风险", "诊断", "停止", "恢复"})
+        mode = item["方式"]
+        if mode not in ("现有", "协作", "自动化"):
+            raise ValueError("方式应为现有、协作或自动化")
+        verified = evidence(item["覆盖"])
+        needs = [k for k in left if k not in verified]
+        limits = names(item.get("限制", []))
+        if mode == "协作":
+            checks = ("新增核查",)
+        elif mode == "自动化":
+            checks = ("简化", "试用", "风险", "诊断", "停止", "恢复")
+        else:
+            checks = ()
+        gaps = [k for k in checks if k not in item]
+        for k in checks:
+            if k in item:
+                text(item[k])
+        row = result["比较"][text(label)] = dict(未覆盖=needs, 限制=limits, 缺依据=gaps)
+        total = None
+        inputs = item.get("投入")
+        if inputs is not None:
+            keys(inputs, {"一次", "单次", "维护"})
+            if not unit or len(inputs) != 3:
+                raise ValueError("投入须列明同单位的一次投入、单次代价及期间维护，未知时不填投入")
+            fixed, each, upkeep = (cost(inputs[k]) for k in ("一次", "单次", "维护"))
+            if n is not None:
+                total = fixed + each * n + upkeep
+                row["合计"] = format(total, "f")
+                row["单位"] = unit
+        if not (needs or limits or gaps):
+            totals[label] = total
+
+    if not totals:
+        return dict(result, 处置="先补可改变取舍的依据")
+    if None in totals.values():
+        return dict(result, 处置="保留可行方案，成本未齐", 可行=list(totals))
+    if len(totals) == 1:
+        return dict(result, 处置="仅一项可行，不能据此判断节省", 建议=list(totals))
+    result["有同口径比较"] = True
+    least = min(totals.values())
+    # 同成本保留不同做法，已有工具能同样完成时不另增建设。
+    best = [k for k in totals if totals[k] == least]
+    current = [k for k in best if options[k]["方式"] == "现有"]
+    return dict(result, 处置="比较同等交付的投入", 建议=current or best)
+
+
+def next_step(plan, previous, report, book, publication, decisions, issues):
+    """按现有回执给出当前取舍。研究判别、交稿和承诺分别核对，原待办和预约不被改写。"""
+    complete = report["交付达到"]
+    places = sorted(set(issues) | {k for k, v in publication.items() if v.get("需补救")})
+    obligations = (book or {}).get("未履行", [])
+    remedy = sorted((book or {}).get("待补救", {}))
+    booked = sorted((book or {}).get("预约", {}))
+    held = sorted(k for k, v in decisions.items() if v in ("待重审", "暂缓", "退回"))
+    design = report.get("干预设计", {})
+    prior = previous.get("核读", {})
+    signals = ("主张", "判断", "预测", "交付核对", "待补证", "干预设计", "方法", "模型版本", "未归类")
+    same = (previous.get("任务书") == plan and previous.get("履约") == book
+            and previous.get("决定") == decisions and not prior.get("交付达到")
+            and all(prior.get(k) == report.get(k) for k in signals))
+    open_work = {k: v for k, v in (("成果", places), ("承诺", obligations), ("补救", remedy),
+                                   ("已有预约", booked), ("待定主张", held)) if v}
+    disproved = (report.get("预测检验") and all(v == "反驳" for v in report["预测检验"].values())
+                  or any(step.get("核后") == [] and "区间" in step for step in report["取证经过"]))
+    if complete and report.get("待补证"):
+        open_work["依据"] = report["待补证"]
+    if complete:
+        if "依据" in open_work:
+            action = "复核尚有影响的依据"
+        elif places:
+            action = "复核关联成果"
+        elif open_work:
+            action = "核实决定与履约"
+        else:
+            action = "交付已核结果"
+    elif booked:
+        action = "复核已有安排"
+    elif not report["判断"] and disproved:
+        action = "重审共同前提"
+    elif design.get("可预约"):
+        action = "沿用已有备选" if same else "核对最小可行干预"
+    elif same:
+        action = "停止同条件重试，换证据或方法"
+    elif design:
+        action = "核查可辨条件或执行限制"
+    else:
+        action = "先查已有材料与反例"
+    return dict(当前=action, 已登记工作可收尾=bool(complete and not open_work),
+                未结=open_work)
 
 
 def available(item, book, calendar):
